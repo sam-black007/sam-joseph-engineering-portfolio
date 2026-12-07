@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { ArrowRight, ArrowUpRight, Check, GitCompareArrows, Search, X } from "lucide-react";
 import type { ArchiveRepoItem, DomainCategory, ProjectItem } from "@/data/types";
 import { ProjectCard } from "./ProjectCard";
@@ -27,9 +28,17 @@ export function ProjectsGallery({
   projects,
   archiveRepos,
 }: ProjectsGalleryProps) {
-  const [selectedCategory, setSelectedCategory] = useState<DomainCategory | "All">(
-    "All",
-  );
+  const searchParams = useSearchParams();
+  const initialCategoryParam = searchParams.get("category");
+  const [selectedCategory, setSelectedCategory] = useState<DomainCategory | "All">(() => {
+    if (
+      initialCategoryParam &&
+      projects.some((p) => p.categories.includes(initialCategoryParam as DomainCategory))
+    ) {
+      return initialCategoryParam as DomainCategory;
+    }
+    return "All";
+  });
   const [searchQuery, setSearchQuery] = useState("");
   const [compareMode, setCompareMode] = useState(false);
   const [selectedSlugs, setSelectedSlugs] = useState<string[]>([]);

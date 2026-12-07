@@ -11,7 +11,17 @@ import { HeroTypewriter } from "@/components/HeroTypewriter";
 import { HeroShowcase } from "@/components/HeroShowcase";
 import { CommandSearchTrigger } from "@/components/CommandSearchTrigger";
 import { LabTelemetryStrip } from "@/components/LabTelemetryStrip";
+import { FlagshipMetricsStrip } from "@/components/FlagshipMetricsStrip";
+import { EngineeringWorkflowPipeline } from "@/components/EngineeringWorkflowPipeline";
 import { withBasePath } from "@/lib/assetPath";
+
+const DOMAIN_CATEGORY_MAP: Record<string, string> = {
+  "01 / AI & ML": "AI/ML",
+  "02 / ROBOTICS": "Robotics",
+  "03 / UAV & AERO": "UAV Engineering",
+  "04 / EMBEDDED": "Embedded Systems",
+  "05 / CAD & DFM": "Mechanical Design",
+};
 
 const MANUFACTURING_ROBOTICS_GALLERY = [
   {
@@ -180,39 +190,66 @@ export default function HomePage() {
           />
 
           <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {profileData.engineeringDomains.map((domain) => (
-              <div
-                key={domain.code}
-                className="flex flex-col justify-between rounded border border-[#CBD5E1] border-t-2 border-t-transparent bg-[#FFFFFF] p-5 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#0F766E] hover:border-t-[#0F766E] hover:shadow-md motion-reduce:transform-none motion-reduce:transition-none"
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono-tech text-xs font-semibold text-[#0F766E]">
-                      {domain.code}
-                    </span>
-                    <Cpu className="h-4 w-4 text-[#64748B]" aria-hidden="true" />
-                  </div>
-                  <h3 className="font-heading text-lg font-semibold text-[#0B1F3A]">
-                    {domain.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-[#475569]">
-                    {domain.summary}
-                  </p>
-                </div>
+            {profileData.engineeringDomains.map((domain) => {
+              const mappedCategory = DOMAIN_CATEGORY_MAP[domain.code];
+              const domainHref = mappedCategory
+                ? `/projects?category=${encodeURIComponent(mappedCategory)}`
+                : "/projects";
 
-                <div className="mt-4 flex flex-wrap gap-1.5 border-t border-[#E2E8F0] pt-4">
-                  {domain.capabilities.map((cap) => (
-                    <span
-                      key={cap}
-                      className="rounded border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-0.5 font-mono-tech text-[11px] text-[#0F172A]"
-                    >
-                      {cap}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
+              return (
+                <Link
+                  key={domain.code}
+                  href={domainHref}
+                  className="group flex flex-col justify-between rounded border border-[#CBD5E1] border-t-2 border-t-transparent bg-[#FFFFFF] p-5 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#0F766E] hover:border-t-[#0F766E] hover:shadow-md motion-reduce:transform-none motion-reduce:transition-none"
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono-tech text-xs font-semibold text-[#0F766E]">
+                        {domain.code}
+                      </span>
+                      <Cpu className="h-4 w-4 text-[#64748B] transition-colors group-hover:text-[#0F766E]" aria-hidden="true" />
+                    </div>
+                    <h3 className="font-heading text-lg font-semibold text-[#0B1F3A] group-hover:text-[#0F766E]">
+                      {domain.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-[#475569]">
+                      {domain.summary}
+                    </p>
+                  </div>
+
+                  <div className="mt-4 space-y-3 border-t border-[#E2E8F0] pt-4">
+                    <div className="flex flex-wrap gap-1.5">
+                      {domain.capabilities.map((cap) => (
+                        <span
+                          key={cap}
+                          className="rounded border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-0.5 font-mono-tech text-[11px] text-[#0F172A]"
+                        >
+                          {cap}
+                        </span>
+                      ))}
+                    </div>
+                    <div className="flex items-center justify-between font-mono-tech text-[11px] font-medium text-[#0F766E]">
+                      <span>Filter {mappedCategory ?? "All"} Systems</span>
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transform-none" />
+                    </div>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
+        </div>
+      </section>
+
+      {/* 01.5 // Flagship Metrics & Execution Pipeline */}
+      <section className="bg-lab-grid border-b border-[#E2E8F0] bg-[#FFFFFF] py-16">
+        <div className="mx-auto max-w-7xl space-y-10 px-4 sm:px-6 lg:px-8">
+          <SectionHeader
+            index="EXECUTION // HARDWARE-TO-AI PIPELINE"
+            title="From Parametric CAD to Field-Validated Autonomy"
+            subtitle="Interactive breakdown of how mechanical design, fabrication, embedded control, and edge-AI converge across every build."
+          />
+          <FlagshipMetricsStrip />
+          <EngineeringWorkflowPipeline />
         </div>
       </section>
 
@@ -532,9 +569,6 @@ export default function HomePage() {
                   <span>Collaborate</span>
                 </Link>
               </div>
-            </div>
-            <div className="lg:col-span-6">
-              <HeroShowcase rexStl={rexProject?.stlModel} />
             </div>
           </div>
         </div>

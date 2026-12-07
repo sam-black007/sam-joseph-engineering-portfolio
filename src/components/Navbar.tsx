@@ -57,14 +57,14 @@ export function Navbar() {
           <span className="font-heading text-base font-bold tracking-tight sm:text-lg">
             SAM JOSEPH
           </span>
-          <span className="rounded border border-[#0F766E]/30 bg-[#F0FDFA] px-2 py-0.5 font-mono-tech text-[11px] font-medium text-[#115E59]">
+          <span className="rounded border border-[#0F766E]/30 bg-[#F0FDFA] px-2 py-0.5 font-mono-tech text-[11px] font-medium text-[#115E59] lg:hidden xl:inline-flex">
             ENG // LAB
           </span>
         </Link>
 
-        <div className="hidden items-center gap-2 lg:flex">
+        <div className="hidden items-center gap-1.5 lg:flex xl:gap-2">
           <nav aria-label="Primary navigation">
-            <ul className="flex items-center gap-1">
+            <ul className="flex items-center gap-0.5 xl:gap-1">
               {NAV_LINKS.map((item) => {
                 const active = isActive(item.href);
                 return (
@@ -72,7 +72,7 @@ export function Navbar() {
                     <Link
                       href={item.href}
                       aria-current={active ? "page" : undefined}
-                      className={`whitespace-nowrap rounded px-2.5 py-2 text-xs font-medium transition-colors xl:px-3 xl:text-sm ${
+                      className={`whitespace-nowrap rounded px-2 py-2 text-xs font-medium transition-colors xl:px-3 xl:text-sm ${
                         active
                           ? "bg-[#F0FDFA] text-[#0F766E]"
                           : "text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0B1F3A]"
