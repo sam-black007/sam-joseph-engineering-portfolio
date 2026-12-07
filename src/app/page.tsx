@@ -15,6 +15,8 @@ import { LabTelemetryStrip } from "@/components/LabTelemetryStrip";
 import { FlagshipMetricsStrip } from "@/components/FlagshipMetricsStrip";
 import { EngineeringWorkflowPipeline } from "@/components/EngineeringWorkflowPipeline";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
+import { SpotlightCard } from "@/components/SpotlightCard";
+import { InteractiveTechRadar } from "@/components/InteractiveTechRadar";
 import { withBasePath } from "@/lib/assetPath";
 
 const DOMAIN_CATEGORY_MAP: Record<string, string> = {
@@ -276,6 +278,9 @@ export default function HomePage() {
           <RevealOnScroll delayMs={80}>
             <EngineeringWorkflowPipeline />
           </RevealOnScroll>
+          <RevealOnScroll delayMs={140}>
+            <InteractiveTechRadar />
+          </RevealOnScroll>
         </div>
       </section>
 
@@ -325,36 +330,42 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {experienceEntries.map((entry, idx) => (
-              <Link
-                key={entry.id}
-                href={`/experience#${entry.id}`}
-                className="group flex flex-col justify-between rounded border border-[#CBD5E1] border-t-2 border-t-transparent bg-[#FFFFFF] p-5 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#0F766E] hover:border-t-[#0F766E] hover:shadow-md motion-reduce:transform-none motion-reduce:transition-none"
-              >
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between font-mono-tech text-[11px] text-[#0F766E]">
-                    <span>EXP // 0{idx + 1}</span>
-                    <span className="text-[#64748B]">{entry.period}</span>
-                  </div>
-                  <h3 className="font-heading text-base font-semibold text-[#0B1F3A] group-hover:text-[#0F766E]">
-                    {entry.organization}
-                  </h3>
-                  <p className="text-xs font-medium text-[#475569]">
-                    {entry.roles.map((r) => r.title).join(" · ")}
-                  </p>
-                </div>
+          <RevealOnScroll delayMs={60}>
+            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {experienceEntries.map((entry, idx) => (
+                <SpotlightCard
+                  key={entry.id}
+                  className="rounded border border-[#CBD5E1] border-t-2 border-t-transparent bg-[#FFFFFF] transition-all duration-150 hover:-translate-y-0.5 hover:border-[#0F766E] hover:border-t-[#0F766E] hover:shadow-md motion-reduce:transform-none motion-reduce:transition-none"
+                >
+                  <Link
+                    href={`/experience#${entry.id}`}
+                    className="group flex h-full flex-col justify-between p-5"
+                  >
+                    <div className="space-y-2.5">
+                      <div className="flex items-center justify-between font-mono-tech text-[11px] text-[#0F766E]">
+                        <span>EXP // 0{idx + 1}</span>
+                        <span className="text-[#64748B]">{entry.period}</span>
+                      </div>
+                      <h3 className="font-heading text-base font-semibold text-[#0B1F3A] group-hover:text-[#0F766E]">
+                        {entry.organization}
+                      </h3>
+                      <p className="text-xs font-medium text-[#475569]">
+                        {entry.roles.map((r) => r.title).join(" · ")}
+                      </p>
+                    </div>
 
-                <div className="mt-4 flex items-center justify-between border-t border-[#E2E8F0] pt-3 font-mono-tech text-[11px] text-[#64748B]">
-                  <span>
-                    {entry.projects.length}{" "}
-                    {entry.projects.length === 1 ? "Project" : "Projects"}
-                  </span>
-                  <ArrowRight className="h-3.5 w-3.5 text-[#0F766E]" />
-                </div>
-              </Link>
-            ))}
-          </div>
+                    <div className="mt-4 flex items-center justify-between border-t border-[#E2E8F0] pt-3 font-mono-tech text-[11px] text-[#64748B]">
+                      <span>
+                        {entry.projects.length}{" "}
+                        {entry.projects.length === 1 ? "Project" : "Projects"}
+                      </span>
+                      <ArrowRight className="h-3.5 w-3.5 text-[#0F766E]" />
+                    </div>
+                  </Link>
+                </SpotlightCard>
+              ))}
+            </div>
+          </RevealOnScroll>
         </div>
       </section>
 
