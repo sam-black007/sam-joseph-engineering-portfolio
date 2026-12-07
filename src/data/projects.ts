@@ -1159,6 +1159,7 @@ export const projects: ProjectItem[] = [
     ],
     media: {
       primaryImage: "/images/linkedin/skylume_flight_session_poster.jpg",
+      primaryVideo: "/videos/cargo-uav-demo.mp4",
       gallery: [
         {
           url: "/images/linkedin/skylume_flight_session_poster.jpg",
@@ -1183,6 +1184,8 @@ export const projects: ProjectItem[] = [
     status: "Platform Exposure",
     statusTone: "testing",
     repoUrl: "",
+    liveUrl:
+      "https://www.linkedin.com/feed/update/urn:li:activity:7506328693942816768/",
     summary:
       "Observed and gained platform-level engineering exposure to a publicly demonstrated LiDAR-integrated multirotor UAV and its aerial mapping payload context during the Skylume Visions internship.",
     problemStatement:
@@ -1249,6 +1252,8 @@ export const projects: ProjectItem[] = [
     status: "Prototype Built",
     statusTone: "testing",
     repoUrl: "",
+    liveUrl:
+      "https://www.linkedin.com/feed/update/urn:li:activity:7506328693942816768/",
     summary:
       "Agricultural mechatronic prototype developed at RoboHatch combining a 3D-printed seed storage hopper and controlled release mechanism with embedded actuation support.",
     problemStatement:

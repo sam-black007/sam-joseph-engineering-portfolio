@@ -179,7 +179,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             >
               <span>
                 {project.liveUrl.includes("linkedin.com")
-                  ? "Watch Demo on LinkedIn"
+                  ? "View LinkedIn Post"
                   : "Live Deployment"}
               </span>
               <ArrowUpRight className="h-3.5 w-3.5" />
