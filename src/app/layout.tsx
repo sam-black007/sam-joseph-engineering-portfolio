@@ -14,6 +14,9 @@ import { Footer } from "@/components/Footer";
 import { profile as profileData } from "@/data/profile";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || "https://sam-black007.github.io",
+  ),
   title: {
     default: `${profileData.name} — ${profileData.headline}`,
     template: `%s | ${profileData.name}`,
@@ -35,6 +38,18 @@ export const metadata: Metadata = {
     title: `${profileData.name} — ${profileData.headline}`,
     description: profileData.heroSummary,
     siteName: `${profileData.name} Engineering Portfolio`,
+    images: [
+      {
+        url: "/images/og-banner.png",
+        width: 1200,
+        height: 675,
+        alt: "Sam Joseph — Robotics, UAV & AI Engineering Portfolio",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/images/og-banner.png"],
   },
 };
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, Search, X } from "lucide-react";
@@ -21,6 +21,7 @@ export function Navbar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const menuBtnRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -28,6 +29,9 @@ export function Navbar() {
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
         setMobileOpen(false);
+        window.requestAnimationFrame(() => {
+          menuBtnRef.current?.focus();
+        });
       }
     }
 
@@ -100,6 +104,7 @@ export function Navbar() {
             <Search className="h-4 w-4" />
           </button>
           <button
+            ref={menuBtnRef}
             type="button"
             className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded border border-[#CBD5E1] bg-[#FFFFFF] p-2 text-[#0B1F3A] transition-colors hover:bg-[#F8FAFC]"
             aria-expanded={mobileOpen}
@@ -127,7 +132,7 @@ export function Navbar() {
                       href={item.href}
                       aria-current={active ? "page" : undefined}
                       onClick={() => setMobileOpen(false)}
-                      className={`block rounded border px-3 py-2.5 text-sm font-medium transition-colors ${
+                      className={`flex min-h-[44px] items-center rounded border px-3 py-2.5 text-sm font-medium transition-colors ${
                         active
                           ? "border-[#0F766E]/30 bg-[#F0FDFA] text-[#0F766E]"
                           : "border-transparent text-[#0F172A] hover:border-[#E2E8F0] hover:bg-[#F8FAFC]"

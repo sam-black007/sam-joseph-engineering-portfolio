@@ -31,15 +31,15 @@ export function Footer() {
               {profileData.degree} ({profileData.educationPeriod}) at{" "}
               {profileData.institution}. {profileData.tagline}
             </p>
-            <p className="font-mono-tech text-xs text-[#64748B]">
+            <p className="font-mono-tech text-xs text-[#94A3B8]">
               LOC // {profileData.location}
             </p>
           </div>
 
           <div className="md:col-span-4">
-            <h3 className="font-mono-tech text-xs font-semibold uppercase tracking-widest text-[#5EEAD4]">
+            <h2 className="font-mono-tech text-xs font-semibold uppercase tracking-widest text-[#5EEAD4]">
               Dossier Index
-            </h3>
+            </h2>
             <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
               {QUICK_LINKS.map((link) => (
                 <li key={link.href}>
@@ -55,9 +55,9 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-3">
-            <h3 className="font-mono-tech text-xs font-semibold uppercase tracking-widest text-[#5EEAD4]">
+            <h2 className="font-mono-tech text-xs font-semibold uppercase tracking-widest text-[#5EEAD4]">
               Channels
-            </h3>
+            </h2>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
                 <a
@@ -110,7 +110,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-[#132D52] pt-6 text-xs text-[#64748B] sm:flex-row sm:items-center">
+        <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-[#132D52] pt-6 text-xs text-[#94A3B8] sm:flex-row sm:items-center">
           <p className="font-mono-tech">
             PRECISION ENGINEERING DOSSIER // HARDWARE · EMBEDDED · AI
           </p>

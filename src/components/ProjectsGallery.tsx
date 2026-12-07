@@ -98,7 +98,7 @@ export function ProjectsGallery({
               type="button"
               aria-pressed={selectedCategory === "All"}
               onClick={() => setSelectedCategory("All")}
-              className={`rounded border px-3 py-1.5 font-mono-tech text-xs font-medium transition-colors ${
+              className={`min-h-[44px] sm:min-h-0 rounded border px-3 py-1.5 font-mono-tech text-xs font-medium transition-colors ${
                 selectedCategory === "All"
                   ? "border-[#0B1F3A] bg-[#0B1F3A] text-[#FFFFFF]"
                   : "border-[#CBD5E1] bg-[#FFFFFF] text-[#475569] hover:border-[#0F766E] hover:text-[#0B1F3A]"
@@ -114,7 +114,7 @@ export function ProjectsGallery({
                   type="button"
                   aria-pressed={active}
                   onClick={() => setSelectedCategory(category)}
-                  className={`rounded border px-3 py-1.5 font-mono-tech text-xs font-medium transition-colors ${
+                  className={`min-h-[44px] sm:min-h-0 rounded border px-3 py-1.5 font-mono-tech text-xs font-medium transition-colors ${
                     active
                       ? "border-[#0F766E] bg-[#0F766E] text-[#FFFFFF]"
                       : "border-[#CBD5E1] bg-[#FFFFFF] text-[#475569] hover:border-[#0F766E] hover:text-[#0B1F3A]"
@@ -159,7 +159,7 @@ export function ProjectsGallery({
               type="button"
               aria-pressed={compareMode}
               onClick={() => setCompareMode((prev) => !prev)}
-              className={`inline-flex shrink-0 items-center justify-center gap-1.5 rounded border px-3 py-2 font-mono-tech text-xs font-semibold transition-colors ${
+              className={`inline-flex min-h-[44px] sm:min-h-0 shrink-0 items-center justify-center gap-1.5 rounded border px-3 py-2 font-mono-tech text-xs font-semibold transition-colors ${
                 compareMode
                   ? "border-[#0F766E] bg-[#0F766E] text-[#FFFFFF]"
                   : "border-[#CBD5E1] bg-[#FFFFFF] text-[#0B1F3A] hover:border-[#0F766E]"
@@ -397,7 +397,7 @@ export function ProjectsGallery({
                     disabled={atLimit}
                     aria-pressed={isSelected}
                     onClick={() => toggleProjectSelection(project.slug)}
-                    className={`mb-2 flex items-center justify-between rounded border px-3 py-1.5 font-mono-tech text-xs font-medium transition-colors ${
+                    className={`mb-2 flex min-h-[44px] sm:min-h-0 items-center justify-between rounded border px-3 py-1.5 font-mono-tech text-xs font-medium transition-colors ${
                       isSelected
                         ? "border-[#0F766E] bg-[#F0FDFA] text-[#115E59]"
                         : atLimit

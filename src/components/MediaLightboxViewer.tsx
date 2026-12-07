@@ -36,6 +36,7 @@ export function MediaLightboxViewer({ items }: MediaLightboxViewerProps) {
   const dragStartRef = useRef<{ x: number; y: number; panX: number; panY: number } | null>(null);
   const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
 
   const categories = useMemo(() => {
     const unique: string[] = [];
@@ -117,6 +118,22 @@ export function MediaLightboxViewer({ items }: MediaLightboxViewerProps) {
       } else if (event.key === "ArrowRight") {
         event.preventDefault();
         showNext();
+      } else if (event.key === "Tab" && dialogRef.current) {
+        const focusables = Array.from(
+          dialogRef.current.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     };
 
@@ -237,6 +254,7 @@ export function MediaLightboxViewer({ items }: MediaLightboxViewerProps) {
 
       {currentItem && activeIndex !== null ? (
         <div
+          ref={dialogRef}
           role="dialog"
           aria-modal="true"
           aria-label={`Media viewer: ${currentItem.caption}`}
@@ -262,7 +280,7 @@ export function MediaLightboxViewer({ items }: MediaLightboxViewerProps) {
                 disabled={zoom <= MIN_ZOOM}
                 aria-label="Zoom out"
                 title="Zoom out"
-                className="inline-flex items-center justify-center rounded border border-white/15 bg-white/5 p-2 text-slate-100 transition-colors hover:bg-white/10 disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded border border-white/15 bg-white/5 p-2 text-slate-100 transition-colors hover:bg-white/10 disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5EEAD4]"
               >
                 <ZoomOut className="h-4 w-4" />
               </button>
@@ -275,7 +293,7 @@ export function MediaLightboxViewer({ items }: MediaLightboxViewerProps) {
                 disabled={zoom >= MAX_ZOOM}
                 aria-label="Zoom in"
                 title="Zoom in"
-                className="inline-flex items-center justify-center rounded border border-white/15 bg-white/5 p-2 text-slate-100 transition-colors hover:bg-white/10 disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded border border-white/15 bg-white/5 p-2 text-slate-100 transition-colors hover:bg-white/10 disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5EEAD4]"
               >
                 <ZoomIn className="h-4 w-4" />
               </button>
@@ -284,7 +302,7 @@ export function MediaLightboxViewer({ items }: MediaLightboxViewerProps) {
                 onClick={resetView}
                 aria-label="Reset view"
                 title="Reset view"
-                className="inline-flex items-center gap-1.5 rounded border border-white/15 bg-white/5 px-2.5 py-2 font-mono-tech text-xs text-slate-100 transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded border border-white/15 bg-white/5 px-3 py-2 font-mono-tech text-xs text-slate-100 transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5EEAD4]"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">Reset</span>
@@ -294,7 +312,7 @@ export function MediaLightboxViewer({ items }: MediaLightboxViewerProps) {
                 download
                 aria-label="Download media"
                 title="Download media"
-                className="inline-flex items-center gap-1.5 rounded border border-[#0F766E] bg-[#0F766E] px-2.5 py-2 font-mono-tech text-xs font-medium text-white transition-colors hover:bg-[#0D9488] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded border border-[#0F766E] bg-[#0F766E] px-3 py-2 font-mono-tech text-xs font-medium text-white transition-colors hover:bg-[#0D9488] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5EEAD4]"
               >
                 <Download className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">Download</span>
@@ -305,7 +323,7 @@ export function MediaLightboxViewer({ items }: MediaLightboxViewerProps) {
                 onClick={closeModal}
                 aria-label="Close media viewer"
                 title="Close (Escape)"
-                className="ml-1 inline-flex items-center justify-center rounded border border-white/15 bg-white/5 p-2 text-slate-100 transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]"
+                className="ml-1 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded border border-white/15 bg-white/5 p-2 text-slate-100 transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5EEAD4]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -319,19 +337,20 @@ export function MediaLightboxViewer({ items }: MediaLightboxViewerProps) {
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerUp}
             onPointerCancel={handlePointerUp}
-            className={`relative flex flex-1 items-center justify-center overflow-hidden select-none ${
+            className={`relative flex flex-1 touch-none items-center justify-center overflow-hidden select-none ${
               isDragging ? "cursor-grabbing" : zoom > 1 ? "cursor-grab" : "cursor-default"
             }`}
           >
             {filteredItems.length > 1 ? (
               <button
                 type="button"
+                onPointerDown={(e) => e.stopPropagation()}
                 onClick={(e) => {
                   e.stopPropagation();
                   showPrev();
                 }}
                 aria-label="Previous image"
-                className="absolute left-3 z-10 inline-flex items-center justify-center rounded-full border border-white/20 bg-[#081426]/80 p-2.5 text-white transition-colors hover:border-[#0F766E] hover:bg-[#0B1F3A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]"
+                className="absolute left-3 z-10 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-white/20 bg-[#081426]/80 p-2.5 text-white transition-colors hover:border-[#5EEAD4] hover:bg-[#0B1F3A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5EEAD4]"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
@@ -351,12 +370,13 @@ export function MediaLightboxViewer({ items }: MediaLightboxViewerProps) {
             {filteredItems.length > 1 ? (
               <button
                 type="button"
+                onPointerDown={(e) => e.stopPropagation()}
                 onClick={(e) => {
                   e.stopPropagation();
                   showNext();
                 }}
                 aria-label="Next image"
-                className="absolute right-3 z-10 inline-flex items-center justify-center rounded-full border border-white/20 bg-[#081426]/80 p-2.5 text-white transition-colors hover:border-[#0F766E] hover:bg-[#0B1F3A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]"
+                className="absolute right-3 z-10 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-white/20 bg-[#081426]/80 p-2.5 text-white transition-colors hover:border-[#5EEAD4] hover:bg-[#0B1F3A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5EEAD4]"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>

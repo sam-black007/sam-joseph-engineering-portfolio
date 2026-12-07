@@ -242,6 +242,11 @@ export function CommandPalette({ open: controlledOpen, onOpenChange }: CommandPa
 
   if (!isOpen) return null;
 
+  const activeEntry = filteredEntries[selectedIndex];
+  const activeOptionId = activeEntry
+    ? `command-palette-option-${activeEntry.id}`
+    : undefined;
+
   const renderGroupIcon = (group: PaletteEntry["group"]) => {
     switch (group) {
       case "Pages":
@@ -272,6 +277,11 @@ export function CommandPalette({ open: controlledOpen, onOpenChange }: CommandPa
           <input
             ref={inputRef}
             type="text"
+            role="combobox"
+            aria-expanded={isOpen}
+            aria-controls="command-palette-listbox"
+            aria-activedescendant={activeOptionId}
+            aria-autocomplete="list"
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);
@@ -286,13 +296,20 @@ export function CommandPalette({ open: controlledOpen, onOpenChange }: CommandPa
             type="button"
             onClick={() => setOpen(false)}
             aria-label="Close command palette"
-            className="rounded p-1 text-[#64748B] transition-colors hover:bg-[#F1F5F9] hover:text-[#0B1F3A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]"
+            className="rounded p-1 text-[#64748B] transition-colors duration-100 motion-reduce:transition-none hover:bg-[#F1F5F9] hover:text-[#0B1F3A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
+        <div className="sr-only" aria-live="polite" aria-atomic="true">
+          {filteredEntries.length === 1
+            ? "1 result available"
+            : `${filteredEntries.length} results available`}
+        </div>
+
         <ul
+          id="command-palette-listbox"
           ref={listRef}
           role="listbox"
           aria-label="Search results"
@@ -306,13 +323,22 @@ export function CommandPalette({ open: controlledOpen, onOpenChange }: CommandPa
             filteredEntries.map((entry, idx) => {
               const active = idx === selectedIndex;
               return (
-                <li key={entry.id} data-index={idx} role="option" aria-selected={active}>
+                <li
+                  key={entry.id}
+                  id={`command-palette-option-${entry.id}`}
+                  data-index={idx}
+                  role="option"
+                  aria-selected={active}
+                >
                   <button
                     type="button"
+                    tabIndex={-1}
                     onMouseEnter={() => setSelectedIndex(idx)}
                     onClick={() => navigateTo(entry.href)}
-                    className={`flex w-full items-center justify-between gap-3 rounded px-3 py-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] ${
-                      active ? "bg-[#F0FDFA] text-[#0B1F3A]" : "text-[#0F172A] hover:bg-[#F8FAFC]"
+                    className={`flex w-full items-center justify-between gap-3 rounded border-l-2 px-3 py-2.5 text-left transition-colors duration-100 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] ${
+                      active
+                        ? "border-[#0F766E] bg-[#F0FDFA] text-[#0B1F3A]"
+                        : "border-transparent text-[#0F172A] hover:bg-[#F8FAFC]"
                     }`}
                   >
                     <div className="flex min-w-0 items-center gap-3">

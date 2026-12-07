@@ -57,7 +57,7 @@ export function DossierIndex({ items }: DossierIndexProps) {
                 <a
                   href={`#${item.id}`}
                   aria-current={active ? "location" : undefined}
-                  className={`inline-flex min-h-[40px] items-center rounded border px-3 py-1.5 font-mono-tech text-xs transition-colors ${
+                  className={`inline-flex min-h-[44px] items-center rounded border px-3 py-1.5 font-mono-tech text-xs transition-colors ${
                     active
                       ? "border-[#0F766E] bg-[#F0FDFA] font-semibold text-[#115E59]"
                       : "border-[#CBD5E1] bg-[#FFFFFF] text-[#475569] hover:border-[#0F766E] hover:text-[#0B1F3A]"

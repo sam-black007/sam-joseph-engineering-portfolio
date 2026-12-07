@@ -280,16 +280,6 @@ export const projects: ProjectItem[] = [
           category: "Prototype",
         },
         {
-          url: "/images/projects/arator-rover/arm_on_rover.jpg",
-          caption: "4-DOF planting arm mounted on rover chassis",
-          category: "CAD & Mechanical",
-        },
-        {
-          url: "/images/projects/arator-rover/3motor.png",
-          caption: "Drivetrain and motor wiring architecture",
-          category: "Circuit & Wiring",
-        },
-        {
           url: "/images/linkedin/arator_v1_side.jpg",
           caption: "ARATOR V1 side view showing 6WD 3D-printed chassis, arm, and auger drill",
           category: "Prototype",
@@ -729,7 +719,7 @@ export const projects: ProjectItem[] = [
         },
         {
           url: "/images/projects/helios-motion-solar-tracker/circuit_schematic.png",
-          caption: "Electrical schematic for dual-MCU and sensor array",
+          caption: "System logic flow diagram for dual-MCU solar tracking and UART telemetry",
           category: "Circuit & Wiring",
         },
         {
@@ -884,7 +874,7 @@ export const projects: ProjectItem[] = [
         },
         {
           url: "/images/projects/prometheus-arm/dh_table.png",
-          caption: "Denavit-Hartenberg (DH) parameter table",
+          caption: "OWR 6-DOF joint specification table (joint limits, velocity, effort, mass)",
           category: "CAD & Mechanical",
         },
         {
@@ -1016,7 +1006,7 @@ export const projects: ProjectItem[] = [
         },
         {
           url: "/images/projects/diabetes-risk-intelligence/5_model_comparison.png",
-          caption: "5-model ensemble performance comparison",
+          caption: "3-model comparison (Logistic Regression, SVM, Random Forest)",
           category: "Testing & Results",
         },
         {
