@@ -25,6 +25,7 @@ import { StlModelViewer } from "@/components/StlModelViewer";
 import { DossierIndex } from "@/components/DossierIndex";
 import { GitHubRepoBadge } from "@/components/GitHubRepoBadge";
 import { PrintDossierButton } from "@/components/PrintDossierButton";
+import { SignalTraceInspector } from "@/components/SignalTraceInspector";
 import { withBasePath } from "@/lib/assetPath";
 
 interface ProjectPageProps {
@@ -445,6 +446,8 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 </p>
               )}
             </div>
+
+            <SignalTraceInspector slug={project.slug} />
           </section>
 
           {/* E. System Architecture & Software/AI Stack */}

@@ -9,6 +9,7 @@ import { ProjectCard } from "@/components/ProjectCard";
 import { DomainBadge } from "@/components/DomainBadge";
 import { HeroTypewriter } from "@/components/HeroTypewriter";
 import { HeroShowcase } from "@/components/HeroShowcase";
+import { HardwareReelCard } from "@/components/HardwareReelCard";
 import { CommandSearchTrigger } from "@/components/CommandSearchTrigger";
 import { LabTelemetryStrip } from "@/components/LabTelemetryStrip";
 import { FlagshipMetricsStrip } from "@/components/FlagshipMetricsStrip";
@@ -444,9 +445,6 @@ export default function HomePage() {
                 </div>
               </Link>
             ))}
-            <div className="lg:col-span-6">
-              <HeroShowcase rexStl={rexProject?.stlModel} />
-            </div>
           </div>
         </div>
       </section>
@@ -481,38 +479,13 @@ export default function HomePage() {
                 href: "/projects/ai-ml-smart-dustbin",
               },
             ].map((reel) => (
-              <div
+              <HardwareReelCard
                 key={reel.src}
-                className="flex flex-col justify-between overflow-hidden rounded border border-[#CBD5E1] bg-[#FFFFFF]"
-              >
-                <div className="bg-[#081426]">
-                  <video
-                    src={withBasePath(reel.src)}
-                    controls
-                    muted
-                    playsInline
-                    preload="metadata"
-                    className="aspect-video w-full object-contain"
-                  />
-                </div>
-                <div className="flex items-center justify-between gap-3 border-t border-[#E2E8F0] p-4">
-                  <div>
-                    <p className="font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[#0F766E]">
-                      {reel.tag}
-                    </p>
-                    <h3 className="mt-0.5 font-heading text-sm font-semibold text-[#0B1F3A]">
-                      {reel.title}
-                    </h3>
-                  </div>
-                  <Link
-                    href={reel.href}
-                    className="inline-flex shrink-0 items-center gap-1 font-mono-tech text-xs font-semibold text-[#0F766E] hover:underline"
-                  >
-                    <span>Dossier</span>
-                    <ArrowRight className="h-3 w-3" />
-                  </Link>
-                </div>
-              </div>
+                src={reel.src}
+                tag={reel.tag}
+                title={reel.title}
+                href={reel.href}
+              />
             ))}
           </div>
         </div>
