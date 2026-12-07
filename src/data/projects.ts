@@ -921,6 +921,8 @@ export const projects: ProjectItem[] = [
     status: "Full-Stack ML App Built",
     statusTone: "caution",
     repoUrl: "https://github.com/sam-black007/diabetes-prediction",
+    liveUrl:
+      "https://diabetes-prediction-hrdxe713n-b-sam-josephtimothys-projects.vercel.app/",
     summary:
       "Explainable diabetes risk screening-support platform combining a 5-model soft-voting ensemble (LR, RF, GB, SVM, XGBoost) with Platt probability calibration, Tree-SHAP feature attributions, 90% conformal prediction intervals, FastAPI, Next.js 14 PWA, FHIR/CDA exports, wearable connectors, and Gemini 3.5 Flash synthesis.",
     problemStatement:
@@ -977,8 +979,14 @@ export const projects: ProjectItem[] = [
       },
     ],
     media: {
-      primaryImage: "/images/projects/diabetes-risk-intelligence/clinical_results_shap.png",
+      primaryImage: "/images/projects/diabetes-risk-intelligence/live_vercel_app.png",
       gallery: [
+        {
+          url: "/images/projects/diabetes-risk-intelligence/live_vercel_app.png",
+          caption:
+            "DiabetesRisk Intelligence live Vercel app — Metabolic Health & Diabetes Risk Evaluation System",
+          category: "Testing & Results",
+        },
         {
           url: "/images/projects/diabetes-risk-intelligence/clinical_results_shap.png",
           caption: "Clinical results view with Tree-SHAP simulator",
