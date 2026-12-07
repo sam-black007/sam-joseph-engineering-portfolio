@@ -405,13 +405,8 @@ export const projects: ProjectItem[] = [
       },
     ],
     media: {
-      primaryImage: "/images/projects/intent-assistive-wheelchair/dashboard.png",
+      primaryImage: "/images/projects/intent-assistive-wheelchair/hardware-1.jpeg",
       gallery: [
-        {
-          url: "/images/projects/intent-assistive-wheelchair/dashboard.png",
-          caption: "SoftAP live telemetry and calibration console",
-          category: "Testing & Results",
-        },
         {
           url: "/images/projects/intent-assistive-wheelchair/hardware-1.jpeg",
           caption: "INTENT wheelchair hardware prototype setup",
@@ -421,6 +416,11 @@ export const projects: ProjectItem[] = [
           url: "/images/projects/intent-assistive-wheelchair/hardware-2.jpeg",
           caption: "Wearable gesture transmitter and chassis receiver hardware",
           category: "Prototype",
+        },
+        {
+          url: "/images/projects/intent-assistive-wheelchair/dashboard.png",
+          caption: "SoftAP live telemetry and calibration console",
+          category: "Testing & Results",
         },
         {
           url: "/images/projects/intent-assistive-wheelchair/wiring.svg",
@@ -558,8 +558,13 @@ export const projects: ProjectItem[] = [
       },
     ],
     media: {
-      primaryImage: "/images/projects/synterra-precision-ag/dashboard_live.png",
+      primaryImage: "/images/projects/synterra-precision-ag/esp32_hardware_setup.jpg",
       gallery: [
+        {
+          url: "/images/projects/synterra-precision-ag/esp32_hardware_setup.jpg",
+          caption: "ESP32 sensor and 5V relay pump hardware testbed",
+          category: "Prototype",
+        },
         {
           url: "/images/projects/synterra-precision-ag/dashboard_live.png",
           caption: "SYNTERRA live telemetry and irrigation dashboard",
@@ -579,11 +584,6 @@ export const projects: ProjectItem[] = [
           url: "/images/projects/synterra-precision-ag/irrigation_watchdog_live.png",
           caption: "Live irrigation watchdog and relay control status",
           category: "Testing & Results",
-        },
-        {
-          url: "/images/projects/synterra-precision-ag/esp32_hardware_setup.jpg",
-          caption: "ESP32 sensor and 5V relay pump hardware testbed",
-          category: "Prototype",
         },
         {
           url: "/images/projects/synterra-precision-ag/hardware_schematic_2d.png",
