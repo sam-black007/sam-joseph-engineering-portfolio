@@ -18,11 +18,11 @@ function subscribe(callback: () => void) {
 function getSnapshot(): boolean {
   const saved = window.localStorage.getItem(STORAGE_KEY);
   if (saved) return saved === "dark";
-  return window.matchMedia("(prefers-color-scheme: dark)").matches;
+  return true;
 }
 
 function getServerSnapshot(): boolean {
-  return false;
+  return true;
 }
 
 export function ThemeToggle({ compact = false }: { compact?: boolean }) {

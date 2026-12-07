@@ -115,43 +115,69 @@ h4,
   }
 }
 
-/* Deep Navy Engineering Dark Mode */
+/* Obsidian & Amber/Gold Robotics Engineering Theme */
+html.dark :focus-visible {
+  outline: 2px solid #f59e0b;
+}
+
 html.dark body {
-  background-color: #081426;
+  background-color: #07080a;
   color: #f8fafc;
 }
 
 html.dark header {
-  background-color: rgba(8, 20, 38, 0.96) !important;
-  border-color: #1e3a5f !important;
+  background-color: rgba(7, 8, 10, 0.96) !important;
+  border-color: #272b36 !important;
+}
+
+html.dark footer {
+  background-color: #050608 !important;
+  border-color: #272b36 !important;
 }
 
 html.dark .bg-lab-grid {
-  background-color: #081426 !important;
+  background-color: #07080a !important;
   background-image:
-    linear-gradient(to right, rgba(30, 58, 95, 0.45) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(30, 58, 95, 0.45) 1px, transparent 1px);
+    linear-gradient(to right, rgba(245, 158, 11, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 158, 11, 0.06) 1px, transparent 1px);
 }
 
 html.dark [class*="bg-[#FFFFFF]"],
 html.dark .bg-white {
-  background-color: #0b1f3a !important;
+  background-color: #111318 !important;
 }
 
 html.dark [class*="bg-[#F8FAFC]"] {
-  background-color: #0f2747 !important;
+  background-color: #161922 !important;
 }
 
 html.dark [class*="bg-[#F1F5F9]"] {
-  background-color: #132d52 !important;
+  background-color: #1d212c !important;
+}
+
+html.dark [class*="bg-[#081426]"] {
+  background-color: #0a0c10 !important;
+}
+
+html.dark [class*="bg-[#0B1F3A]"] {
+  background-color: #141720 !important;
+}
+
+html.dark [class*="bg-[#0F766E]"] {
+  background-color: #b45309 !important;
+}
+
+html.dark [class*="hover:bg-[#115E59]"]:hover,
+html.dark [class*="hover:bg-[#0F766E]"]:hover {
+  background-color: #d97706 !important;
 }
 
 html.dark [class*="bg-[#F0FDFA]"] {
-  background-color: rgba(13, 148, 136, 0.16) !important;
+  background-color: rgba(245, 158, 11, 0.14) !important;
 }
 
 html.dark [class*="bg-[#FFFBEB]"] {
-  background-color: rgba(180, 83, 9, 0.18) !important;
+  background-color: rgba(245, 158, 11, 0.18) !important;
 }
 
 html.dark [class*="bg-[#F0FDF4]"] {
@@ -172,8 +198,10 @@ html.dark [class*="text-[#64748B]"] {
 }
 
 html.dark [class*="text-[#0F766E]"],
-html.dark [class*="text-[#115E59]"] {
-  color: #2dd4bf !important;
+html.dark [class*="text-[#115E59]"],
+html.dark [class*="text-[#0D9488]"],
+html.dark [class*="text-[#5EEAD4]"] {
+  color: #fbbf24 !important;
 }
 
 html.dark [class*="text-[#92400E]"] {
@@ -185,17 +213,31 @@ html.dark [class*="text-[#166534]"] {
 }
 
 html.dark [class*="border-[#E2E8F0]"],
-html.dark [class*="border-[#CBD5E1]"] {
-  border-color: #1e3a5f !important;
+html.dark [class*="border-[#CBD5E1]"],
+html.dark [class*="border-[#132D52]"],
+html.dark [class*="border-[#1E3A5F]"] {
+  border-color: #272b36 !important;
+}
+
+html.dark [class*="border-[#0F766E]"] {
+  border-color: rgba(245, 158, 11, 0.45) !important;
+}
+
+html.dark [class*="border-t-[#0F766E]"]:hover {
+  border-top-color: #f59e0b !important;
+}
+
+html.dark [class*="border-b-[#0F766E]"] {
+  border-bottom-color: #f59e0b !important;
 }
 
 html.dark [class*="divide-[#E2E8F0]"] > :not(:last-child) {
-  border-color: #1e3a5f !important;
+  border-color: #272b36 !important;
 }
 
 html.dark [class*="bg-[#0B1F3A]"][class*="text-[#FFFFFF]"],
 html.dark [class*="bg-[#0B1F3A]"] [class*="text-[#FFFFFF]"] {
-  background-color: #132d52 !important;
+  background-color: #181c26 !important;
   color: #ffffff !important;
 }
 

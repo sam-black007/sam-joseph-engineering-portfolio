@@ -41,16 +41,16 @@ export const metadata: Metadata = {
     siteName: `${profileData.name} Engineering Portfolio`,
     images: [
       {
-        url: "/images/og-banner.png",
+        url: "/images/og-banner.jpg",
         width: 1200,
-        height: 675,
-        alt: "Sam Joseph — Robotics, UAV & AI Engineering Portfolio",
+        height: 450,
+        alt: "Sam Joseph — Design. Build. Innovate. Automate. Robotics, UAV & AI Portfolio",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    images: ["/images/og-banner.png"],
+    images: ["/images/og-banner.jpg"],
   },
 };
 
@@ -64,7 +64,7 @@ export default function RootLayout({
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('sj_portfolio_theme');var d=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;if(d)document.documentElement.classList.add('dark');}catch(e){}})();`,
+            __html: `(function(){try{var t=localStorage.getItem('sj_portfolio_theme');var d=t?t==='dark':true;if(d)document.documentElement.classList.add('dark');}catch(e){document.documentElement.classList.add('dark');}})();`,
           }}
         />
       </head>

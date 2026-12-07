@@ -186,6 +186,24 @@ export default function HomePage() {
 
       <LabTelemetryStrip />
 
+      {/* Flagship Identity Banner */}
+      <section className="border-b border-[#E2E8F0] bg-[#07080A] py-8">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="relative overflow-hidden rounded border border-[#F59E0B]/35 bg-[#07080A] shadow-lg">
+            <div className="relative aspect-[16/6] w-full">
+              <Image
+                src={withBasePath("/images/og-banner.jpg")}
+                alt="Sam Joseph — Design. Build. Innovate. Automate. Robotics, Drones, AI & CAD Engineering"
+                fill
+                priority
+                sizes="(max-width: 1280px) 100vw, 1280px"
+                className="object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* 01 // Engineering Domains */}
       <section className="border-b border-[#E2E8F0] bg-[#F8FAFC] py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
