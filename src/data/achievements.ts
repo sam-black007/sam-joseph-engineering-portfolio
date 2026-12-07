@@ -16,11 +16,11 @@ export const achievements: AchievementItem[] = [
       "Exhibited a custom-built multirotor UAV platform integrated with LiDAR alongside Skylume Visions.",
   },
   {
-    title: "Smart India Hackathon (SIH) — Smart Waste Management Prototype",
+    title: "Smart India Hackathon (SIH) 2025 — Nominated for Finals",
     category: "Competition / Hackathon",
     status: "Verified via LinkedIn",
     notes:
-      "Developed an AI/ML-assisted Smart Bin / Smart Dustbin prototype using Raspberry Pi, ESP32, and embedded sensing.",
+      "Nominated for the SIH 2025 Finals with an AI/ML-assisted Smart Waste Management Dustbin prototype (Raspberry Pi 4B, ESP32, and EfficientNetV2-S).",
   },
   {
     title: "AICTE IDEA Lab, Sathyabama Institute — Innovation & Prototyping Workshop",
