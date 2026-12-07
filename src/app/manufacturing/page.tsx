@@ -150,6 +150,12 @@ const HARDWARE_GALLERY_ITEMS: MediaLightboxItem[] = [
       "AI/ML Smart Dustbin (SIH) — Raspberry Pi, ESP32 & ML waste-sorting hardware prototype",
     category: "Prototype",
   },
+  {
+    url: "/images/linkedin/ros2_gazebo_lidar.jpg",
+    caption:
+      "ROS 2 Gazebo — Mobile robot keyboard teleoperation and real-time LiDAR scan simulation",
+    category: "Testing & Results",
+  },
 ];
 
 const GALLERY_DOSSIER_LINKS: { label: string; scope: string; href: string }[] = [

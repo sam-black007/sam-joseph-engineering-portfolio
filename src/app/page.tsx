@@ -6,6 +6,34 @@ import { experiences as experienceEntries } from "@/data/experience";
 import { SectionHeader } from "@/components/SectionHeader";
 import { ProjectCard } from "@/components/ProjectCard";
 import { DomainBadge } from "@/components/DomainBadge";
+import { withBasePath } from "@/lib/assetPath";
+
+const MANUFACTURING_ROBOTICS_GALLERY = [
+  {
+    src: "/images/linkedin/rex_threx_assembly.jpg",
+    tag: "ROBOTICS // 3D PRINTING",
+    title: "REX 12-DOF Quadruped Assembly",
+    href: "/projects/rex-quadruped-robot",
+  },
+  {
+    src: "/images/linkedin/arator_v1_side.jpg",
+    tag: "MECHATRONICS // FIELD ROVER",
+    title: "ARATOR 6WD & 4-DOF Planting Arm",
+    href: "/projects/arator-rover",
+  },
+  {
+    src: "/images/linkedin/uav_800kmh_cad.jpg",
+    tag: "CAD / CFD / FEA",
+    title: "920 mm High-Speed UAV Airframe",
+    href: "/manufacturing",
+  },
+  {
+    src: "/images/linkedin/ros2_gazebo_lidar.jpg",
+    tag: "ROS 2 // GAZEBO LIDAR",
+    title: "Mobile Robot Teleop & LiDAR Scan",
+    href: "/manufacturing",
+  },
+];
 
 export default function HomePage() {
   const featuredProjects = projects.filter((p) => p.featured);
@@ -206,7 +234,114 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 04 // Manufacturing & Research CTA */}
+      {/* 04 // Manufacturing & Robotics Skills Showcase */}
+      <section className="border-b border-[#E2E8F0] bg-[#FFFFFF] py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+            <SectionHeader
+              index="04 // HANDS-ON FABRICATION & ROBOTICS"
+              title="Manufacturing & Robotics Capabilities"
+              subtitle="End-to-end physical realization from parametric CAD and additive manufacturing to multi-DOF robotic integration and simulation."
+            />
+            <Link
+              href="/manufacturing"
+              className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-semibold text-[#0F766E] hover:underline"
+            >
+              <span>Full Manufacturing Gallery</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+
+          <div className="grid gap-6 lg:grid-cols-2">
+            {/* Manufacturing & CAD Card */}
+            <div className="rounded border border-[#CBD5E1] bg-[#F8FAFC] p-6">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono-tech text-xs font-semibold uppercase tracking-wider text-[#0F766E]">
+                  CAD &amp; MANUFACTURING
+                </span>
+                <DomainBadge label="Hands-On + Shop-Floor Exposure" tone="teal" />
+              </div>
+              <h3 className="mt-2 font-heading text-lg font-semibold text-[#0B1F3A]">
+                Mechanical Design, 3D Printing &amp; Machining
+              </h3>
+              <ul className="mt-4 space-y-2 text-sm text-[#475569]">
+                <li className="flex items-start gap-2">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0F766E]" aria-hidden="true" />
+                  <span>
+                    <strong className="font-semibold text-[#0B1F3A]">Personally Operated:</strong>{" "}
+                    SolidWorks &amp; Fusion 360 parametric CAD, FDM 3D printing (STL prep &amp; tolerance tuning), mechatronic assembly, and component fit checks.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0F766E]" aria-hidden="true" />
+                  <span>
+                    <strong className="font-semibold text-[#0B1F3A]">Assisted / Observed Exposure:</strong>{" "}
+                    CNC milling, CNC routing, VMC machining, CO₂ laser cutting, and 3D scanning at Skylume Visions.
+                  </span>
+                </li>
+              </ul>
+            </div>
+
+            {/* Robotics & Embedded Control Card */}
+            <div className="rounded border border-[#CBD5E1] bg-[#F8FAFC] p-6">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono-tech text-xs font-semibold uppercase tracking-wider text-[#0F766E]">
+                  ROBOTICS &amp; CONTROL
+                </span>
+                <DomainBadge label="Hardware + Simulation" tone="navy" />
+              </div>
+              <h3 className="mt-2 font-heading text-lg font-semibold text-[#0B1F3A]">
+                Kinematics, Embedded Actuation &amp; Simulation
+              </h3>
+              <ul className="mt-4 space-y-2 text-sm text-[#475569]">
+                <li className="flex items-start gap-2">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0F766E]" aria-hidden="true" />
+                  <span>
+                    <strong className="font-semibold text-[#0B1F3A]">Robotics Middleware &amp; Sim:</strong>{" "}
+                    ROS 1 Noetic, ROS 2 Humble/Jazzy, MoveIt! 1.1 (IKFast, OMPL, Pilz), Gazebo 11, OctoMap, and PyBullet physics simulation.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0F766E]" aria-hidden="true" />
+                  <span>
+                    <strong className="font-semibold text-[#0B1F3A]">Physical Platforms:</strong>{" "}
+                    12-DOF quadruped locomotion (REX), 6WD skid-steer &amp; 4-DOF arm (ARATOR), dual-ESP32 ESP-NOW wheelchair (INTENT), and 6-DOF arm architecture (PROMETHEUS).
+                  </span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          {/* 4-Card Visual Proof Strip */}
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {MANUFACTURING_ROBOTICS_GALLERY.map((item) => (
+              <Link
+                key={item.title}
+                href={item.href}
+                className="group overflow-hidden rounded border border-[#CBD5E1] bg-[#FFFFFF] transition-colors hover:border-[#0F766E]"
+              >
+                <div className="aspect-[16/10] w-full overflow-hidden border-b border-[#E2E8F0] bg-[#081426]">
+                  <img
+                    src={withBasePath(item.src)}
+                    alt={item.title}
+                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transform-none"
+                  />
+                </div>
+                <div className="p-3.5">
+                  <p className="font-mono-tech text-[10px] font-medium uppercase tracking-wider text-[#0F766E]">
+                    {item.tag}
+                  </p>
+                  <p className="mt-1 font-heading text-sm font-semibold text-[#0B1F3A] group-hover:text-[#0F766E]">
+                    {item.title}
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 05 // Manufacturing & Research CTA */}
       <section className="bg-[#FFFFFF] py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-6 md:grid-cols-2">
@@ -220,9 +355,9 @@ export default function HomePage() {
                   Manufacturing &amp; Prototyping Pipeline
                 </h2>
                 <p className="text-sm leading-relaxed text-[#CBD5E1]">
-                  From SolidWorks CAD and tolerance checks to FDM/SLA 3D
-                  printing, CNC exposure, carbon-fiber composite fabrication,
-                  and hardware bench validation.
+                  From SolidWorks and Fusion 360 CAD to FDM 3D printing,
+                  assisted CNC/VMC &amp; CO₂ laser exposure, mechatronic
+                  assembly, and hardware validation.
                 </p>
               </div>
               <div className="mt-6">
@@ -230,7 +365,7 @@ export default function HomePage() {
                   href="/manufacturing"
                   className="inline-flex items-center gap-2 rounded border border-[#0F766E] bg-[#0F766E] px-4 py-2 text-sm font-semibold text-[#FFFFFF] transition-colors hover:bg-[#115E59]"
                 >
-                  <span>Inspect 6-Stage Pipeline</span>
+                  <span>Explore Manufacturing &amp; Gallery</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
