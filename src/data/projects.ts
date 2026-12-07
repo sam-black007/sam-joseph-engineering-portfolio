@@ -1094,6 +1094,8 @@ export const projects: ProjectItem[] = [
     status: "Internship Contribution",
     statusTone: "verified",
     repoUrl: "",
+    liveUrl:
+      "https://www.linkedin.com/posts/sam-josephtimothyh007_drone-uav-robotics-ugcPost-7483122313903693824-tnHV/",
     summary:
       "Contributed to structural CAD refinement, additive manufacturing preparation, mechanical sub-assembly integration, and pre-flight test preparation for a cargo-transport UAV platform at Skylume Visions.",
     problemStatement:
@@ -1145,8 +1147,17 @@ export const projects: ProjectItem[] = [
       },
     ],
     media: {
+      primaryImage: "/images/linkedin/skylume_flight_session_poster.jpg",
+      gallery: [
+        {
+          url: "/images/linkedin/skylume_flight_session_poster.jpg",
+          caption:
+            "Skylume Visions quadcopter flight session video still — practical exposure to flight dynamics and control systems (full video linked on LinkedIn)",
+          category: "Testing & Results",
+        },
+      ],
       diagramNote:
-        "Company internship project at Skylume Visions / Sky Lume. Public photos and internal CAD files are withheld out of respect for organizational IP.",
+        "Flight-session video post published on LinkedIn (https://lnkd.in/p/gTwMq3Ri); internal CAD and proprietary company files remain withheld out of respect for organizational IP.",
     },
     disclaimer:
       "Internship contribution at Skylume Visions / Sky Lume. Direct work covered CAD refinement, FDM prep, mechanical assembly, fit checks, and test-prep exposure; CNC/VMC/laser/3D-scanning were assisted or observed.",
