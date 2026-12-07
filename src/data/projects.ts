@@ -1363,6 +1363,21 @@ export const projects: ProjectItem[] = [
     ],
     media: {
       primaryImage: "/images/linkedin/smart_dustbin_sih.jpg",
+      primaryVideo: "/videos/smart-dustbin-test.mp4",
+      videos: [
+        {
+          url: "/videos/smart-dustbin-test.mp4",
+          label: "HARDWARE & SEGREGATION TEST",
+          caption:
+            "Smart Dustbin hardware test — Raspberry Pi 4B, ESP32, and servo/stepper waste segregation",
+        },
+        {
+          url: "/videos/smart-dustbin-ml-validation.mp4",
+          label: "ML MODEL VALIDATION",
+          caption:
+            "EfficientNetV2-S waste classification model validation and live inference",
+        },
+      ],
       gallery: [
         {
           url: "/images/linkedin/smart_dustbin_sih.jpg",

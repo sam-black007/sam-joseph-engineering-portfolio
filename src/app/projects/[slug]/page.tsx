@@ -293,12 +293,50 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           </section>
 
           {/* B. Actual Project Photographs & Interactive Media Viewer */}
-          {(galleryItems.length > 0 || project.media.primaryVideo) ? (
+          {(galleryItems.length > 0 ||
+            project.media.primaryVideo ||
+            (project.media.videos && project.media.videos.length > 0)) ? (
             <section id="media-viewer" className="scroll-mt-24 space-y-4">
               <h2 className="font-heading text-2xl font-semibold text-[#0B1F3A]">
                 B. Project Photographs &amp; Interactive Media Viewer
               </h2>
-              {project.media.primaryVideo ? (
+              {project.media.videos && project.media.videos.length > 0 ? (
+                <div
+                  className={`grid gap-4 ${
+                    project.media.videos.length > 1 ? "md:grid-cols-2" : ""
+                  }`}
+                >
+                  {project.media.videos.map((vid) => (
+                    <div
+                      key={vid.url}
+                      className="overflow-hidden rounded border border-[#CBD5E1] bg-[#081426]"
+                    >
+                      <div className="flex items-center justify-between border-b border-[#132D52] px-4 py-2">
+                        <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[#0D9488]">
+                          {vid.label ?? "VIDEO // DEMONSTRATION"}
+                        </span>
+                        <span className="font-mono-tech text-[11px] text-[#94A3B8]">
+                          MP4 PLAYBACK
+                        </span>
+                      </div>
+                      <video
+                        src={withBasePath(vid.url)}
+                        poster={
+                          project.media.primaryImage
+                            ? withBasePath(project.media.primaryImage)
+                            : undefined
+                        }
+                        controls
+                        playsInline
+                        className="aspect-video w-full bg-[#081426] object-contain"
+                      />
+                      <p className="border-t border-[#132D52] bg-[#0B1F3A] px-4 py-2.5 text-xs text-[#CBD5E1]">
+                        {vid.caption}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              ) : project.media.primaryVideo ? (
                 <div className="overflow-hidden rounded border border-[#CBD5E1] bg-[#081426]">
                   <div className="flex items-center justify-between border-b border-[#132D52] px-4 py-2">
                     <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[#0D9488]">

@@ -130,6 +130,7 @@ export interface ProjectItem {
   media: {
     primaryImage?: string;
     primaryVideo?: string;
+    videos?: { url: string; caption: string; label?: string }[];
     gallery?: { url: string; caption: string; category?: MediaCategory }[];
     diagramNote?: string;
   };
