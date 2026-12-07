@@ -1,0 +1,349 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight, Camera, Eye, Layers, UserCheck, Wrench } from "lucide-react";
+import { manufacturingOverview, manufacturingStages } from "@/data/manufacturing";
+import { DomainBadge } from "@/components/DomainBadge";
+import {
+  MediaLightboxViewer,
+  type MediaLightboxItem,
+} from "@/components/MediaLightboxViewer";
+
+export const metadata: Metadata = {
+  title: "Engineering, Manufacturing & Prototyping",
+  description:
+    "Structured manufacturing and prototyping capabilities spanning CAD, FDM additive manufacturing, assisted CNC/VMC machining exposure, mechatronic assembly, and hardware validation.",
+};
+
+const HARDWARE_GALLERY_ITEMS: MediaLightboxItem[] = [
+  {
+    url: "/images/projects/arator-rover/complete-project.jpg",
+    caption:
+      "ARATOR 6WD Rover — Complete fabricated chassis, plow, and rotary auger assembly",
+    category: "Prototype",
+  },
+  {
+    url: "/images/projects/arator-rover/arm_on_rover.jpg",
+    caption: "ARATOR — 4-DOF SG90 planting arm mounted on rover frame",
+    category: "Prototype",
+  },
+  {
+    url: "/images/projects/arator-rover/3motor.png",
+    caption: "ARATOR — High-current motor driver and drivetrain wiring layout",
+    category: "Circuit & Wiring",
+  },
+  {
+    url: "/images/projects/intent-assistive-wheelchair/hardware-1.jpeg",
+    caption:
+      "INTENT — Physical wheelchair prototype with ultrasonic & ESP32 sensor rig",
+    category: "Prototype",
+  },
+  {
+    url: "/images/projects/intent-assistive-wheelchair/hardware-2.jpeg",
+    caption:
+      "INTENT — Motor driver, E-stop, and embedded power distribution harness",
+    category: "Circuit & Wiring",
+  },
+  {
+    url: "/images/projects/intent-assistive-wheelchair/wiring.svg",
+    caption:
+      "INTENT — Dual-MCU UART and hardware safety E-stop wiring schematic",
+    category: "Circuit & Wiring",
+  },
+  {
+    url: "/images/projects/synterra-precision-ag/esp32_hardware_setup.jpg",
+    caption:
+      "SYNTERRA — ESP32 field telemetry node, relay, and moisture sensor bench setup",
+    category: "Prototype",
+  },
+  {
+    url: "/images/projects/synterra-precision-ag/hardware_schematic_2d.png",
+    caption:
+      "SYNTERRA — 2D hardware schematic for sensor and irrigation relay integration",
+    category: "Circuit & Wiring",
+  },
+  {
+    url: "/images/projects/helios-motion-solar-tracker/hardware.jpg",
+    caption:
+      "HELIOS MOTION — Dual-axis solar tracker mechanical frame and LDR sensor mount",
+    category: "Prototype",
+  },
+  {
+    url: "/images/projects/helios-motion-solar-tracker/circuit_schematic.png",
+    caption:
+      "HELIOS MOTION — Dual-MCU UART, L298N, and servo actuation schematic",
+    category: "Circuit & Wiring",
+  },
+  {
+    url: "/images/projects/prometheus-arm/robot_model_preview.png",
+    caption:
+      "PROMETHEUS — 6-DOF manipulator URDF/Xacro kinematic model preview",
+    category: "CAD & Mechanical",
+  },
+  {
+    url: "/images/projects/prometheus-arm/kinematic_chain.png",
+    caption: "PROMETHEUS — Articulated link & joint kinematic chain diagram",
+    category: "CAD & Mechanical",
+  },
+  {
+    url: "/images/projects/rex-quadruped-robot/walking.gif",
+    caption:
+      "REX — 12-DOF 3D-printed STL v2.2 quadruped walking gait test",
+    category: "Prototype",
+  },
+  {
+    url: "/images/projects/rex-quadruped-robot/walking-2.gif",
+    caption:
+      "REX — Servo articulation and leg linkage locomotion verification",
+    category: "Testing & Results",
+  },
+];
+
+const GALLERY_DOSSIER_LINKS: { label: string; scope: string; href: string }[] = [
+  {
+    label: "ARATOR Rover",
+    scope: "6WD Chassis, Plow, Auger & 4-DOF Arm",
+    href: "/projects/arator-rover",
+  },
+  {
+    label: "INTENT Wheelchair",
+    scope: "Assistive Frame, E-Stop & Wiring",
+    href: "/projects/intent-assistive-wheelchair",
+  },
+  {
+    label: "SYNTERRA Platform",
+    scope: "ESP32 Telemetry & Relay Hardware",
+    href: "/projects/synterra-precision-ag",
+  },
+  {
+    label: "HELIOS MOTION",
+    scope: "Dual-Axis Tracker & Dual-MCU Rig",
+    href: "/projects/helios-motion-solar-tracker",
+  },
+  {
+    label: "PROMETHEUS Arm",
+    scope: "6-DOF URDF/Xacro & Kinematic CAD",
+    href: "/projects/prometheus-arm",
+  },
+  {
+    label: "REX Quadruped",
+    scope: "3D-Printed STL v2.2 & Servo Assembly",
+    href: "/projects/rex-quadruped-robot",
+  },
+];
+
+function isAssistedExposure(exposureLevel: string): boolean {
+  return /assisted|observed/i.test(exposureLevel);
+}
+
+export default function ManufacturingPage() {
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      {/* Header */}
+      <div className="border-b border-[#E2E8F0] pb-10">
+        <p className="font-mono-tech text-xs font-medium uppercase tracking-widest text-[#0F766E]">
+          REALIZATION // CAD TO FABRICATED HARDWARE
+        </p>
+        <h1 className="mt-2 font-heading text-3xl font-bold tracking-tight text-[#0B1F3A] sm:text-4xl">
+          Engineering, Manufacturing &amp; Prototyping
+        </h1>
+        <p className="mt-3 max-w-3xl text-base leading-relaxed text-[#475569]">
+          {manufacturingOverview.summary}
+        </p>
+
+        {/* Explicit Exposure Distinction Legend */}
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
+          <div className="rounded border border-[#0F766E]/30 bg-[#F0FDFA] p-4">
+            <div className="flex items-center gap-2 font-mono-tech text-xs font-semibold uppercase tracking-wider text-[#115E59]">
+              <UserCheck className="h-4 w-4" aria-hidden="true" />
+              <span>Personally Operated</span>
+            </div>
+            <p className="mt-1.5 text-xs leading-relaxed text-[#0F172A]">
+              Direct hands-on ownership: parametric CAD (SolidWorks / Fusion
+              360), FDM 3D printing, mechanical sub-assembly, wiring harnesses,
+              and benchtop validation.
+            </p>
+          </div>
+          <div className="rounded border border-[#B45309]/30 bg-[#FFFBEB] p-4">
+            <div className="flex items-center gap-2 font-mono-tech text-xs font-semibold uppercase tracking-wider text-[#92400E]">
+              <Eye className="h-4 w-4" aria-hidden="true" />
+              <span>Assisted / Observed Exposure</span>
+            </div>
+            <p className="mt-1.5 text-xs leading-relaxed text-[#92400E]">
+              Shop-floor internship exposure (Skylume Visions / Sky Lume):
+              assisted and observed CNC milling/routing, VMC, CO2 laser cutting,
+              and 3D scanning—explicitly separated from solo machinist claims.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* End-to-End Horizontal Flow Indicator */}
+      <div className="mt-10 rounded border border-[#CBD5E1] bg-[#0B1F3A] p-5 text-[#FFFFFF]">
+        <div className="flex items-center gap-2 font-mono-tech text-xs text-[#0D9488]">
+          <Layers className="h-4 w-4" aria-hidden="true" />
+          <span>END-TO-END REALIZATION WORKFLOW</span>
+        </div>
+        <div className="mt-4 grid gap-2 sm:grid-cols-3 lg:grid-cols-6">
+          {manufacturingStages.map((stage) => (
+            <div
+              key={stage.code}
+              className="rounded border border-[#132D52] bg-[#081426] p-3"
+            >
+              <span className="font-mono-tech text-[10px] font-semibold text-[#0D9488]">
+                {stage.code}
+              </span>
+              <p className="mt-1 font-heading text-xs font-semibold text-[#FFFFFF]">
+                {stage.title}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Manufacturing Domains Grid */}
+      <div className="mt-10 grid gap-6 md:grid-cols-2">
+        {manufacturingStages.map((stage) => {
+          const assisted = isAssistedExposure(stage.exposureLevel);
+          return (
+            <article
+              key={stage.code}
+              className="flex flex-col justify-between rounded border border-[#CBD5E1] bg-[#FFFFFF] p-6"
+            >
+              <div className="space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] pb-3">
+                  <div className="flex items-center gap-2">
+                    <Wrench
+                      className="h-4 w-4 text-[#0F766E]"
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono-tech text-xs font-semibold text-[#0F766E]">
+                      {stage.code}
+                    </span>
+                  </div>
+                  <DomainBadge
+                    label={
+                      assisted
+                        ? `Assisted / Observed · ${stage.exposureLevel}`
+                        : `Personally Operated · ${stage.exposureLevel}`
+                    }
+                    tone={assisted ? "caution" : "teal"}
+                  />
+                </div>
+
+                <div>
+                  <h2 className="font-heading text-xl font-semibold text-[#0B1F3A]">
+                    {stage.title}
+                  </h2>
+                  <p className="mt-2 text-sm leading-relaxed text-[#475569]">
+                    {stage.scope}
+                  </p>
+                </div>
+
+                <div>
+                  <h3 className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
+                    Processes &amp; Tooling
+                  </h3>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {stage.processesAndTools.map((tool) => (
+                      <span
+                        key={tool}
+                        className="rounded border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 font-mono-tech text-xs text-[#0F172A]"
+                      >
+                        {tool}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="rounded border border-[#E2E8F0] bg-[#F8FAFC] p-3">
+                  <p className="font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[#64748B]">
+                    Materials &amp; Tolerances
+                  </p>
+                  <p className="mt-1 text-xs leading-relaxed text-[#475569]">
+                    {stage.materialsAndTolerances}
+                  </p>
+                </div>
+              </div>
+
+              {stage.linkedProjects.length > 0 ? (
+                <div className="mt-5 border-t border-[#E2E8F0] pt-4">
+                  <p className="font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[#64748B]">
+                    Linked Proof
+                  </p>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {stage.linkedProjects.map((link) => (
+                      <Link
+                        key={link.href + link.label}
+                        href={link.href}
+                        className="inline-flex items-center gap-1 rounded border border-[#0F766E]/30 bg-[#F0FDFA] px-2.5 py-1 font-mono-tech text-xs font-medium text-[#115E59] hover:bg-[#0F766E] hover:text-[#FFFFFF]"
+                      >
+                        <span>{link.label}</span>
+                        <ArrowRight className="h-3 w-3" />
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              ) : null}
+            </article>
+          );
+        })}
+      </div>
+
+      {/* Dedicated Hardware, Machining & CAD Photo Gallery */}
+      <section
+        aria-labelledby="hardware-gallery-heading"
+        className="mt-16 border-t border-[#E2E8F0] pt-12"
+      >
+        <div className="mb-6 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+          <div>
+            <div className="flex items-center gap-2 font-mono-tech text-xs font-medium uppercase tracking-widest text-[#0F766E]">
+              <Camera className="h-4 w-4" aria-hidden="true" />
+              <span>VERIFIED ARTIFACTS // PHYSICAL BUILDS &amp; SCHEMATICS</span>
+            </div>
+            <h2
+              id="hardware-gallery-heading"
+              className="mt-1 font-heading text-2xl font-semibold text-[#0B1F3A]"
+            >
+              Hardware, Machining &amp; CAD Photo Gallery
+            </h2>
+            <p className="mt-1 text-sm text-[#475569]">
+              Filter by build category or open any photograph in the interactive
+              lightbox viewer for zoom, pan, and download.
+            </p>
+          </div>
+          <span className="font-mono-tech text-xs text-[#64748B]">
+            {HARDWARE_GALLERY_ITEMS.length} VERIFIED ARTIFACTS
+          </span>
+        </div>
+
+        <MediaLightboxViewer items={HARDWARE_GALLERY_ITEMS} />
+
+        {/* Project Dossier Links */}
+        <div className="mt-8 rounded border border-[#CBD5E1] bg-[#F8FAFC] p-5">
+          <p className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
+            OPEN FULL PROJECT DOSSIERS
+          </p>
+          <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {GALLERY_DOSSIER_LINKS.map((dossier) => (
+              <Link
+                key={dossier.href}
+                href={dossier.href}
+                className="group flex items-center justify-between rounded border border-[#CBD5E1] bg-[#FFFFFF] px-4 py-3 transition-colors hover:border-[#0F766E]"
+              >
+                <div className="min-w-0">
+                  <p className="font-heading text-sm font-semibold text-[#0B1F3A] group-hover:text-[#0F766E]">
+                    {dossier.label}
+                  </p>
+                  <p className="truncate font-mono-tech text-[11px] text-[#64748B]">
+                    {dossier.scope}
+                  </p>
+                </div>
+                <ArrowRight className="h-4 w-4 shrink-0 text-[#0F766E]" />
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

@@ -1,0 +1,60 @@
+import type { Metadata } from "next";
+import "@fontsource/space-grotesk/500.css";
+import "@fontsource/space-grotesk/600.css";
+import "@fontsource/space-grotesk/700.css";
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/500.css";
+import "@fontsource/inter/600.css";
+import "@fontsource/ibm-plex-mono/400.css";
+import "@fontsource/ibm-plex-mono/500.css";
+import "@fontsource/ibm-plex-mono/600.css";
+import "./globals.css";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
+import { profile as profileData } from "@/data/profile";
+
+export const metadata: Metadata = {
+  title: {
+    default: `${profileData.name} — ${profileData.headline}`,
+    template: `%s | ${profileData.name}`,
+  },
+  description: profileData.heroSummary,
+  keywords: [
+    "Sam Joseph",
+    "Robotics Engineering",
+    "UAV Engineering",
+    "Embedded Systems",
+    "AI/ML",
+    "Mechanical CAD",
+    "Bionic Prosthetics",
+    "Additive Manufacturing",
+  ],
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    title: `${profileData.name} — ${profileData.headline}`,
+    description: profileData.heroSummary,
+    siteName: `${profileData.name} Engineering Portfolio`,
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en" className="h-full">
+      <body className="flex min-h-full flex-col bg-[#FFFFFF] text-[#0F172A] antialiased">
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
+        <Navbar />
+        <main id="main-content" className="flex-1">
+          {children}
+        </main>
+        <Footer />
+      </body>
+    </html>
+  );
+}
