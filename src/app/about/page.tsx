@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, GraduationCap, MapPin } from "lucide-react";
 import { profile as profileData } from "@/data/profile";
@@ -110,11 +111,13 @@ export default function AboutPage() {
               <div className="border-b border-[#132D52] px-3 py-1.5 font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[#0D9488]">
                 LAB // CNC &amp; HARDWARE
               </div>
-              <div className="aspect-[3/4] w-full overflow-hidden bg-[#000000]">
-                <img
+              <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#000000]">
+                <Image
                   src={withBasePath("/images/manufacturing/vmc_cnc_machining_operation.jpg")}
                   alt="Sam Joseph operating CNC/VMC controller pendant in PPE"
-                  className="h-full w-full object-cover object-top"
+                  fill
+                  sizes="(max-width: 640px) 100vw, 320px"
+                  className="object-cover object-top"
                 />
               </div>
             </div>

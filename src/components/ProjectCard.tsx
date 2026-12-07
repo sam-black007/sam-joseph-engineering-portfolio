@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { ProjectItem } from "@/data/types";
@@ -54,10 +55,12 @@ export function ProjectCard({ project }: ProjectCardProps) {
               className="h-full w-full object-cover"
             />
           ) : project.media.primaryImage && !imgFailed ? (
-            <img
+            <Image
               src={withBasePath(project.media.primaryImage)}
               alt={`${project.title} system preview`}
-              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transform-none"
+              fill
+              sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              className="object-cover transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transform-none"
               onError={() => setImgFailed(true)}
             />
           ) : (

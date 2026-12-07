@@ -215,3 +215,16 @@ html.dark [class*="bg-[#0B1F3A]"] [class*="text-[#FFFFFF]"] {
     break-inside: avoid;
   }
 }
+
+@keyframes lab-ticker {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-lab-ticker {
+  animation: lab-ticker 36s linear infinite;
+}

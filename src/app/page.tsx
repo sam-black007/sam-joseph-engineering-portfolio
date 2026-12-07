@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Cpu, Layers, Microscope, Wrench } from "lucide-react";
 import { profile as profileData } from "@/data/profile";
@@ -8,6 +9,8 @@ import { ProjectCard } from "@/components/ProjectCard";
 import { DomainBadge } from "@/components/DomainBadge";
 import { HeroTypewriter } from "@/components/HeroTypewriter";
 import { HeroShowcase } from "@/components/HeroShowcase";
+import { CommandSearchTrigger } from "@/components/CommandSearchTrigger";
+import { LabTelemetryStrip } from "@/components/LabTelemetryStrip";
 import { withBasePath } from "@/lib/assetPath";
 
 const MANUFACTURING_ROBOTICS_GALLERY = [
@@ -86,6 +89,10 @@ export default function HomePage() {
                 </Link>
               </div>
 
+              <div>
+                <CommandSearchTrigger />
+              </div>
+
               {/* Telemetry Quick-Read Bar */}
               <dl className="grid grid-cols-2 gap-3 border-t border-[#E2E8F0] pt-6 sm:grid-cols-3">
                 <div className="rounded border border-[#E2E8F0] bg-[#F8FAFC] p-3">
@@ -118,37 +125,50 @@ export default function HomePage() {
               </dl>
             </div>
 
-            <div className="lg:col-span-4">
-              <div className="mx-auto max-w-[300px] overflow-hidden rounded border border-[#132D52] bg-[#081426] shadow-sm">
-                <div className="flex items-center justify-between border-b border-[#132D52] px-3.5 py-2">
-                  <span className="font-mono-tech text-[10px] font-semibold uppercase tracking-widest text-[#0D9488]">
-                    ENGINEER // CHENNAI, IN
-                  </span>
-                  <span className="h-2 w-2 rounded-full bg-[#0D9488]" aria-hidden="true" />
+            <div className="space-y-4 lg:col-span-6">
+              {/* Engineer Dossier Header Card */}
+              <div className="flex items-center justify-between gap-4 rounded border border-[#132D52] bg-[#081426] p-3.5 text-[#FFFFFF] shadow-sm">
+                <div className="flex min-w-0 items-center gap-3.5">
+                  <div className="relative h-16 w-14 shrink-0 overflow-hidden rounded border border-[#1E3A5F] bg-[#000000]">
+                    <Image
+                      src={withBasePath("/images/sam-joseph-profile.jpeg")}
+                      alt="Sam Joseph — AI, Robotics & UAV Engineering Undergraduate"
+                      fill
+                      sizes="56px"
+                      className="object-cover object-top"
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                      <span className="h-2 w-2 shrink-0 rounded-full bg-[#0D9488] animate-pulse motion-reduce:animate-none" aria-hidden="true" />
+                      <span className="truncate font-mono-tech text-[10px] font-semibold uppercase tracking-widest text-[#0D9488]">
+                        ENGINEER // CHENNAI, IN
+                      </span>
+                    </div>
+                    <p className="mt-0.5 truncate font-heading text-sm font-semibold text-[#FFFFFF]">
+                      {profileData.name}
+                    </p>
+                    <p className="truncate font-mono-tech text-[11px] text-[#94A3B8]">
+                      B.E. CSE (AI &amp; Robotics) · CGPA {profileData.cgpa} · Exp. 2028
+                    </p>
+                  </div>
                 </div>
-                <div className="aspect-[4/5] w-full overflow-hidden bg-[#000000]">
-                  <img
-                    src={withBasePath("/images/sam-joseph-profile.jpeg")}
-                    alt="Sam Joseph — AI, Robotics & UAV Engineering Undergraduate"
-                    className="h-full w-full object-cover object-top"
-                  />
-                </div>
-                <div className="border-t border-[#132D52] px-3.5 py-2.5">
-                  <p className="font-heading text-sm font-semibold text-[#FFFFFF]">
-                    {profileData.name}
-                  </p>
-                  <p className="font-mono-tech text-[10px] text-[#94A3B8]">
-                    B.E. CSE (AI &amp; Robotics) · Exp. 2028
-                  </p>
-                </div>
+                <Link
+                  href="/about"
+                  className="hidden shrink-0 items-center gap-1 rounded border border-[#1E3A5F] bg-[#0B1F3A] px-3 py-1.5 font-mono-tech text-[11px] font-medium text-[#F8FAFC] transition-colors hover:border-[#0D9488] hover:text-[#FFFFFF] sm:inline-flex"
+                >
+                  <span>Dossier</span>
+                  <ArrowRight className="h-3 w-3 text-[#0D9488]" />
+                </Link>
               </div>
-            </div>
-            <div className="lg:col-span-6">
+
               <HeroShowcase rexStl={rexProject?.stlModel} />
             </div>
           </div>
         </div>
       </section>
+
+      <LabTelemetryStrip />
 
       {/* 01 // Engineering Domains */}
       <section className="border-b border-[#E2E8F0] bg-[#F8FAFC] py-16">
@@ -163,7 +183,7 @@ export default function HomePage() {
             {profileData.engineeringDomains.map((domain) => (
               <div
                 key={domain.code}
-                className="flex flex-col justify-between rounded border border-[#CBD5E1] bg-[#FFFFFF] p-5"
+                className="flex flex-col justify-between rounded border border-[#CBD5E1] border-t-2 border-t-transparent bg-[#FFFFFF] p-5 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#0F766E] hover:border-t-[#0F766E] hover:shadow-md motion-reduce:transform-none motion-reduce:transition-none"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
@@ -192,9 +212,6 @@ export default function HomePage() {
                 </div>
               </div>
             ))}
-            <div className="lg:col-span-6">
-              <HeroShowcase rexStl={rexProject?.stlModel} />
-            </div>
           </div>
         </div>
       </section>
@@ -221,9 +238,6 @@ export default function HomePage() {
             {featuredProjects.map((project) => (
               <ProjectCard key={project.slug} project={project} />
             ))}
-            <div className="lg:col-span-6">
-              <HeroShowcase rexStl={rexProject?.stlModel} />
-            </div>
           </div>
         </div>
       </section>
@@ -251,7 +265,7 @@ export default function HomePage() {
               <Link
                 key={entry.id}
                 href={`/experience#${entry.id}`}
-                className="group flex flex-col justify-between rounded border border-[#CBD5E1] bg-[#FFFFFF] p-5 transition-colors hover:border-[#0F766E]"
+                className="group flex flex-col justify-between rounded border border-[#CBD5E1] border-t-2 border-t-transparent bg-[#FFFFFF] p-5 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#0F766E] hover:border-t-[#0F766E] hover:shadow-md motion-reduce:transform-none motion-reduce:transition-none"
               >
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between font-mono-tech text-[11px] text-[#0F766E]">
@@ -275,9 +289,6 @@ export default function HomePage() {
                 </div>
               </Link>
             ))}
-            <div className="lg:col-span-6">
-              <HeroShowcase rexStl={rexProject?.stlModel} />
-            </div>
           </div>
         </div>
       </section>
@@ -368,11 +379,13 @@ export default function HomePage() {
                 href={item.href}
                 className="group overflow-hidden rounded border border-[#CBD5E1] bg-[#FFFFFF] transition-colors hover:border-[#0F766E]"
               >
-                <div className="aspect-[16/10] w-full overflow-hidden border-b border-[#E2E8F0] bg-[#081426]">
-                  <img
+                <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[#E2E8F0] bg-[#081426]">
+                  <Image
                     src={withBasePath(item.src)}
                     alt={item.title}
-                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transform-none"
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transform-none"
                   />
                 </div>
                 <div className="p-3.5">
