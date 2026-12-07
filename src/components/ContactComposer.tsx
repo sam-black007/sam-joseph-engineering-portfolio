@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { Mail, Send } from "lucide-react";
+import { useMemo, useState } from "react";
+import { Check, Copy, ExternalLink, Mail, Send } from "lucide-react";
 
 interface ContactComposerProps {
   recipientEmail: string;
@@ -19,22 +19,52 @@ export function ContactComposer({ recipientEmail }: ContactComposerProps) {
   const [organization, setOrganization] = useState("");
   const [topic, setTopic] = useState<string>(INQUIRY_TOPICS[0]);
   const [message, setMessage] = useState("");
+  const [copied, setCopied] = useState(false);
+  const [submittedNote, setSubmittedNote] = useState(false);
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const subject = encodeURIComponent(
-      `[Portfolio Inquiry] ${topic}${organization ? ` — ${organization}` : ""}`,
-    );
-    const bodyLines = [
+  const { subjectText, bodyText, mailtoHref, gmailHref } = useMemo(() => {
+    const subj = `[Portfolio Inquiry] ${topic}${organization ? ` — ${organization}` : ""}`;
+    const body = [
       `Name: ${name || "Not provided"}`,
       `Organization: ${organization || "Not provided"}`,
       `Topic: ${topic}`,
       "",
       "Message:",
       message || "(No message entered)",
-    ];
-    const body = encodeURIComponent(bodyLines.join("\n"));
-    window.location.href = `mailto:${recipientEmail}?subject=${subject}&body=${body}`;
+    ].join("\n");
+
+    const encSubj = encodeURIComponent(subj);
+    const encBody = encodeURIComponent(body);
+    return {
+      subjectText: subj,
+      bodyText: body,
+      mailtoHref: `mailto:${recipientEmail}?subject=${encSubj}&body=${encBody}`,
+      gmailHref: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+        recipientEmail,
+      )}&su=${encSubj}&body=${encBody}`,
+    };
+  }, [name, organization, topic, message, recipientEmail]);
+
+  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setSubmittedNote(true);
+    const link = document.createElement("a");
+    link.href = mailtoHref;
+    link.style.display = "none";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }
+
+  async function handleCopyDraft() {
+    const fullText = `To: ${recipientEmail}\nSubject: ${subjectText}\n\n${bodyText}`;
+    try {
+      await navigator.clipboard.writeText(fullText);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2500);
+    } catch {
+      setCopied(false);
+    }
   }
 
   return (
@@ -48,8 +78,9 @@ export function ContactComposer({ recipientEmail }: ContactComposerProps) {
           <span>STRUCTURED INQUIRY COMPOSER</span>
         </div>
         <p className="mt-1 text-xs text-[#64748B]">
-          Generates a pre-formatted email draft in your default mail client (no
-          third-party form tracker).
+          Generates a pre-formatted email draft for{" "}
+          <span className="font-mono-tech text-[#0B1F3A]">{recipientEmail}</span>{" "}
+          via your default mail app, Gmail web, or clipboard.
         </p>
       </div>
 
@@ -129,13 +160,52 @@ export function ContactComposer({ recipientEmail }: ContactComposerProps) {
         />
       </div>
 
-      <button
-        type="submit"
-        className="inline-flex items-center gap-2 rounded border border-[#0B1F3A] bg-[#0B1F3A] px-5 py-2.5 text-sm font-semibold text-[#FFFFFF] transition-colors hover:bg-[#132D52]"
-      >
-        <Send className="h-4 w-4" aria-hidden="true" />
-        <span>Open in Mail Client</span>
-      </button>
+      <div className="flex flex-wrap items-center gap-3">
+        <button
+          type="submit"
+          className="inline-flex items-center gap-2 rounded border border-[#0B1F3A] bg-[#0B1F3A] px-5 py-2.5 text-sm font-semibold text-[#FFFFFF] transition-colors hover:bg-[#132D52]"
+        >
+          <Send className="h-4 w-4" aria-hidden="true" />
+          <span>Open in Mail Client</span>
+        </button>
+
+        <a
+          href={gmailHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 rounded border border-[#0F766E] bg-[#F0FDFA] px-4 py-2.5 text-sm font-semibold text-[#115E59] transition-colors hover:bg-[#0F766E] hover:text-[#FFFFFF]"
+        >
+          <span>Open in Gmail</span>
+          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+        </a>
+
+        <button
+          type="button"
+          onClick={handleCopyDraft}
+          className="inline-flex items-center gap-2 rounded border border-[#CBD5E1] bg-[#F8FAFC] px-4 py-2.5 text-sm font-medium text-[#0B1F3A] transition-colors hover:border-[#0F766E] hover:text-[#0F766E]"
+        >
+          {copied ? (
+            <>
+              <Check className="h-4 w-4 text-[#0F766E]" aria-hidden="true" />
+              <span>Copied Draft</span>
+            </>
+          ) : (
+            <>
+              <Copy className="h-4 w-4" aria-hidden="true" />
+              <span>Copy Draft</span>
+            </>
+          )}
+        </button>
+      </div>
+
+      {submittedNote ? (
+        <p className="rounded border border-[#0F766E]/30 bg-[#F0FDFA] px-3.5 py-2.5 text-xs text-[#115E59]">
+          Mail draft triggered for{" "}
+          <span className="font-mono-tech font-semibold">{recipientEmail}</span>. If your
+          browser does not have a default mail app configured, use{" "}
+          <strong>Open in Gmail</strong> or <strong>Copy Draft</strong> above.
+        </p>
+      ) : null}
     </form>
   );
 }
