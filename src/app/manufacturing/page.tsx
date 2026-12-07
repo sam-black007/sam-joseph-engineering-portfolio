@@ -17,6 +17,12 @@ export const metadata: Metadata = {
 
 const HARDWARE_GALLERY_ITEMS: MediaLightboxItem[] = [
   {
+    url: "/images/manufacturing/fdm_post_processing_3d_printing.jpg",
+    caption:
+      "3D Printing Post-Processing — Hands-on part finishing, cleaning, and surface preparation with safety PPE",
+    category: "Prototype",
+  },
+  {
     url: "/images/projects/arator-rover/complete-project.jpg",
     caption:
       "ARATOR 6WD Rover — Complete fabricated chassis, plow, and rotary auger assembly",
