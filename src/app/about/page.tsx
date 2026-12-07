@@ -109,25 +109,54 @@ export default function AboutPage() {
           <div className="grid gap-6 sm:grid-cols-12">
             <div className="overflow-hidden rounded border border-[#132D52] bg-[#081426] sm:col-span-5">
               <div className="border-b border-[#132D52] px-3 py-1.5 font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[#0D9488]">
-                LAB // CNC &amp; HARDWARE
+                LAB // HARDWARE &amp; PROTOTYPING
               </div>
               <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#000000]">
                 <Image
-                  src={withBasePath("/images/manufacturing/vmc_cnc_machining_operation.jpg")}
-                  alt="Sam Joseph operating CNC/VMC controller pendant in PPE"
+                  src={withBasePath("/images/about-hardware-lab.jpg")}
+                  alt="Sam Joseph hands-on hardware prototyping and workshop lab"
                   fill
                   sizes="(max-width: 640px) 100vw, 320px"
                   className="object-cover object-top"
                 />
               </div>
             </div>
-            <div className="rounded border border-[#CBD5E1] bg-[#FFFFFF] p-6 sm:col-span-7">
-              <h2 className="font-heading text-xl font-semibold text-[#0B1F3A]">
-                Academic Background
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#475569]">
-                {profileData.aboutNarrative.academicBackground}
-              </p>
+            <div className="flex flex-col justify-between rounded border border-[#CBD5E1] bg-[#FFFFFF] p-6 sm:col-span-7">
+              <div>
+                <p className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[#0F766E]">
+                  EDUCATION // 2024–2028
+                </p>
+                <h2 className="mt-1 font-heading text-xl font-semibold text-[#0B1F3A]">
+                  Academic Background
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-[#475569]">
+                  {profileData.aboutNarrative.academicBackground}
+                </p>
+              </div>
+
+              <div className="mt-5 space-y-3 border-t border-[#E2E8F0] pt-4 text-xs text-[#475569]">
+                <div>
+                  <span className="font-mono-tech font-semibold text-[#0B1F3A]">
+                    Core Focus Areas:
+                  </span>{" "}
+                  Artificial Intelligence &amp; Machine Learning, Robotics Kinematics &amp; Control,
+                  Embedded Systems (ESP32 / Arduino / Raspberry Pi), Computer Vision, and CAD/CAM
+                  Prototyping.
+                </div>
+                <div>
+                  <span className="font-mono-tech font-semibold text-[#0B1F3A]">
+                    Lab &amp; Workshop Involvement:
+                  </span>{" "}
+                  Supported robotics prototyping and fabrication workshops at AICTE IDEA Lab,
+                  Sathyabama, alongside hands-on FDM 3D printing, CNC/VMC exposure, and UAV testing.
+                </div>
+                <div>
+                  <span className="font-mono-tech font-semibold text-[#0B1F3A]">
+                    Languages:
+                  </span>{" "}
+                  Tamil, English, French, and Hindi.
+                </div>
+              </div>
             </div>
           </div>
 

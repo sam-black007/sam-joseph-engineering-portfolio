@@ -761,6 +761,14 @@ export const projects: ProjectItem[] = [
     ],
     media: {
       primaryImage: "/images/projects/helios-motion-solar-tracker/hardware.jpg",
+      videos: [
+        {
+          url: "/videos/helios-testing.mp4",
+          label: "HELIOS MOTION Dual-Axis Solar Tracker Hardware Test",
+          caption:
+            "Benchtop validation of dual-axis servo tracking driven by 4-quadrant LDR sensing and dual-MCU UART telemetry.",
+        },
+      ],
       gallery: [
         {
           url: "/images/projects/helios-motion-solar-tracker/hardware.jpg",

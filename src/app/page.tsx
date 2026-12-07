@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Cpu, Layers, Microscope, Wrench } from "lucide-react";
+import { ArrowRight, Cpu, Download, FileText, Layers, Microscope, Wrench } from "lucide-react";
 import { profile as profileData } from "@/data/profile";
 import { projects } from "@/data/projects";
 import { experiences as experienceEntries } from "@/data/experience";
@@ -60,25 +60,41 @@ export default function HomePage() {
   return (
     <div>
       {/* Hero Section */}
-      <section className="bg-lab-grid relative overflow-hidden border-b border-[#E2E8F0] bg-[#FFFFFF]">
+      <section className="relative overflow-hidden border-b border-[#1E3A5F] bg-[#070B14] text-[#FFFFFF]">
+        <Image
+          src={withBasePath("/images/hero-bg.jpg")}
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="pointer-events-none object-cover object-center opacity-35"
+        />
         <div
           aria-hidden="true"
-          className="animate-blueprint-scan pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-transparent via-[#0F766E]/6 to-transparent motion-reduce:hidden"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#070B14]/95 via-[#070B14]/82 to-[#070B14]/70"
+        />
+        <div
+          aria-hidden="true"
+          className="animate-blueprint-scan pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-transparent via-[#0D9488]/12 to-transparent motion-reduce:hidden"
         />
         <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10">
             <div className="space-y-6 lg:col-span-6">
               <div className="flex flex-wrap items-center gap-2">
-                <DomainBadge label="ROBOTICS · UAV · EMBEDDED · AI" tone="teal" />
-                <DomainBadge label={profileData.educationPeriod} tone="neutral" />
+                <span className="inline-flex items-center rounded border border-[#0D9488]/40 bg-[#0D9488]/15 px-2.5 py-0.5 font-mono-tech text-[11px] font-medium text-[#5EEAD4]">
+                  ROBOTICS · UAV · EMBEDDED · AI
+                </span>
+                <span className="inline-flex items-center rounded border border-[#334155] bg-[#0F172A]/80 px-2.5 py-0.5 font-mono-tech text-[11px] font-medium text-[#CBD5E1]">
+                  {profileData.educationPeriod}
+                </span>
               </div>
 
               <div className="space-y-3">
-                <h1 className="font-heading text-3xl font-bold tracking-tight text-[#0B1F3A] sm:text-4xl lg:text-5xl">
+                <h1 className="font-heading text-3xl font-bold tracking-tight text-[#FFFFFF] sm:text-4xl lg:text-5xl">
                   {profileData.name}
                 </h1>
                 <HeroTypewriter />
-                <p className="max-w-xl text-base leading-relaxed text-[#475569]">
+                <p className="max-w-xl text-base leading-relaxed text-[#CBD5E1]">
                   {profileData.heroSummary}
                 </p>
               </div>
@@ -86,28 +102,29 @@ export default function HomePage() {
               <div className="flex flex-wrap gap-3 pt-1">
                 <Link
                   href="/projects"
-                  className="inline-flex items-center gap-2 rounded border border-[#0B1F3A] bg-[#0B1F3A] px-5 py-2.5 text-sm font-semibold text-[#FFFFFF] transition-colors hover:bg-[#132D52]"
+                  className="inline-flex items-center gap-2 rounded border border-[#0D9488] bg-[#0F766E] px-5 py-2.5 text-sm font-semibold text-[#FFFFFF] transition-colors hover:bg-[#0D9488]"
                 >
                   <span>Explore Case Studies</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   href="/manufacturing"
-                  className="inline-flex items-center gap-2 rounded border border-[#0F766E] bg-[#0F766E] px-5 py-2.5 text-sm font-semibold text-[#FFFFFF] transition-colors hover:bg-[#115E59]"
+                  className="inline-flex items-center gap-2 rounded border border-[#F59E0B]/60 bg-[#F59E0B]/15 px-5 py-2.5 text-sm font-semibold text-[#FDE68A] transition-colors hover:bg-[#F59E0B]/25"
                 >
                   <Wrench className="h-4 w-4" aria-hidden="true" />
                   <span>Manufacturing &amp; CAD</span>
                 </Link>
                 <Link
                   href="/experience"
-                  className="inline-flex items-center gap-2 rounded border border-[#CBD5E1] bg-[#FFFFFF] px-5 py-2.5 text-sm font-semibold text-[#0B1F3A] transition-colors hover:border-[#0F766E] hover:text-[#0F766E]"
+                  className="inline-flex items-center gap-2 rounded border border-[#334155] bg-[#0B1F3A]/85 px-5 py-2.5 text-sm font-semibold text-[#F8FAFC] transition-colors hover:border-[#0D9488] hover:text-[#FFFFFF]"
                 >
                   <span>Industry Experience</span>
                 </Link>
                 <Link
                   href="/cv"
-                  className="inline-flex items-center gap-2 rounded border border-[#CBD5E1] bg-[#FFFFFF] px-5 py-2.5 text-sm font-semibold text-[#0B1F3A] transition-colors hover:border-[#0F766E] hover:text-[#0F766E]"
+                  className="inline-flex items-center gap-2 rounded border border-[#334155] bg-[#0B1F3A]/85 px-5 py-2.5 text-sm font-semibold text-[#F8FAFC] transition-colors hover:border-[#F59E0B] hover:text-[#FDE68A]"
                 >
+                  <FileText className="h-4 w-4" aria-hidden="true" />
                   <span>View / Download CV</span>
                 </Link>
               </div>
@@ -117,72 +134,97 @@ export default function HomePage() {
               </div>
 
               {/* Telemetry Quick-Read Bar */}
-              <dl className="grid grid-cols-2 gap-3 border-t border-[#E2E8F0] pt-6 sm:grid-cols-3">
-                <div className="rounded border border-[#E2E8F0] bg-[#F8FAFC] p-3">
-                  <dt className="font-mono-tech text-[10px] uppercase tracking-wider text-[#64748B]">
+              <dl className="grid grid-cols-2 gap-3 border-t border-[#1E3A5F] pt-6 sm:grid-cols-3">
+                <div className="rounded border border-[#1E3A5F] bg-[#081426]/85 p-3">
+                  <dt className="font-mono-tech text-[10px] uppercase tracking-wider text-[#94A3B8]">
                     ACADEMIC ({profileData.educationPeriod})
                   </dt>
-                  <dd className="mt-1 font-heading text-sm font-semibold text-[#0B1F3A]">
+                  <dd className="mt-1 font-heading text-sm font-semibold text-[#FFFFFF]">
                     Pursuing B.E. · CGPA {profileData.cgpa}
                   </dd>
-                  <dd className="mt-0.5 font-mono-tech text-[11px] text-[#475569]">
+                  <dd className="mt-0.5 font-mono-tech text-[11px] text-[#CBD5E1]">
                     Expected Graduation: {profileData.expectedGraduation}
                   </dd>
                 </div>
-                <div className="rounded border border-[#E2E8F0] bg-[#F8FAFC] p-3">
-                  <dt className="font-mono-tech text-[10px] uppercase tracking-wider text-[#64748B]">
+                <div className="rounded border border-[#1E3A5F] bg-[#081426]/85 p-3">
+                  <dt className="font-mono-tech text-[10px] uppercase tracking-wider text-[#94A3B8]">
                     CASE STUDIES
                   </dt>
-                  <dd className="mt-1 font-heading text-sm font-semibold text-[#0B1F3A]">
+                  <dd className="mt-1 font-heading text-sm font-semibold text-[#FFFFFF]">
                     {projects.length} Systems
                   </dd>
                 </div>
-                <div className="col-span-2 rounded border border-[#E2E8F0] bg-[#F8FAFC] p-3 sm:col-span-1">
-                  <dt className="font-mono-tech text-[10px] uppercase tracking-wider text-[#64748B]">
+                <div className="col-span-2 rounded border border-[#1E3A5F] bg-[#081426]/85 p-3 sm:col-span-1">
+                  <dt className="font-mono-tech text-[10px] uppercase tracking-wider text-[#94A3B8]">
                     LOCATION
                   </dt>
-                  <dd className="mt-1 font-heading text-sm font-semibold text-[#0B1F3A]">
+                  <dd className="mt-1 font-heading text-sm font-semibold text-[#FFFFFF]">
                     {profileData.location}
                   </dd>
                 </div>
               </dl>
             </div>
 
-            <div className="space-y-4 lg:col-span-6">
-              {/* Engineer Dossier Header Card */}
-              <div className="flex items-center justify-between gap-4 rounded border border-[#132D52] bg-[#081426] p-3.5 text-[#FFFFFF] shadow-sm">
-                <div className="flex min-w-0 items-center gap-3.5">
-                  <div className="relative h-16 w-14 shrink-0 overflow-hidden rounded border border-[#1E3A5F] bg-[#000000]">
+            <div className="lg:col-span-6">
+              {/* Prominent Engineer Dossier Feature Card */}
+              <div className="rounded-lg border border-[#1E3A5F] bg-[#081426]/92 p-6 text-[#FFFFFF] shadow-2xl backdrop-blur-sm sm:p-8">
+                <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
+                  <div className="relative h-40 w-32 shrink-0 overflow-hidden rounded-md border-2 border-[#0D9488]/60 bg-[#000000] shadow-lg sm:h-44 sm:w-36">
                     <Image
                       src={withBasePath("/images/sam-joseph-profile.jpeg")}
                       alt="Sam Joseph — AI, Robotics & UAV Engineering Undergraduate"
                       fill
-                      sizes="56px"
+                      sizes="160px"
                       className="object-cover object-top"
                     />
                   </div>
-                  <div className="min-w-0">
+                  <div className="min-w-0 flex-1 space-y-2.5">
                     <div className="flex items-center gap-2">
-                      <span className="h-2 w-2 shrink-0 rounded-full bg-[#0D9488] animate-pulse motion-reduce:animate-none" aria-hidden="true" />
-                      <span className="truncate font-mono-tech text-[10px] font-semibold uppercase tracking-widest text-[#0D9488]">
+                      <span
+                        className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#0D9488] animate-pulse motion-reduce:animate-none"
+                        aria-hidden="true"
+                      />
+                      <span className="truncate font-mono-tech text-xs font-semibold uppercase tracking-widest text-[#5EEAD4]">
                         ENGINEER // CHENNAI, IN
                       </span>
                     </div>
-                    <p className="mt-0.5 truncate font-heading text-sm font-semibold text-[#FFFFFF]">
+                    <h2 className="font-heading text-2xl font-bold tracking-tight text-[#FFFFFF] sm:text-3xl">
                       {profileData.name}
-                    </p>
-                    <p className="truncate font-mono-tech text-[11px] text-[#94A3B8]">
+                    </h2>
+                    <p className="font-mono-tech text-xs text-[#CBD5E1] sm:text-sm">
                       B.E. CSE (AI &amp; Robotics) · CGPA {profileData.cgpa} · Exp. 2028
                     </p>
+                    <div className="flex flex-wrap gap-2 pt-1">
+                      <span className="rounded border border-[#0D9488]/40 bg-[#0D9488]/15 px-2.5 py-1 font-mono-tech text-[11px] font-medium text-[#5EEAD4]">
+                        UAV &amp; Robotics
+                      </span>
+                      <span className="rounded border border-[#F59E0B]/40 bg-[#F59E0B]/15 px-2.5 py-1 font-mono-tech text-[11px] font-medium text-[#FDE68A]">
+                        4 Industry Internships
+                      </span>
+                      <span className="rounded border border-[#334155] bg-[#0F172A] px-2.5 py-1 font-mono-tech text-[11px] font-medium text-[#E2E8F0]">
+                        SIH 2025 Finalist
+                      </span>
+                    </div>
                   </div>
                 </div>
-                <Link
-                  href="/about"
-                  className="hidden shrink-0 items-center gap-1 rounded border border-[#1E3A5F] bg-[#0B1F3A] px-3 py-1.5 font-mono-tech text-[11px] font-medium text-[#F8FAFC] transition-colors hover:border-[#0D9488] hover:text-[#FFFFFF] sm:inline-flex"
-                >
-                  <span>Dossier</span>
-                  <ArrowRight className="h-3 w-3 text-[#0D9488]" />
-                </Link>
+
+                <div className="mt-6 grid grid-cols-1 gap-3 border-t border-[#1E3A5F] pt-5 sm:grid-cols-2">
+                  <Link
+                    href="/about"
+                    className="inline-flex items-center justify-center gap-2 rounded border border-[#0D9488] bg-[#0F766E] px-4 py-2.5 font-mono-tech text-xs font-semibold text-[#FFFFFF] transition-colors hover:bg-[#0D9488]"
+                  >
+                    <span>Open Engineering Dossier</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                  <a
+                    href={withBasePath("/cv/Sam-Joseph-Engineering-CV.pdf")}
+                    download="Sam-Joseph-Engineering-CV.pdf"
+                    className="inline-flex items-center justify-center gap-2 rounded border border-[#334155] bg-[#0B1F3A] px-4 py-2.5 font-mono-tech text-xs font-semibold text-[#F8FAFC] transition-colors hover:border-[#F59E0B] hover:text-[#FDE68A]"
+                  >
+                    <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Download CV (PDF)</span>
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -190,24 +232,6 @@ export default function HomePage() {
       </section>
 
       <LabTelemetryStrip />
-
-      {/* Flagship Identity Banner */}
-      <section className="border-b border-[#E2E8F0] bg-[#07080A] py-8">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="relative overflow-hidden rounded border border-[#F59E0B]/35 bg-[#07080A] shadow-lg">
-            <div className="relative aspect-[16/6] w-full">
-              <Image
-                src={withBasePath("/images/og-banner.jpg")}
-                alt="Sam Joseph — Design. Build. Innovate. Automate. Robotics, Drones, AI & CAD Engineering"
-                fill
-                priority
-                sizes="(max-width: 1280px) 100vw, 1280px"
-                className="object-cover"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* 01 // Engineering Domains */}
       <section className="border-b border-[#E2E8F0] bg-[#F8FAFC] py-16">
