@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Download, ExternalLink, FileText, Mail, MapPin, Phone } from "lucide-react";
+import { Download, ExternalLink, Mail, MapPin, Phone } from "lucide-react";
 import { SectionHeader } from "@/components/SectionHeader";
 import { withBasePath } from "@/lib/assetPath";
 
@@ -45,48 +45,8 @@ export default function CvPage() {
         </div>
       </div>
 
-      {/* Embedded PDF Document Viewer */}
-      <section aria-label="Embedded CV PDF viewer" className="mt-8 space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-t border border-b-0 border-[#CBD5E1] bg-[#F8FAFC] px-4 py-2.5">
-          <div className="flex items-center gap-2 font-mono-tech text-xs font-semibold text-[#0B1F3A]">
-            <FileText className="h-4 w-4 text-[#0F766E]" aria-hidden="true" />
-            <span>Sam-Joseph-Engineering-CV.pdf</span>
-          </div>
-          <span className="font-mono-tech text-[11px] text-[#64748B]">
-            OFFICIAL 1-PAGE ENGINEERING RESUME
-          </span>
-        </div>
-
-        <div className="overflow-hidden rounded-b border border-[#CBD5E1] bg-[#FFFFFF]">
-          <object
-            data={pdfUrl}
-            type="application/pdf"
-            aria-label="Sam Joseph Engineering CV PDF"
-            className="h-[760px] w-full"
-          >
-            <iframe
-              src={pdfUrl}
-              title="Sam Joseph Engineering CV PDF"
-              className="h-[760px] w-full border-0"
-            />
-          </object>
-          <div className="border-t border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-xs text-[#475569] sm:hidden">
-            On mobile browsers where inline PDF preview is restricted, use{" "}
-            <a
-              href={pdfUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-[#0F766E] underline"
-            >
-              Open PDF in New Tab
-            </a>{" "}
-            or read the structured CV below.
-          </div>
-        </div>
-      </section>
-
       {/* Accessible Structured CV Transcript */}
-      <section aria-label="Structured CV summary" className="mt-12 space-y-8">
+      <section aria-label="Structured CV summary" className="mt-8 space-y-8">
         <div className="rounded border border-[#CBD5E1] bg-[#FFFFFF] p-6 sm:p-8">
           <div className="flex flex-col gap-4 border-b border-[#E2E8F0] pb-6 sm:flex-row sm:items-center sm:justify-between">
             <div>

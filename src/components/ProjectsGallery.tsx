@@ -409,7 +409,8 @@ export function ProjectsGallery({
                   (p) =>
                     !p.featured &&
                     (p.slug === "high-speed-uav-cfd-fea" ||
-                      p.slug === "thrustlab-jet-engine-predictor"),
+                      p.slug === "thrustlab-jet-engine-predictor" ||
+                      p.slug === "topo-x5-fpv-frame"),
                 ),
               },
               {
@@ -429,7 +430,8 @@ export function ProjectsGallery({
                     !p.featured &&
                     !p.organizationContext &&
                     p.slug !== "high-speed-uav-cfd-fea" &&
-                    p.slug !== "thrustlab-jet-engine-predictor",
+                    p.slug !== "thrustlab-jet-engine-predictor" &&
+                    p.slug !== "topo-x5-fpv-frame",
                 ),
               },
             ]

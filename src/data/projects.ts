@@ -1735,6 +1735,125 @@ export const projects: ProjectItem[] = [
       ],
     },
   },
+  {
+    slug: "topo-x5-fpv-frame",
+    title: "TOPO-X5: AI-Assisted CAD & 186K-Element 3D FEA FPV Frame",
+    subtitle: "Parametric Fusion 360 + MCP CAD Workflow with Gmsh & scikit-fem Structural Analysis",
+    featured: false,
+    categories: ["UAV Engineering", "Mechanical Design", "AI/ML"],
+    status: "CAD & 3D FEA Study",
+    statusTone: "verified",
+    repoUrl: "https://www.linkedin.com/posts/sam-josephtimothyh007_mechanicalengineering-artificialintelligence-ugcPost-7532842067572727808-4yGI/",
+    summary:
+      "AI-assisted parametric CAD modeling and 186,000-element 3D tetrahedral Finite Element Analysis (FEA) of the TOPO-X5 5-inch topology-optimized FPV drone frame using Antigravity, MCP, Fusion 360, Gmsh, and scikit-fem.",
+    problemStatement:
+      "Designing a lightweight 5-inch FPV airframe requires balancing thrust-to-weight stiffness with crash survival across arm roots and central standoffs—and closing the loop between computational FEA results and parametric CAD revisions.",
+    systemOverview:
+      "Integrated Google Antigravity and Model Context Protocol (MCP) with Autodesk Fusion 360 for AI-assisted parametric modeling, coupled with a Python tetrahedral FEA pipeline using Gmsh and scikit-fem (~186,000 elements). Evaluated normal hover thrust (60 N), oblique crash impact (150 N M2), and guarded rim-impact (100 N) load cases, then mapped stress contours directly back onto the Fusion 360 CAD geometry for iterative geometry optimization.",
+    roleAndContribution: {
+      ownershipType: "Individual",
+      individualContribution:
+        "Authored the AI-assisted Fusion 360 MCP CAD workflow, configured the Gmsh + scikit-fem 3D tetrahedral FEA study (~186,000 elements), analyzed hover and crash load cases, produced 2D multi-view manufacturing drawings (TOPO-X5-001), and mapped FEA stress results back onto the CAD assembly.",
+    },
+    hardwareAndElectronics: [
+      "Target 5-inch FPV powertrain architecture: 4x T-Motor 2207 motors on 225.00 mm wheelbase",
+      "4x clip-on blade/propeller guards engineered for rim-impact energy absorption",
+    ],
+    mechanicalAndCad: [
+      "Parametric 5-inch X-frame chassis (225.00 mm wheelbase) modeled in Autodesk Fusion 360 with PA-CF Carbon-Fiber Nylon plates and Al 7075-T6 standoff sleeves",
+      "Sandwich chassis architecture with top plate, angled truss braces, bottom X-frame plate, and clip-on propeller guards",
+      "Full 2D multi-view technical engineering assembly drawing (TOPO-X5-001, Scale 1:1) with manufacturing tolerances and BOM callouts",
+      "Iterative geometry refinement driven by mapped Fusion 360 FEA stress contours (v3_optimized)",
+    ],
+    softwareAndAi: [
+      "AI-assisted CAD modeling and workflow orchestration via Google Antigravity + MCP + Fusion 360",
+      "3D tetrahedral meshing (~186,000 elements) in Gmsh",
+      "Linear elastic structural solver and Von Mises stress/strain post-processing in Python with scikit-fem and Matplotlib",
+    ],
+    implementedFeatures: [
+      "AI-assisted parametric CAD generation and iterative modification loop",
+      "~186,000-element 3D tetrahedral FEA across 60 N flight thrust, 150 N oblique crash, and 100 N guard rim-impact cases",
+      "Direct stress-contour mapping back onto the Fusion 360 CAD model",
+      "2D multi-view engineering drawing (TOPO-X5-001) ready for composite/CNC fabrication",
+    ],
+    plannedOrConceptual: [
+      "Physical PA-CF / carbon-composite prototype fabrication and drop-test validation",
+    ],
+    testingAndValidation: {
+      observedResults: [
+        "Ideal Flight (60 N Thrust): Von Mises stress p99 = 4.49 MPa, max displacement = 0.85 mm, safety factor SF_XY = 12.25x, equivalent strain p99 = 735 ue (0.073%).",
+        "Oblique Crash (150 N M2): Von Mises stress p99 = 16.59 MPa, max displacement = 5.53 mm, safety factor SF_XY = 3.31x, equivalent strain p99 = 2715 ue (0.272%).",
+        "4x Guarded Hover (60 N + 5G Inertia): p99 = 4.22 MPa, max displacement = 1.39 mm; 100 N Guard M2 Rim Strike: Guard p99 = 39.3 MPa, Chassis p99 = 23.8 MPa.",
+      ],
+      challenges: [
+        "Synchronizing coordinate frames and boundary conditions between Fusion 360 STEP/STL exports and Gmsh/scikit-fem tetrahedral meshes.",
+      ],
+      limitations: [
+        "Results represent computational linear-elastic FEA simulation metrics rather than physical strain-gauge flight crash tests.",
+      ],
+    },
+    specs: [
+      { label: "Frame Class", value: "5-Inch FPV (225.00 mm Wheelbase)" },
+      { label: "Mesh Resolution", value: "~186,000 3D Tetrahedral Elements" },
+      { label: "CAD & Automation", value: "Fusion 360 + Antigravity MCP" },
+      { label: "FEA Stack", value: "Gmsh + scikit-fem (Python)" },
+      { label: "Materials", value: "PA-CF Carbon Nylon + Al 7075-T6" },
+    ],
+    architectureNodes: [
+      {
+        layer: "AI-Assisted CAD Layer",
+        components: ["Google Antigravity", "MCP Server", "Autodesk Fusion 360"],
+      },
+      {
+        layer: "Meshing & Solver Layer",
+        components: ["Gmsh (186K Tet Mesh)", "scikit-fem Linear Elastic Solver"],
+      },
+      {
+        layer: "Design Feedback Layer",
+        components: ["Stress/Strain Maps", "v3_optimized CAD Revision", "TOPO-X5-001 Drawing"],
+      },
+    ],
+    media: {
+      primaryImage: "/images/projects/topo-x5-fpv-frame/01-cad-isometric.jpg",
+      gallery: [
+        {
+          url: "/images/projects/topo-x5-fpv-frame/01-cad-isometric.jpg",
+          caption: "TOPO-X5 5-inch FPV frame isometric CAD render with 4x orange clip-on blade guards",
+          category: "CAD & Mechanical",
+        },
+        {
+          url: "/images/projects/topo-x5-fpv-frame/02-cad-exploded.jpg",
+          caption: "Exploded isometric CAD view showing top plate, standoffs, truss braces, and bottom X-frame",
+          category: "CAD & Mechanical",
+        },
+        {
+          url: "/images/projects/topo-x5-fpv-frame/03-fusion-fea-stress.jpg",
+          caption: "Fusion 360 mapped FEA stress contours: LC3 150N Crash (M2) vs. LC1 60N Thrust",
+          category: "Testing & Results",
+        },
+        {
+          url: "/images/projects/topo-x5-fpv-frame/04-gmsh-scikit-fem-stress-strain.png",
+          caption: "Gmsh + scikit-fem 3D tetrahedral FEA (186K elements): Ideal Flight vs. 150 N Oblique Crash",
+          category: "Testing & Results",
+        },
+        {
+          url: "/images/projects/topo-x5-fpv-frame/05-sandwich-crash-profile.jpg",
+          caption: "TOPO-X5 v3_optimized sandwich side-profile Von Mises stress distribution under 150 N M2 crash impact",
+          category: "Testing & Results",
+        },
+        {
+          url: "/images/projects/topo-x5-fpv-frame/06-blade-guard-rim-impact-fea.jpg",
+          caption: "4x clip-on blade guards structural hover (60 N + 5G) vs. 100 N M2 rim-strike FEA comparison",
+          category: "Testing & Results",
+        },
+        {
+          url: "/images/projects/topo-x5-fpv-frame/07-engineering-drawing.jpg",
+          caption: "2D multi-view technical assembly drawing (TOPO-X5-001, Scale 1:1) with PA-CF & Al 7075-T6 BOM",
+          category: "CAD & Mechanical",
+        },
+      ],
+    },
+  },
 ];
 
 export const archiveRepos: ArchiveRepoItem[] = [];
