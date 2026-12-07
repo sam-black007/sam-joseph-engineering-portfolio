@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Menu, Search, X } from "lucide-react";
 import { CommandPalette } from "@/components/CommandPalette";
 import { ScrollProgress } from "@/components/ScrollProgress";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 const NAV_LINKS = [
   { href: "/about", label: "About" },
@@ -92,9 +93,11 @@ export function Navbar() {
             <Search className="h-3.5 w-3.5 text-[#0F766E]" />
             <kbd className="font-mono-tech text-[11px] text-[#64748B]">Ctrl+K</kbd>
           </button>
+          <ThemeToggle />
         </div>
 
         <div className="flex items-center gap-2 lg:hidden">
+          <ThemeToggle compact />
           <button
             type="button"
             onClick={() => setPaletteOpen(true)}

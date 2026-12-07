@@ -99,3 +99,87 @@ h4,
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Deep Navy Engineering Dark Mode */
+html.dark body {
+  background-color: #081426;
+  color: #f8fafc;
+}
+
+html.dark header {
+  background-color: rgba(8, 20, 38, 0.96) !important;
+  border-color: #1e3a5f !important;
+}
+
+html.dark .bg-lab-grid {
+  background-color: #081426 !important;
+  background-image:
+    linear-gradient(to right, rgba(30, 58, 95, 0.45) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 58, 95, 0.45) 1px, transparent 1px);
+}
+
+html.dark [class*="bg-[#FFFFFF]"],
+html.dark .bg-white {
+  background-color: #0b1f3a !important;
+}
+
+html.dark [class*="bg-[#F8FAFC]"] {
+  background-color: #0f2747 !important;
+}
+
+html.dark [class*="bg-[#F1F5F9]"] {
+  background-color: #132d52 !important;
+}
+
+html.dark [class*="bg-[#F0FDFA]"] {
+  background-color: rgba(13, 148, 136, 0.16) !important;
+}
+
+html.dark [class*="bg-[#FFFBEB]"] {
+  background-color: rgba(180, 83, 9, 0.18) !important;
+}
+
+html.dark [class*="bg-[#F0FDF4]"] {
+  background-color: rgba(22, 101, 52, 0.22) !important;
+}
+
+html.dark [class*="text-[#0B1F3A]"],
+html.dark [class*="text-[#0F172A]"] {
+  color: #f8fafc !important;
+}
+
+html.dark [class*="text-[#475569]"] {
+  color: #cbd5e1 !important;
+}
+
+html.dark [class*="text-[#64748B]"] {
+  color: #94a3b8 !important;
+}
+
+html.dark [class*="text-[#0F766E]"],
+html.dark [class*="text-[#115E59]"] {
+  color: #2dd4bf !important;
+}
+
+html.dark [class*="text-[#92400E]"] {
+  color: #fcd34d !important;
+}
+
+html.dark [class*="text-[#166534]"] {
+  color: #86efac !important;
+}
+
+html.dark [class*="border-[#E2E8F0]"],
+html.dark [class*="border-[#CBD5E1]"] {
+  border-color: #1e3a5f !important;
+}
+
+html.dark [class*="divide-[#E2E8F0]"] > :not(:last-child) {
+  border-color: #1e3a5f !important;
+}
+
+html.dark [class*="bg-[#0B1F3A]"][class*="text-[#FFFFFF]"],
+html.dark [class*="bg-[#0B1F3A]"] [class*="text-[#FFFFFF]"] {
+  background-color: #132d52 !important;
+  color: #ffffff !important;
+}
