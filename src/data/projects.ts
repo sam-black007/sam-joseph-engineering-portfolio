@@ -99,6 +99,24 @@ export const projects: ProjectItem[] = [
         "Hobby RC servos limit payload capacity and continuous torque.",
       ],
     },
+    engineeringTradeoffs: [
+      {
+        challenge: "Servo brownouts under simultaneous 12-DOF stance transitions",
+        rootCause: "Peak stall current across 12 RC servos starved the Raspberry Pi logic rail when sharing power.",
+        resolution: "Separated the high-current servo bus from Raspberry Pi 5V compute power and routed PWM via PCA9685 over I2C.",
+      },
+      {
+        challenge: "ROS 1 deprecation & dependency drift on Raspberry Pi 3",
+        rootCause: "Limited RAM and legacy ROS 1 Noetic packages slowed kinematics iteration.",
+        resolution: "Containerized ROS 2 Humble in Docker on Raspberry Pi 4/5 with PyBullet gait validation prior to hardware deployment.",
+      },
+    ],
+    powerAndBom: [
+      { subsystem: "Onboard Compute", component: "Raspberry Pi 4/5", railOrSpec: "5V Logic Rail", notes: "Runs Dockerized ROS 2 Humble & IK gait nodes" },
+      { subsystem: "PWM Multiplexer", component: "PCA9685 16-Ch Driver", railOrSpec: "I2C (3.3V/5V)", notes: "Drives 12 joint channels (3 DOF per leg)" },
+      { subsystem: "Joint Actuation", component: "12x RC Servos", railOrSpec: "Dedicated Servo Bus", notes: "Hip, thigh, and knee articulation" },
+      { subsystem: "Airframe / Chassis", component: "FDM 3D-Printed Frame v2.2", railOrSpec: "23 STL Parts", notes: "Topology-optimized leg links" },
+    ],
     stlModel: {
       url: "/models/rex_upper_leg.stl",
       label: "REX Quadruped — Full 12-DOF URDF Assembly (23 STL Parts)",
@@ -276,6 +294,24 @@ export const projects: ProjectItem[] = [
         components: ["4-DOF Planting Arm", "Plow", "Rotary Auger"],
       },
     ],
+    engineeringTradeoffs: [
+      {
+        challenge: "High traction current spikes during soil-plowing & auger engagement",
+        rootCause: "6WD skid-steer drive + rotary auger draw heavy stall currents that cause MCU resets.",
+        resolution: "Used dual BTS7960 43A high-current H-bridge drivers on the traction bus isolated from the Arduino Mega logic rail.",
+      },
+      {
+        challenge: "Repeatable sapling placement without optical feedback",
+        rootCause: "Manual teleoperation alone makes consistent planting depth and angle slow.",
+        resolution: "Added EEPROM-backed trajectory recording/playback on the 4-DOF SG90 planting arm.",
+      },
+    ],
+    powerAndBom: [
+      { subsystem: "Main Controller", component: "Arduino Mega 2560", railOrSpec: "5V Logic", notes: "Coordinates 6WD drive, auger, and 4-DOF arm" },
+      { subsystem: "Traction Drive", component: "2x BTS7960 (43A)", railOrSpec: "High-Current H-Bridge", notes: "6-wheel skid-steer motor banks" },
+      { subsystem: "Planting Arm", component: "4-DOF SG90 Servos", railOrSpec: "5V Regulated", notes: "EEPROM-stored planting sequence" },
+      { subsystem: "Field Tooling", component: "Plow + Rotary Auger", railOrSpec: "Mechanical + Motor", notes: "Furrow opening & hole boring" },
+    ],
     media: {
       primaryImage: "/images/projects/arator-rover/complete-project.jpg",
       gallery: [
@@ -447,6 +483,24 @@ export const projects: ProjectItem[] = [
         },
       ],
     },
+    engineeringTradeoffs: [
+      {
+        challenge: "Deterministic low-latency wireless control without router dependency",
+        rootCause: "Wi-Fi/HTTP introduces router pairing overhead and unpredictable packet jitter for mobility hardware.",
+        resolution: "Selected peer-to-peer ESP-NOW at 20 Hz between the wearable TX ESP32 and chassis RX ESP32, paired with SoftAP telemetry.",
+      },
+      {
+        challenge: "Safe halting on RF packet loss or operator involuntary tilt",
+        rootCause: "Software-only deadman checks can fail if firmware hangs or RF drops mid-turn.",
+        resolution: "Implemented dual-stage watchdogs (500 ms warning / 700 ms full motor cut) plus a physical hardware E-stop interlock.",
+      },
+    ],
+    powerAndBom: [
+      { subsystem: "Wearable TX", component: "ESP32 + MPU6050 IMU", railOrSpec: "3.3V / 20 Hz ESP-NOW", notes: "Tilt-gesture vector acquisition" },
+      { subsystem: "Chassis RX", component: "ESP32 Receiver", railOrSpec: "500/700 ms Watchdog", notes: "Fail-safe command parser + SoftAP UI" },
+      { subsystem: "Motor Stage", component: "L298N Dual H-Bridge", railOrSpec: "12V Drive + HW E-Stop", notes: "Differential wheelchair motor drive" },
+      { subsystem: "Safety Sensing", component: "Ultrasonic Obstacle Array", railOrSpec: "5V Echo/Trig", notes: "Proximity collision override" },
+    ],
   },
   {
     slug: "synterra-precision-ag",
@@ -757,6 +811,23 @@ export const projects: ProjectItem[] = [
         },
       ],
     },
+    engineeringTradeoffs: [
+      {
+        challenge: "Separating real-time dual-axis servo tracking from Wi-Fi web UI latency",
+        rootCause: "Running AsyncWebServer and WebSockets on the same loop as analog LDR sampling causes jitter.",
+        resolution: "Split architecture: Arduino UNO R3 handles deterministic 4-quadrant LDR tracking while ESP32 serves the Wi-Fi dashboard over structured UART.",
+      },
+      {
+        challenge: "Preventing continuous servo hunting under passing cloud shadows",
+        rootCause: "Raw LDR difference noise triggers micro-oscillations and unnecessary servo wear.",
+        resolution: "Applied hysteresis deadband thresholds and explicit operating state-machine modes (Auto / Manual / Night-Return).",
+      },
+    ],
+    powerAndBom: [
+      { subsystem: "Tracking MCU", component: "Arduino UNO R3", railOrSpec: "5V / Analog LDRs", notes: "Dual-axis azimuth & elevation PID/deadband" },
+      { subsystem: "Telemetry MCU", component: "ESP32 Wi-Fi Node", railOrSpec: "UART Bridge", notes: "Hosts real-time web UI & manual override" },
+      { subsystem: "Sensor Array", component: "4x LDR + DHT11/BMP280", railOrSpec: "5V Voltage Dividers", notes: "Irradiance quadrant + ambient telemetry" },
+    ],
   },
   {
     slug: "prometheus-arm",
@@ -919,6 +990,23 @@ export const projects: ProjectItem[] = [
     },
     disclaimer:
       "Simulation-verified in ROS 1 Noetic / Gazebo 11. The Arduino Mega + RAMPS 1.4 hardware layer is a documented reference architecture rather than a completed physical build.",
+    engineeringTradeoffs: [
+      {
+        challenge: "Real-time collision-free 6-DOF trajectory planning vs. solver convergence",
+        rootCause: "Generic numerical IK solvers occasionally stall near kinematic singularities or tight OctoMap obstacles.",
+        resolution: "Generated an analytical IKFast plugin paired with OMPL, Pilz industrial motion, CHOMP, and STOMP planners in MoveIt! 1.1.",
+      },
+      {
+        challenge: "Enforcing joint & velocity bounds before hardware command dispatch",
+        rootCause: "Unchecked planner trajectories can command unsafe accelerations.",
+        resolution: "Added a dedicated Python joint-limit and velocity safety watchdog node ahead of the ROS controller stack.",
+      },
+    ],
+    powerAndBom: [
+      { subsystem: "Planning & Sim", component: "ROS 1 Noetic + MoveIt! 1.1", railOrSpec: "Gazebo 11 + OctoMap", notes: "IKFast, OMPL, Pilz, CHOMP/STOMP" },
+      { subsystem: "Safety Layer", component: "Python Watchdog Node", railOrSpec: "Joint/Velocity Clamps", notes: "E-stop & envelope verification" },
+      { subsystem: "Reference HW", component: "Arduino Mega + RAMPS 1.4", railOrSpec: "12V Stepper Bus (Ref)", notes: "Documented reference interface only" },
+    ],
   },
   {
     slug: "diabetes-risk-intelligence",

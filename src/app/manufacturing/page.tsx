@@ -175,6 +175,7 @@ const HARDWARE_GALLERY_ITEMS: MediaLightboxItem[] = [
 const MANUFACTURING_VIDEOS = [
   {
     url: "/videos/manufacturing/co2_laser_cutting_uav_plate.mp4",
+    poster: "/images/manufacturing/posters/co2_laser_cutting_uav_plate.jpg",
     tag: "MACHINING // CO2 LASER CUTTING",
     title: "UAV Airframe Base Plate Laser Cutting",
     caption:
@@ -182,6 +183,7 @@ const MANUFACTURING_VIDEOS = [
   },
   {
     url: "/videos/manufacturing/cnc_vmc_carbon_composite_machining.mp4",
+    poster: "/images/manufacturing/posters/cnc_vmc_carbon_composite_machining.jpg",
     tag: "MACHINING // CNC & VMC SPINDLE",
     title: "CNC / VMC Carbon-Composite Pocket Machining",
     caption:
@@ -189,6 +191,7 @@ const MANUFACTURING_VIDEOS = [
   },
   {
     url: "/videos/manufacturing/industrial_6dof_robot_arm.mp4",
+    poster: "/images/manufacturing/posters/industrial_6dof_robot_arm.jpg",
     tag: "ROBOTICS // 6-DOF MANIPULATOR",
     title: "6-DOF Industrial Robotic Arm Operation",
     caption:
@@ -196,6 +199,7 @@ const MANUFACTURING_VIDEOS = [
   },
   {
     url: "/videos/manufacturing/uav_bench_motor_prop_test.mp4",
+    poster: "/images/manufacturing/posters/uav_bench_motor_prop_test.jpg",
     tag: "UAV TESTING // PROPULSION BENCH",
     title: "Carbon-Frame Quadcopter ESC & Motor Spin Check",
     caption:
@@ -203,6 +207,7 @@ const MANUFACTURING_VIDEOS = [
   },
   {
     url: "/videos/manufacturing/interceptor_drone_cv_tracker.mp4",
+    poster: "/images/manufacturing/posters/interceptor_drone_cv_tracker.jpg",
     tag: "COMPUTER VISION // TARGET TRACKING",
     title: "Real-Time Aerial Target Lock & Trajectory Tracker",
     caption:
@@ -210,6 +215,7 @@ const MANUFACTURING_VIDEOS = [
   },
   {
     url: "/videos/manufacturing/drone_vs_bird_yolo_detection.mp4",
+    poster: "/images/manufacturing/posters/drone_vs_bird_yolo_detection.jpg",
     tag: "COMPUTER VISION // AERIAL DETECTION",
     title: "Real-Time UAV vs. Bird Detection Pipeline",
     caption:
@@ -218,6 +224,11 @@ const MANUFACTURING_VIDEOS = [
 ];
 
 const GALLERY_DOSSIER_LINKS: { label: string; scope: string; href: string }[] = [
+  {
+    label: "High-Speed UAV CFD/FEA",
+    scope: "800 km/h SimScale CFD & 186k-Elem FEA",
+    href: "/projects/high-speed-uav-cfd-fea",
+  },
   {
     label: "ARATOR Rover",
     scope: "6WD Chassis, Plow, Auger & 4-DOF Arm",
@@ -449,6 +460,10 @@ export default function ManufacturingPage() {
               </div>
               <video
                 src={withBasePath(vid.url)}
+                poster={withBasePath(vid.poster)}
+                autoPlay
+                loop
+                muted
                 controls
                 playsInline
                 preload="metadata"

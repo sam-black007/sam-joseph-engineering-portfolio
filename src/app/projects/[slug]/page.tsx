@@ -24,6 +24,7 @@ import { MediaLightboxViewer, type MediaLightboxItem } from "@/components/MediaL
 import { StlModelViewer } from "@/components/StlModelViewer";
 import { DossierIndex } from "@/components/DossierIndex";
 import { GitHubRepoBadge } from "@/components/GitHubRepoBadge";
+import { PrintDossierButton } from "@/components/PrintDossierButton";
 import { withBasePath } from "@/lib/assetPath";
 
 interface ProjectPageProps {
@@ -174,6 +175,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               <GitHubRepoBadge repoUrl={project.repoUrl} />
             </>
           ) : null}
+          <PrintDossierButton />
           {project.liveUrl ? (
             <a
               href={project.liveUrl}
@@ -621,6 +623,76 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                       </li>
                     ))}
                   </ul>
+                </div>
+              </div>
+            ) : null}
+
+            {/* Design Trade-Offs & Failure Modes */}
+            {project.engineeringTradeoffs && project.engineeringTradeoffs.length > 0 ? (
+              <div className="space-y-3 rounded border border-[#CBD5E1] bg-[#FFFFFF] p-5">
+                <p className="font-mono-tech text-xs font-semibold uppercase tracking-wider text-[#0F766E]">
+                  ENGINEERING TRADE-OFFS &amp; FAILURE-MODE RESOLUTIONS
+                </p>
+                <div className="grid gap-4 md:grid-cols-2">
+                  {project.engineeringTradeoffs.map((item) => (
+                    <div
+                      key={item.challenge}
+                      className="space-y-1.5 rounded border border-[#E2E8F0] bg-[#F8FAFC] p-4 text-xs"
+                    >
+                      <h3 className="font-heading text-sm font-semibold text-[#0B1F3A]">
+                        {item.challenge}
+                      </h3>
+                      <p className="text-[#475569]">
+                        <strong className="text-[#0F172A]">Root Cause:</strong>{" "}
+                        {item.rootCause}
+                      </p>
+                      <p className="text-[#0F172A]">
+                        <strong className="text-[#0F766E]">Resolution:</strong>{" "}
+                        {item.resolution}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+
+            {/* Power & Subsystem BOM Table */}
+            {project.powerAndBom && project.powerAndBom.length > 0 ? (
+              <div className="overflow-hidden rounded border border-[#CBD5E1] bg-[#FFFFFF]">
+                <div className="border-b border-[#E2E8F0] bg-[#F8FAFC] px-5 py-3">
+                  <p className="font-mono-tech text-xs font-semibold uppercase tracking-wider text-[#0B1F3A]">
+                    SUBSYSTEM BOM &amp; POWER / INTERFACE BUDGET
+                  </p>
+                </div>
+                <div className="overflow-x-auto">
+                  <table className="w-full border-collapse text-left text-xs">
+                    <thead>
+                      <tr className="border-b border-[#E2E8F0] bg-[#FFFFFF] font-mono-tech text-[11px] uppercase text-[#64748B]">
+                        <th scope="col" className="px-4 py-2.5">Subsystem</th>
+                        <th scope="col" className="px-4 py-2.5">Component</th>
+                        <th scope="col" className="px-4 py-2.5">Rail / Spec</th>
+                        <th scope="col" className="px-4 py-2.5">Engineering Notes</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#E2E8F0]">
+                      {project.powerAndBom.map((row) => (
+                        <tr key={`${row.subsystem}-${row.component}`}>
+                          <td className="px-4 py-2.5 font-mono-tech font-semibold text-[#0F766E]">
+                            {row.subsystem}
+                          </td>
+                          <td className="px-4 py-2.5 font-medium text-[#0B1F3A]">
+                            {row.component}
+                          </td>
+                          <td className="px-4 py-2.5 font-mono-tech text-[#0F172A]">
+                            {row.railOrSpec}
+                          </td>
+                          <td className="px-4 py-2.5 text-[#475569]">
+                            {row.notes}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
               </div>
             ) : null}

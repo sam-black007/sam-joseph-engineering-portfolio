@@ -117,6 +117,17 @@ export interface ProjectItem {
     challenges: string[];
     limitations: string[];
   };
+  engineeringTradeoffs?: {
+    challenge: string;
+    rootCause: string;
+    resolution: string;
+  }[];
+  powerAndBom?: {
+    subsystem: string;
+    component: string;
+    railOrSpec: string;
+    notes: string;
+  }[];
   stlModel?: {
     url: string;
     label: string;

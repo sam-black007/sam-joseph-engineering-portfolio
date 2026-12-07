@@ -148,6 +148,11 @@ export function ProjectCard({ project }: ProjectCardProps) {
               3D CAD
             </span>
           ) : null}
+          {project.media.primaryVideo ? (
+            <span className="rounded border border-[#0B1F3A]/20 bg-[#FFFFFF] px-1.5 py-0.5 font-mono-tech text-[10px] font-medium text-[#0B1F3A]">
+              VIDEO
+            </span>
+          ) : null}
         </div>
         <Link
           href={`/projects/${project.slug}`}

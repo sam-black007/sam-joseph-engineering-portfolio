@@ -183,3 +183,35 @@ html.dark [class*="bg-[#0B1F3A]"] [class*="text-[#FFFFFF]"] {
   background-color: #132d52 !important;
   color: #ffffff !important;
 }
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  header,
+  footer,
+  aside,
+  nav[aria-label="Breadcrumb"],
+  nav[aria-label="Case study quick jump"],
+  nav[aria-label="Case study pagination"],
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  main {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  section,
+  article {
+    break-inside: avoid;
+  }
+}

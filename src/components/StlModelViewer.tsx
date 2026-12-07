@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { STLLoader } from "three/examples/jsm/loaders/STLLoader.js";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import { Box, Grid3x3, RotateCcw } from "lucide-react";
+import { Box, Expand, Grid3x3, RotateCcw } from "lucide-react";
 import { withBasePath } from "@/lib/assetPath";
 
 export interface StlAssemblyPart {
@@ -26,8 +26,12 @@ export function StlModelViewer({ url, label, repoPath, parts }: StlModelViewerPr
   const controlsRef = useRef<OrbitControls | null>(null);
   const initialCameraPosRef = useRef<THREE.Vector3>(new THREE.Vector3(140, 110, 140));
   const initialTargetRef = useRef<THREE.Vector3>(new THREE.Vector3(0, 0, 0));
+  const explodeTargetsRef = useRef<
+    { mesh: THREE.Mesh; basePos: THREE.Vector3; dir: THREE.Vector3 }[]
+  >([]);
 
   const [wireframe, setWireframe] = useState(false);
+  const [explodePct, setExplodePct] = useState(0);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [errorReason, setErrorReason] = useState<string>("");
 
@@ -38,6 +42,16 @@ export function StlModelViewer({ url, label, repoPath, parts }: StlModelViewerPr
     camera.position.copy(initialCameraPosRef.current);
     controls.target.copy(initialTargetRef.current);
     controls.update();
+  }, []);
+
+  const handleExplodeChange = useCallback((pct: number) => {
+    setExplodePct(pct);
+    const factor = (pct / 100) * 0.65;
+    for (const item of explodeTargetsRef.current) {
+      item.mesh.position
+        .copy(item.basePos)
+        .addScaledVector(item.dir, factor);
+    }
   }, []);
 
   const handleToggleWireframe = useCallback(() => {
@@ -188,6 +202,7 @@ export function StlModelViewer({ url, label, repoPath, parts }: StlModelViewerPr
 
             const assemblyGroup = new THREE.Group();
             assemblyGroup.rotation.x = -Math.PI / 2;
+            const partRecords: { mesh: THREE.Mesh; basePos: THREE.Vector3; centerOffset: THREE.Vector3 }[] = [];
 
             for (const part of parts) {
               const g = geoMap.get(part.url);
@@ -202,8 +217,33 @@ export function StlModelViewer({ url, label, repoPath, parts }: StlModelViewerPr
                 part.matrix[12], part.matrix[13], part.matrix[14], part.matrix[15]
               );
               mesh.applyMatrix4(m);
+              const partBox = new THREE.Box3().setFromObject(mesh);
+              const partCenter = new THREE.Vector3();
+              partBox.getCenter(partCenter);
+              partRecords.push({
+                mesh,
+                basePos: mesh.position.clone(),
+                centerOffset: partCenter,
+              });
               assemblyGroup.add(mesh);
             }
+
+            const assemblyBox = new THREE.Box3().setFromObject(assemblyGroup);
+            const assemblyCenterLocal = new THREE.Vector3();
+            assemblyBox.getCenter(assemblyCenterLocal);
+            // Compute centroid in assemblyGroup local space for clean radial explosion
+            const localCentroid = new THREE.Vector3();
+            if (partRecords.length > 0) {
+              for (const rec of partRecords) {
+                localCentroid.add(rec.centerOffset);
+              }
+              localCentroid.divideScalar(partRecords.length);
+            }
+            explodeTargetsRef.current = partRecords.map((rec) => ({
+              mesh: rec.mesh,
+              basePos: rec.basePos,
+              dir: rec.centerOffset.clone().sub(localCentroid),
+            }));
 
             finalizeSceneObject(assemblyGroup);
           })
@@ -302,8 +342,9 @@ export function StlModelViewer({ url, label, repoPath, parts }: StlModelViewerPr
       materialRef.current = null;
       cameraRef.current = null;
       controlsRef.current = null;
+      explodeTargetsRef.current = [];
     };
-  }, [url]);
+  }, [url, parts]);
 
   return (
     <div className="overflow-hidden rounded border border-[#1E3A5F] bg-[#081426] text-white">
@@ -313,7 +354,25 @@ export function StlModelViewer({ url, label, repoPath, parts }: StlModelViewerPr
           <span className="font-mono-tech text-xs font-medium text-slate-100">{label}</span>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          {parts && parts.length > 1 ? (
+            <label className="inline-flex items-center gap-2 rounded border border-white/15 bg-white/5 px-2.5 py-1 font-mono-tech text-[11px] text-slate-200">
+              <Expand className="h-3.5 w-3.5 text-[#5EEAD4]" aria-hidden="true" />
+              <span>Explode</span>
+              <input
+                type="range"
+                min={0}
+                max={100}
+                step={5}
+                value={explodePct}
+                disabled={status !== "ready"}
+                onChange={(e) => handleExplodeChange(Number(e.target.value))}
+                aria-label="Exploded assembly view percentage"
+                className="h-1.5 w-20 accent-[#2DD4BF] disabled:opacity-40"
+              />
+              <span className="w-8 text-right text-[#5EEAD4]">{explodePct}%</span>
+            </label>
+          ) : null}
           <button
             type="button"
             onClick={handleToggleWireframe}

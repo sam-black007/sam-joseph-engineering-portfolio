@@ -7,6 +7,7 @@ import { SectionHeader } from "@/components/SectionHeader";
 import { ProjectCard } from "@/components/ProjectCard";
 import { DomainBadge } from "@/components/DomainBadge";
 import { HeroTypewriter } from "@/components/HeroTypewriter";
+import { HeroShowcase } from "@/components/HeroShowcase";
 import { withBasePath } from "@/lib/assetPath";
 
 const MANUFACTURING_ROBOTICS_GALLERY = [
@@ -38,14 +39,15 @@ const MANUFACTURING_ROBOTICS_GALLERY = [
 
 export default function HomePage() {
   const featuredProjects = projects.filter((p) => p.featured);
+  const rexProject = projects.find((p) => p.slug === "rex-quadruped-robot");
 
   return (
     <div>
       {/* Hero Section */}
       <section className="bg-lab-grid border-b border-[#E2E8F0] bg-[#FFFFFF]">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="space-y-6 lg:col-span-8">
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10">
+            <div className="space-y-6 lg:col-span-6">
               <div className="flex flex-wrap items-center gap-2">
                 <DomainBadge label="ROBOTICS · UAV · EMBEDDED · AI" tone="teal" />
                 <DomainBadge label={profileData.educationPeriod} tone="neutral" />
@@ -141,6 +143,9 @@ export default function HomePage() {
                 </div>
               </div>
             </div>
+            <div className="lg:col-span-6">
+              <HeroShowcase rexStl={rexProject?.stlModel} />
+            </div>
           </div>
         </div>
       </section>
@@ -187,6 +192,9 @@ export default function HomePage() {
                 </div>
               </div>
             ))}
+            <div className="lg:col-span-6">
+              <HeroShowcase rexStl={rexProject?.stlModel} />
+            </div>
           </div>
         </div>
       </section>
@@ -213,6 +221,9 @@ export default function HomePage() {
             {featuredProjects.map((project) => (
               <ProjectCard key={project.slug} project={project} />
             ))}
+            <div className="lg:col-span-6">
+              <HeroShowcase rexStl={rexProject?.stlModel} />
+            </div>
           </div>
         </div>
       </section>
@@ -264,6 +275,9 @@ export default function HomePage() {
                 </div>
               </Link>
             ))}
+            <div className="lg:col-span-6">
+              <HeroShowcase rexStl={rexProject?.stlModel} />
+            </div>
           </div>
         </div>
       </section>
@@ -371,6 +385,76 @@ export default function HomePage() {
                 </div>
               </Link>
             ))}
+            <div className="lg:col-span-6">
+              <HeroShowcase rexStl={rexProject?.stlModel} />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 04.5 // Hardware in Motion — Bench & Field Reels */}
+      <section className="border-b border-[#E2E8F0] bg-[#FFFFFF] py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeader
+            index="HARDWARE IN MOTION // BENCH & FLIGHT REELS"
+            title="Physical Prototypes Under Test"
+            subtitle="Direct hardware validation clips from UAV flight sessions, gesture-controlled wheelchair safety runs, and embedded ML segregation tests."
+          />
+
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            {[
+              {
+                src: "/videos/cargo-uav-demo.mp4",
+                tag: "UAV // SKYLUME VISIONS",
+                title: "Cargo-Transport Quadrotor Flight",
+                href: "/projects/cargo-transport-uav",
+              },
+              {
+                src: "/videos/intent-demo.mp4",
+                tag: "ASSISTIVE ROBOTICS // ESP-NOW",
+                title: "INTENT Gesture Wheelchair Test",
+                href: "/projects/intent-assistive-wheelchair",
+              },
+              {
+                src: "/videos/smart-dustbin-test.mp4",
+                tag: "EMBEDDED + ML // ROBOHATCH",
+                title: "Dry/Wet Waste Segregation Bench",
+                href: "/projects/ai-ml-smart-dustbin",
+              },
+            ].map((reel) => (
+              <div
+                key={reel.src}
+                className="flex flex-col justify-between overflow-hidden rounded border border-[#CBD5E1] bg-[#FFFFFF]"
+              >
+                <div className="bg-[#081426]">
+                  <video
+                    src={withBasePath(reel.src)}
+                    controls
+                    muted
+                    playsInline
+                    preload="metadata"
+                    className="aspect-video w-full object-contain"
+                  />
+                </div>
+                <div className="flex items-center justify-between gap-3 border-t border-[#E2E8F0] p-4">
+                  <div>
+                    <p className="font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[#0F766E]">
+                      {reel.tag}
+                    </p>
+                    <h3 className="mt-0.5 font-heading text-sm font-semibold text-[#0B1F3A]">
+                      {reel.title}
+                    </h3>
+                  </div>
+                  <Link
+                    href={reel.href}
+                    className="inline-flex shrink-0 items-center gap-1 font-mono-tech text-xs font-semibold text-[#0F766E] hover:underline"
+                  >
+                    <span>Dossier</span>
+                    <ArrowRight className="h-3 w-3" />
+                  </Link>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -435,6 +519,9 @@ export default function HomePage() {
                   <span>Collaborate</span>
                 </Link>
               </div>
+            </div>
+            <div className="lg:col-span-6">
+              <HeroShowcase rexStl={rexProject?.stlModel} />
             </div>
           </div>
         </div>

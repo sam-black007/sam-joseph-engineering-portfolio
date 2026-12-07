@@ -4,6 +4,8 @@ import { ArrowRight, GraduationCap, MapPin } from "lucide-react";
 import { profile as profileData } from "@/data/profile";
 import { SectionHeader } from "@/components/SectionHeader";
 import { DomainBadge } from "@/components/DomainBadge";
+import { withBasePath } from "@/lib/assetPath";
+import { PrintDossierButton } from "@/components/PrintDossierButton";
 
 export const metadata: Metadata = {
   title: "About",
@@ -24,6 +26,9 @@ export default function AboutPage() {
         <p className="mt-3 max-w-3xl text-base leading-relaxed text-[#475569]">
           {profileData.tagline}
         </p>
+        <div className="mt-4">
+          <PrintDossierButton label="Print / Save Profile (PDF)" />
+        </div>
       </div>
 
       {/* Academic & Profile Snapshot */}
@@ -100,13 +105,27 @@ export default function AboutPage() {
         </div>
 
         <div className="space-y-6 lg:col-span-7">
-          <div className="rounded border border-[#CBD5E1] bg-[#FFFFFF] p-6">
-            <h2 className="font-heading text-xl font-semibold text-[#0B1F3A]">
-              Academic Background
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#475569]">
-              {profileData.aboutNarrative.academicBackground}
-            </p>
+          <div className="grid gap-6 sm:grid-cols-12">
+            <div className="overflow-hidden rounded border border-[#132D52] bg-[#081426] sm:col-span-5">
+              <div className="border-b border-[#132D52] px-3 py-1.5 font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[#0D9488]">
+                LAB // CNC &amp; HARDWARE
+              </div>
+              <div className="aspect-[3/4] w-full overflow-hidden bg-[#000000]">
+                <img
+                  src={withBasePath("/images/manufacturing/vmc_cnc_machining_operation.jpg")}
+                  alt="Sam Joseph operating CNC/VMC controller pendant in PPE"
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
+            </div>
+            <div className="rounded border border-[#CBD5E1] bg-[#FFFFFF] p-6 sm:col-span-7">
+              <h2 className="font-heading text-xl font-semibold text-[#0B1F3A]">
+                Academic Background
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[#475569]">
+                {profileData.aboutNarrative.academicBackground}
+              </p>
+            </div>
           </div>
 
           <div className="rounded border border-[#CBD5E1] bg-[#F8FAFC] p-6">

@@ -381,49 +381,175 @@ export function ProjectsGallery({
         </section>
       )}
 
-      {/* Main Project Grid */}
+      {/* Main Project Grid — Flagship Tier on Default View */}
       {filteredProjects.length > 0 ? (
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {filteredProjects.map((project) => {
-            const isSelected = selectedSlugs.includes(project.slug);
-            const atLimit =
-              !isSelected && selectedSlugs.length >= MAX_COMPARE_PROJECTS;
-
-            return (
-              <div key={project.slug} className="flex flex-col">
-                {compareMode ? (
-                  <button
-                    type="button"
-                    disabled={atLimit}
-                    aria-pressed={isSelected}
-                    onClick={() => toggleProjectSelection(project.slug)}
-                    className={`mb-2 flex min-h-[44px] sm:min-h-0 items-center justify-between rounded border px-3 py-1.5 font-mono-tech text-xs font-medium transition-colors ${
-                      isSelected
-                        ? "border-[#0F766E] bg-[#F0FDFA] text-[#115E59]"
-                        : atLimit
-                          ? "cursor-not-allowed border-[#E2E8F0] bg-[#F8FAFC] text-[#94A3B8]"
-                          : "border-[#CBD5E1] bg-[#FFFFFF] text-[#475569] hover:border-[#0F766E] hover:text-[#0B1F3A]"
-                    }`}
-                  >
-                    <span>
-                      {isSelected
-                        ? "Selected for Comparison"
-                        : atLimit
-                          ? `Max ${MAX_COMPARE_PROJECTS} Selected`
-                          : "Select to Compare"}
-                    </span>
-                    {isSelected ? (
-                      <Check className="h-3.5 w-3.5 text-[#0F766E]" />
-                    ) : null}
-                  </button>
-                ) : null}
-                <div className="flex-1">
-                  <ProjectCard project={project} />
+        selectedCategory === "All" && !searchQuery.trim() ? (
+          <div className="space-y-12">
+            {/* Flagship Hardware & Robotics Systems */}
+            <div>
+              <div className="mb-5 flex flex-wrap items-end justify-between gap-2 border-b border-[#E2E8F0] pb-3">
+                <div>
+                  <p className="font-mono-tech text-[11px] font-semibold uppercase tracking-widest text-[#0F766E]">
+                    FLAGSHIP SYSTEMS // HARDWARE &amp; ROBOTICS
+                  </p>
+                  <h2 className="mt-1 font-heading text-xl font-semibold text-[#0B1F3A]">
+                    Featured Physical Builds &amp; Field Platforms
+                  </h2>
                 </div>
+                <span className="font-mono-tech text-xs text-[#64748B]">
+                  {filteredProjects.filter((p) => p.featured).length} FLAGSHIP
+                </span>
               </div>
-            );
-          })}
-        </div>
+              <div className="grid gap-6 md:grid-cols-2">
+                {filteredProjects
+                  .filter((p) => p.featured)
+                  .map((project) => {
+                    const isSelected = selectedSlugs.includes(project.slug);
+                    const atLimit =
+                      !isSelected &&
+                      selectedSlugs.length >= MAX_COMPARE_PROJECTS;
+
+                    return (
+                      <div key={project.slug} className="flex flex-col">
+                        {compareMode ? (
+                          <button
+                            type="button"
+                            disabled={atLimit}
+                            aria-pressed={isSelected}
+                            onClick={() => toggleProjectSelection(project.slug)}
+                            className={`mb-2 flex min-h-[44px] sm:min-h-0 items-center justify-between rounded border px-3 py-1.5 font-mono-tech text-xs font-medium transition-colors ${
+                              isSelected
+                                ? "border-[#0F766E] bg-[#F0FDFA] text-[#115E59]"
+                                : atLimit
+                                  ? "cursor-not-allowed border-[#E2E8F0] bg-[#F8FAFC] text-[#94A3B8]"
+                                  : "border-[#CBD5E1] bg-[#FFFFFF] text-[#475569] hover:border-[#0F766E] hover:text-[#0B1F3A]"
+                            }`}
+                          >
+                            <span>
+                              {isSelected
+                                ? "Selected for Comparison"
+                                : atLimit
+                                  ? `Max ${MAX_COMPARE_PROJECTS} Selected`
+                                  : "Select to Compare"}
+                            </span>
+                            {isSelected ? (
+                              <Check className="h-3.5 w-3.5 text-[#0F766E]" />
+                            ) : null}
+                          </button>
+                        ) : null}
+                        <div className="flex-1">
+                          <ProjectCard project={project} />
+                        </div>
+                      </div>
+                    );
+                  })}
+              </div>
+            </div>
+
+            {/* Additional Engineering, Internship & Software Systems */}
+            <div>
+              <div className="mb-5 flex flex-wrap items-end justify-between gap-2 border-b border-[#E2E8F0] pb-3">
+                <div>
+                  <p className="font-mono-tech text-[11px] font-semibold uppercase tracking-widest text-[#0F766E]">
+                    ALL SYSTEMS // UAV, INTERNSHIP &amp; APPLIED AI
+                  </p>
+                  <h2 className="mt-1 font-heading text-xl font-semibold text-[#0B1F3A]">
+                    Aerospace Simulation, Internship &amp; Software Builds
+                  </h2>
+                </div>
+                <span className="font-mono-tech text-xs text-[#64748B]">
+                  {filteredProjects.filter((p) => !p.featured).length} SYSTEMS
+                </span>
+              </div>
+              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {filteredProjects
+                  .filter((p) => !p.featured)
+                  .map((project) => {
+                    const isSelected = selectedSlugs.includes(project.slug);
+                    const atLimit =
+                      !isSelected &&
+                      selectedSlugs.length >= MAX_COMPARE_PROJECTS;
+
+                    return (
+                      <div key={project.slug} className="flex flex-col">
+                        {compareMode ? (
+                          <button
+                            type="button"
+                            disabled={atLimit}
+                            aria-pressed={isSelected}
+                            onClick={() => toggleProjectSelection(project.slug)}
+                            className={`mb-2 flex min-h-[44px] sm:min-h-0 items-center justify-between rounded border px-3 py-1.5 font-mono-tech text-xs font-medium transition-colors ${
+                              isSelected
+                                ? "border-[#0F766E] bg-[#F0FDFA] text-[#115E59]"
+                                : atLimit
+                                  ? "cursor-not-allowed border-[#E2E8F0] bg-[#F8FAFC] text-[#94A3B8]"
+                                  : "border-[#CBD5E1] bg-[#FFFFFF] text-[#475569] hover:border-[#0F766E] hover:text-[#0B1F3A]"
+                            }`}
+                          >
+                            <span>
+                              {isSelected
+                                ? "Selected for Comparison"
+                                : atLimit
+                                  ? `Max ${MAX_COMPARE_PROJECTS} Selected`
+                                  : "Select to Compare"}
+                            </span>
+                            {isSelected ? (
+                              <Check className="h-3.5 w-3.5 text-[#0F766E]" />
+                            ) : null}
+                          </button>
+                        ) : null}
+                        <div className="flex-1">
+                          <ProjectCard project={project} />
+                        </div>
+                      </div>
+                    );
+                  })}
+              </div>
+            </div>
+          </div>
+        ) : (
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {filteredProjects.map((project) => {
+              const isSelected = selectedSlugs.includes(project.slug);
+              const atLimit =
+                !isSelected && selectedSlugs.length >= MAX_COMPARE_PROJECTS;
+
+              return (
+                <div key={project.slug} className="flex flex-col">
+                  {compareMode ? (
+                    <button
+                      type="button"
+                      disabled={atLimit}
+                      aria-pressed={isSelected}
+                      onClick={() => toggleProjectSelection(project.slug)}
+                      className={`mb-2 flex min-h-[44px] sm:min-h-0 items-center justify-between rounded border px-3 py-1.5 font-mono-tech text-xs font-medium transition-colors ${
+                        isSelected
+                          ? "border-[#0F766E] bg-[#F0FDFA] text-[#115E59]"
+                          : atLimit
+                            ? "cursor-not-allowed border-[#E2E8F0] bg-[#F8FAFC] text-[#94A3B8]"
+                            : "border-[#CBD5E1] bg-[#FFFFFF] text-[#475569] hover:border-[#0F766E] hover:text-[#0B1F3A]"
+                      }`}
+                    >
+                      <span>
+                        {isSelected
+                          ? "Selected for Comparison"
+                          : atLimit
+                            ? `Max ${MAX_COMPARE_PROJECTS} Selected`
+                            : "Select to Compare"}
+                      </span>
+                      {isSelected ? (
+                        <Check className="h-3.5 w-3.5 text-[#0F766E]" />
+                      ) : null}
+                    </button>
+                  ) : null}
+                  <div className="flex-1">
+                    <ProjectCard project={project} />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )
       ) : (
         <div className="rounded border border-[#CBD5E1] bg-[#F8FAFC] p-10 text-center">
           <p className="font-heading text-base font-semibold text-[#0B1F3A]">
