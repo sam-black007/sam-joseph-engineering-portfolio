@@ -1349,17 +1349,87 @@ export const projects: ProjectItem[] = [
     disclaimer:
       "Prototype-stage RoboHatch project; exact implemented versus conceptual/prototype features are pending confirmation.",
   },
+  {
+    slug: "thrustlab-jet-engine-predictor",
+    title: "THRUSTLAB: Turbofan Engine Predictive Maintenance",
+    subtitle: "Cyber-Physical Digital Twin & RUL Prognostics on NASA C-MAPSS",
+    featured: false,
+    categories: ["AI/ML", "UAV Engineering"],
+    status: "Software & ML System Built",
+    statusTone: "verified",
+    repoUrl: "https://github.com/sam-black007/Jet-Engine-Failure-Predictor",
+    summary:
+      "Cyber-physical turbofan engine prognostics and Remaining Useful Life (RUL) digital twin combining PyTorch sequence models (Bi-LSTM, Temporal Transformers, 1D-CNN), split conformal uncertainty, MATLAB/Simulink integration, and a Streamlit SCADA dashboard.",
+    problemStatement:
+      "Turbofan propulsion systems require early degradation forecasting and uncertainty-bounded Remaining Useful Life (RUL) estimates before sensor anomalies escalate into in-service failures.",
+    systemOverview:
+      "Multi-sensor NASA C-MAPSS / N-CMAPSS telemetry feeds PyTorch deep sequence models (Bi-LSTM, Temporal Multi-Head Transformers, 1D-CNN) calibrated with split conformal prediction intervals, Fault Detection, Isolation, and Recovery (FDIR) logic, and MATLAB/Simulink co-simulation inside a Streamlit SCADA interface.",
+    roleAndContribution: {
+      ownershipType: "Individual",
+      individualContribution:
+        "Designed and built the PyTorch RUL forecasting pipeline, split conformal uncertainty wrapper, FDIR diagnostics, MATLAB/Simulink integration, Streamlit SCADA dashboard, and Playwright verification suite.",
+    },
+    hardwareAndElectronics: [
+      "Simulated multi-sensor turbofan telemetry (NASA C-MAPSS / N-CMAPSS datasets)",
+    ],
+    mechanicalAndCad: [],
+    softwareAndAi: [
+      "Python 3.11 & PyTorch 2.4 (Bi-LSTM, Temporal Multi-Head Transformers, 1D-CNN)",
+      "Split conformal prediction intervals for calibrated RUL uncertainty",
+      "Fault Detection, Isolation, and Recovery (FDIR) anomaly logic",
+      "MathWorks MATLAB / Simulink integration",
+      "Streamlit dark-mode SCADA telemetry UI & Playwright test suite",
+    ],
+    implementedFeatures: [
+      "PyTorch sequence modeling for turbofan degradation & RUL prediction",
+      "Split conformal uncertainty quantification around RUL estimates",
+      "Interactive Streamlit SCADA dashboard with MATLAB/Simulink coupling",
+      "Automated Playwright end-to-end UI verification suite",
+    ],
+    plannedOrConceptual: [
+      "Physical benchtop turbine or hardware-in-the-loop (HIL) rig validation",
+    ],
+    specs: [
+      { label: "Models", value: "Bi-LSTM, Transformer, 1D-CNN" },
+      { label: "Dataset", value: "NASA C-MAPSS / N-CMAPSS" },
+      { label: "Uncertainty", value: "Split Conformal Intervals" },
+      { label: "Interface", value: "Streamlit SCADA + MATLAB/Simulink" },
+    ],
+    architectureNodes: [
+      {
+        layer: "Telemetry & Co-Simulation",
+        components: ["NASA C-MAPSS / N-CMAPSS", "MATLAB / Simulink"],
+      },
+      {
+        layer: "Prognostics Engine",
+        components: ["PyTorch 2.4 (Bi-LSTM / Transformer / 1D-CNN)", "Split Conformal UQ", "FDIR"],
+      },
+      {
+        layer: "SCADA Visualization",
+        components: ["Streamlit Dark-Mode UI", "Degradation & RUL Alerts"],
+      },
+    ],
+    media: {
+      primaryImage: "/images/projects/thrustlab-jet-engine-predictor/dashboard_main_overview.png",
+      gallery: [
+        {
+          url: "/images/projects/thrustlab-jet-engine-predictor/dashboard_main_overview.png",
+          caption: "THRUSTLAB Streamlit SCADA dashboard and RUL degradation overview",
+          category: "Testing & Results",
+        },
+        {
+          url: "/images/projects/thrustlab-jet-engine-predictor/thrustlab_linkedin_overview.jpg",
+          caption: "Turbofan engine failure prediction & degradation analytics (NASA C-MAPSS)",
+          category: "Architecture & Flow",
+        },
+      ],
+    },
+    disclaimer:
+      "Simulation and benchmark dataset (NASA C-MAPSS / N-CMAPSS) prognostics platform; not certified for operational aviation maintenance.",
+  },
 ];
 
 export const archiveRepos: ArchiveRepoItem[] = [
-  {
-    title: "THRUSTLAB (Jet-Engine-Failure-Predictor)",
-    repoUrl: "https://github.com/sam-black007/Jet-Engine-Failure-Predictor",
-    stack: ["Python", "Machine Learning", "Predictive Maintenance", "Time-Series"],
-    summary:
-      "Predictive maintenance and remaining-useful-life (RUL) / failure forecasting experiment for turbofan jet engine sensor telemetry.",
-    status: "Archived ML Repository",
-  },
   {
     title: "CareerBridge AI (careerbridge-ai)",
     repoUrl: "https://github.com/sam-black007/careerbridge-ai",
