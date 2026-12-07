@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { STLLoader } from "three/examples/jsm/loaders/STLLoader.js";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { Box, Grid3x3, RotateCcw } from "lucide-react";
+import { withBasePath } from "@/lib/assetPath";
 
 export interface StlModelViewerProps {
   url: string;
@@ -104,7 +105,7 @@ export function StlModelViewer({ url, label, repoPath }: StlModelViewerProps) {
 
       const loader = new STLLoader();
       loader.load(
-        url,
+        withBasePath(url),
         (loadedGeometry) => {
           if (disposed) {
             loadedGeometry.dispose();

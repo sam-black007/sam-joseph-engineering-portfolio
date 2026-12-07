@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { withBasePath } from "@/lib/assetPath";
 import {
   ChevronLeft,
   ChevronRight,
@@ -216,7 +217,7 @@ export function MediaLightboxViewer({ items }: MediaLightboxViewerProps) {
             <div className="relative aspect-video w-full overflow-hidden bg-[#081426]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={item.url}
+                src={withBasePath(item.url)}
                 alt={item.caption}
                 loading="lazy"
                 className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-[1.02]"
@@ -289,7 +290,7 @@ export function MediaLightboxViewer({ items }: MediaLightboxViewerProps) {
                 <span className="hidden sm:inline">Reset</span>
               </button>
               <a
-                href={currentItem.url}
+                href={withBasePath(currentItem.url)}
                 download
                 aria-label="Download media"
                 title="Download media"
@@ -338,7 +339,7 @@ export function MediaLightboxViewer({ items }: MediaLightboxViewerProps) {
 
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={currentItem.url}
+              src={withBasePath(currentItem.url)}
               alt={currentItem.caption}
               draggable={false}
               style={{

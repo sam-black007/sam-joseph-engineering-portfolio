@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { ProjectItem } from "@/data/types";
 import { DomainBadge } from "./DomainBadge";
+import { withBasePath } from "@/lib/assetPath";
 
 interface ProjectCardProps {
   project: ProjectItem;
@@ -31,7 +32,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
         <div className="relative aspect-[16/10] w-full overflow-hidden rounded-t border-b border-[#E2E8F0] bg-[#0B1F3A]">
           {project.media.primaryImage && !imgFailed ? (
             <img
-              src={project.media.primaryImage}
+              src={withBasePath(project.media.primaryImage)}
               alt={`${project.title} system preview`}
               className="h-full w-full object-cover"
               onError={() => setImgFailed(true)}
