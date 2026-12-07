@@ -400,6 +400,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 url={project.stlModel.url}
                 label={project.stlModel.label}
                 repoPath={project.stlModel.repoPath}
+                parts={project.stlModel.parts}
               />
             ) : null}
           </section>

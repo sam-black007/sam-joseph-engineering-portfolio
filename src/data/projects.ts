@@ -1,4 +1,5 @@
 import type { ArchiveRepoItem, DomainCategory, ProjectItem } from "./types";
+import { rexAssemblyParts } from "./rexAssembly";
 
 export const domainCategories: DomainCategory[] = [
   "Robotics",
@@ -100,8 +101,9 @@ export const projects: ProjectItem[] = [
     },
     stlModel: {
       url: "/models/rex_upper_leg.stl",
-      label: "REX Upper Leg Link (CAD Mesh)",
-      repoPath: "quad_ws/src/quad_urdf/stl/upper_leg.stl",
+      label: "REX Quadruped — Full 12-DOF URDF Assembly (23 STL Parts)",
+      repoPath: "quad_ws/src/quad_urdf/urdf/zuko.urdf.xacro",
+      parts: rexAssemblyParts,
     },
     specs: [
       { label: "Degrees of Freedom", value: "12-DOF (3 per leg)" },
@@ -126,6 +128,14 @@ export const projects: ProjectItem[] = [
     ],
     media: {
       primaryImage: "/images/projects/rex-quadruped-robot/walking.gif",
+      videos: [
+        {
+          url: "/videos/rex-threx-assembly.mov",
+          label: "THREX HACKATHON // ASSEMBLY & ACTUATION",
+          caption:
+            "REX 12-DOF 3D-printed chassis assembly, servo alignment, and THREX hackathon testing",
+        },
+      ],
       gallery: [
         {
           url: "/images/projects/rex-quadruped-robot/walking.gif",
@@ -148,18 +158,8 @@ export const projects: ProjectItem[] = [
           category: "Prototype",
         },
         {
-          url: "/images/linkedin/rex_threx_assembly.jpg",
-          caption: "THREX Hackathon 3D-printed chassis assembly and actuator alignment",
-          category: "Prototype",
-        },
-        {
           url: "/images/linkedin/rex_threx_validation.jpg",
           caption: "Post-hackathon 3D-printed quadruped mechanical stress & stability testing",
-          category: "Testing & Results",
-        },
-        {
-          url: "/images/linkedin/rex_threx_6th_place.jpg",
-          caption: "Team REX 6th Place Final Round placement at 3-Day THREX Hackathon",
           category: "Testing & Results",
         },
         {

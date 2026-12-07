@@ -43,7 +43,8 @@ export default function HomePage() {
       {/* Hero Section */}
       <section className="bg-lab-grid border-b border-[#E2E8F0] bg-[#FFFFFF]">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-          <div className="max-w-4xl space-y-6">
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="space-y-6 lg:col-span-8">
               <div className="flex flex-wrap items-center gap-2">
                 <DomainBadge label="ROBOTICS · UAV · EMBEDDED · AI" tone="teal" />
                 <DomainBadge label={profileData.educationPeriod} tone="neutral" />
@@ -114,6 +115,33 @@ export default function HomePage() {
                   </dd>
                 </div>
               </dl>
+            </div>
+
+            <div className="lg:col-span-4">
+              <div className="mx-auto max-w-[300px] overflow-hidden rounded border border-[#132D52] bg-[#081426] shadow-sm">
+                <div className="flex items-center justify-between border-b border-[#132D52] px-3.5 py-2">
+                  <span className="font-mono-tech text-[10px] font-semibold uppercase tracking-widest text-[#0D9488]">
+                    ENGINEER // CHENNAI, IN
+                  </span>
+                  <span className="h-2 w-2 rounded-full bg-[#0D9488]" aria-hidden="true" />
+                </div>
+                <div className="aspect-[4/5] w-full overflow-hidden bg-[#000000]">
+                  <img
+                    src={withBasePath("/images/sam-joseph-profile.jpeg")}
+                    alt="Sam Joseph — AI, Robotics & UAV Engineering Undergraduate"
+                    className="h-full w-full object-cover object-top"
+                  />
+                </div>
+                <div className="border-t border-[#132D52] px-3.5 py-2.5">
+                  <p className="font-heading text-sm font-semibold text-[#FFFFFF]">
+                    {profileData.name}
+                  </p>
+                  <p className="font-mono-tech text-[10px] text-[#94A3B8]">
+                    B.E. CSE (AI &amp; Robotics) · Exp. 2028
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>

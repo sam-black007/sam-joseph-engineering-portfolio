@@ -7,13 +7,19 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { Box, Grid3x3, RotateCcw } from "lucide-react";
 import { withBasePath } from "@/lib/assetPath";
 
+export interface StlAssemblyPart {
+  url: string;
+  matrix: number[];
+}
+
 export interface StlModelViewerProps {
   url: string;
   label: string;
   repoPath: string;
+  parts?: StlAssemblyPart[];
 }
 
-export function StlModelViewer({ url, label, repoPath }: StlModelViewerProps) {
+export function StlModelViewer({ url, label, repoPath, parts }: StlModelViewerProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const materialRef = useRef<THREE.MeshStandardMaterial | null>(null);
   const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
@@ -53,6 +59,7 @@ export function StlModelViewer({ url, label, repoPath }: StlModelViewerProps) {
     let animationFrameId = 0;
     let renderer: THREE.WebGLRenderer | null = null;
     let geometry: THREE.BufferGeometry | null = null;
+    const loadedGeometries: THREE.BufferGeometry[] = [];
     let material: THREE.MeshStandardMaterial | null = null;
     let gridHelper: THREE.GridHelper | null = null;
     let controls: OrbitControls | null = null;
@@ -104,77 +111,141 @@ export function StlModelViewer({ url, label, repoPath }: StlModelViewerProps) {
       scene.add(gridHelper);
 
       const loader = new STLLoader();
-      loader.load(
-        withBasePath(url),
-        (loadedGeometry) => {
-          if (disposed) {
-            loadedGeometry.dispose();
-            return;
-          }
 
-          geometry = loadedGeometry;
-          geometry.computeVertexNormals();
-          geometry.computeBoundingBox();
+      const finalizeSceneObject = (obj: THREE.Object3D) => {
+        const box = new THREE.Box3().setFromObject(obj);
+        const center = new THREE.Vector3();
+        const size = new THREE.Vector3();
+        box.getCenter(center);
+        box.getSize(size);
 
-          const bbox = geometry.boundingBox;
-          const center = new THREE.Vector3();
-          const size = new THREE.Vector3();
-          if (bbox) {
-            bbox.getCenter(center);
-            bbox.getSize(size);
-            geometry.translate(-center.x, -bbox.min.y, -center.z);
-          }
+        const rawMaxDim = Math.max(size.x, size.y, size.z, 0.001);
+        const normScale = 100 / rawMaxDim;
 
-          const rawMaxDim = Math.max(size.x, size.y, size.z, 0.001);
-          const normScale = 100 / rawMaxDim;
-          geometry.scale(normScale, normScale, normScale);
-          geometry.computeBoundingBox();
-          geometry.computeBoundingSphere();
+        const wrapper = new THREE.Group();
+        obj.position.set(-center.x, -box.min.y, -center.z);
+        wrapper.add(obj);
+        wrapper.scale.setScalar(normScale);
+        scene.add(wrapper);
 
-          const normBox = geometry.boundingBox;
-          const normSize = new THREE.Vector3();
-          if (normBox) {
-            normBox.getSize(normSize);
-          }
+        const normBox = new THREE.Box3().setFromObject(wrapper);
+        const normSize = new THREE.Vector3();
+        normBox.getSize(normSize);
 
-          material = new THREE.MeshStandardMaterial({
-            color: 0x5eead4,
-            metalness: 0.25,
-            roughness: 0.45,
-            side: THREE.DoubleSide,
-            wireframe: false,
-          });
-          materialRef.current = material;
+        const maxDim = Math.max(normSize.x, normSize.y, normSize.z, 100);
+        const dist = maxDim * 1.55;
+        const targetY = normSize.y * 0.45;
+        initialTargetRef.current.set(0, targetY, 0);
+        initialCameraPosRef.current.set(dist * 0.85, dist * 0.6, dist * 0.85);
 
-          const mesh = new THREE.Mesh(geometry, material);
-          mesh.frustumCulled = false;
-          scene.add(mesh);
+        camera.position.copy(initialCameraPosRef.current);
+        camera.near = Math.max(0.05, maxDim * 0.005);
+        camera.far = Math.max(2000, maxDim * 25);
+        camera.updateProjectionMatrix();
 
-          const maxDim = Math.max(normSize.x, normSize.y, normSize.z, 100);
-          const dist = maxDim * 1.65;
-          const targetY = normSize.y * 0.45;
-          initialTargetRef.current.set(0, targetY, 0);
-          initialCameraPosRef.current.set(dist * 0.85, dist * 0.65, dist * 0.85);
-
-          camera.position.copy(initialCameraPosRef.current);
-          camera.near = Math.max(0.05, maxDim * 0.005);
-          camera.far = Math.max(2000, maxDim * 25);
-          camera.updateProjectionMatrix();
-
-          if (controls) {
-            controls.target.copy(initialTargetRef.current);
-            controls.update();
-          }
-
-          setStatus("ready");
-        },
-        undefined,
-        () => {
-          if (disposed) return;
-          setStatus("error");
-          setErrorReason("Unable to load STL geometry from asset path.");
+        if (controls) {
+          controls.target.copy(initialTargetRef.current);
+          controls.update();
         }
-      );
+        setStatus("ready");
+      };
+
+      if (parts && parts.length > 0) {
+        material = new THREE.MeshStandardMaterial({
+          color: 0x5eead4,
+          metalness: 0.25,
+          roughness: 0.45,
+          side: THREE.DoubleSide,
+          wireframe: false,
+        });
+        materialRef.current = material;
+
+        const uniqueUrls = Array.from(new Set(parts.map((p) => p.url)));
+        Promise.all(
+          uniqueUrls.map(
+            (partUrl) =>
+              new Promise<[string, THREE.BufferGeometry]>((resolve, reject) => {
+                loader.load(
+                  withBasePath(partUrl),
+                  (geo) => resolve([partUrl, geo]),
+                  undefined,
+                  () => reject(new Error(`Failed to load ${partUrl}`))
+                );
+              })
+          )
+        )
+          .then((entries) => {
+            if (disposed) {
+              entries.forEach(([, g]) => g.dispose());
+              return;
+            }
+            const geoMap = new Map<string, THREE.BufferGeometry>();
+            for (const [u, g] of entries) {
+              g.computeVertexNormals();
+              loadedGeometries.push(g);
+              geoMap.set(u, g);
+            }
+
+            const assemblyGroup = new THREE.Group();
+            assemblyGroup.rotation.x = -Math.PI / 2;
+
+            for (const part of parts) {
+              const g = geoMap.get(part.url);
+              if (!g || part.matrix.length !== 16) continue;
+              const mesh = new THREE.Mesh(g, material!);
+              mesh.frustumCulled = false;
+              const m = new THREE.Matrix4();
+              m.set(
+                part.matrix[0], part.matrix[1], part.matrix[2], part.matrix[3],
+                part.matrix[4], part.matrix[5], part.matrix[6], part.matrix[7],
+                part.matrix[8], part.matrix[9], part.matrix[10], part.matrix[11],
+                part.matrix[12], part.matrix[13], part.matrix[14], part.matrix[15]
+              );
+              mesh.applyMatrix4(m);
+              assemblyGroup.add(mesh);
+            }
+
+            finalizeSceneObject(assemblyGroup);
+          })
+          .catch(() => {
+            if (disposed) return;
+            setStatus("error");
+            setErrorReason("Unable to load full 3D assembly meshes.");
+          });
+      } else {
+        loader.load(
+          withBasePath(url),
+          (loadedGeometry) => {
+            if (disposed) {
+              loadedGeometry.dispose();
+              return;
+            }
+
+            geometry = loadedGeometry;
+            geometry.computeVertexNormals();
+            loadedGeometries.push(geometry);
+
+            material = new THREE.MeshStandardMaterial({
+              color: 0x5eead4,
+              metalness: 0.25,
+              roughness: 0.45,
+              side: THREE.DoubleSide,
+              wireframe: false,
+            });
+            materialRef.current = material;
+
+            const mesh = new THREE.Mesh(geometry, material);
+            mesh.frustumCulled = false;
+            finalizeSceneObject(mesh);
+          },
+          undefined,
+          () => {
+            if (disposed) return;
+            setStatus("error");
+            setErrorReason("Unable to load STL geometry from asset path.");
+          }
+        );
+      }
 
       const updateSize = () => {
         if (!container || !renderer) return;
@@ -216,6 +287,7 @@ export function StlModelViewer({ url, label, repoPath }: StlModelViewerProps) {
       resizeObserver?.disconnect();
       controls?.dispose();
       geometry?.dispose();
+      loadedGeometries.forEach((g) => g.dispose());
       material?.dispose();
       gridHelper?.geometry.dispose();
       if (Array.isArray(gridHelper?.material)) {

@@ -121,6 +121,7 @@ export interface ProjectItem {
     url: string;
     label: string;
     repoPath: string;
+    parts?: { url: string; matrix: number[] }[];
   };
   specs: ProjectSpec[];
   architectureNodes: {
