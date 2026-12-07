@@ -147,6 +147,21 @@ export const projects: ProjectItem[] = [
           caption: "REX chassis and leg linkage prototype motion",
           category: "Prototype",
         },
+        {
+          url: "/images/linkedin/rex_threx_assembly.jpg",
+          caption: "THREX Hackathon 3D-printed chassis assembly and actuator alignment",
+          category: "Prototype",
+        },
+        {
+          url: "/images/linkedin/rex_threx_validation.jpg",
+          caption: "Post-hackathon 3D-printed quadruped mechanical stress & stability testing",
+          category: "Testing & Results",
+        },
+        {
+          url: "/images/linkedin/rex_threx_6th_place.jpg",
+          caption: "Team REX 6th Place Final Round placement at 3-Day THREX Hackathon",
+          category: "Testing & Results",
+        },
       ],
     },
   },
@@ -273,6 +288,16 @@ export const projects: ProjectItem[] = [
           url: "/images/projects/arator-rover/3motor.png",
           caption: "Drivetrain and motor wiring architecture",
           category: "Circuit & Wiring",
+        },
+        {
+          url: "/images/linkedin/arator_v1_side.jpg",
+          caption: "ARATOR V1 side view showing 6WD 3D-printed chassis, arm, and auger drill",
+          category: "Prototype",
+        },
+        {
+          url: "/images/linkedin/arator_v1_views.jpg",
+          caption: "ARATOR V1 alternate assembly view",
+          category: "Prototype",
         },
       ],
     },
@@ -1309,8 +1334,16 @@ export const projects: ProjectItem[] = [
       },
     ],
     media: {
+      primaryImage: "/images/linkedin/smart_dustbin_sih.jpg",
+      gallery: [
+        {
+          url: "/images/linkedin/smart_dustbin_sih.jpg",
+          caption: "Smart Waste Management Dustbin prototype (Raspberry Pi, ESP32 & ML — SIH)",
+          category: "Prototype",
+        },
+      ],
       diagramNote:
-        "RoboHatch internship prototype. Exact implemented vs. prototype feature boundaries are pending final confirmation.",
+        "RoboHatch internship / SIH prototype. Exact implemented vs. prototype feature boundaries are pending final confirmation.",
     },
     disclaimer:
       "Prototype-stage RoboHatch project; exact implemented versus conceptual/prototype features are pending confirmation.",

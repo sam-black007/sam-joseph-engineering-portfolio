@@ -187,8 +187,11 @@ export function StlModelViewer({ url, label, repoPath }: StlModelViewerProps) {
       };
       animate();
     } catch {
-      setStatus("error");
-      setErrorReason("WebGL 3D rendering is unavailable in this browser environment.");
+      queueMicrotask(() => {
+        if (disposed) return;
+        setStatus("error");
+        setErrorReason("WebGL 3D rendering is unavailable in this browser environment.");
+      });
     }
 
     return () => {

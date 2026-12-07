@@ -131,7 +131,7 @@ export const experiences: ExperienceEntry[] = [
   {
     id: "robohatch",
     organization: "RoboHatch",
-    period: "2026 – Present",
+    period: "Jul 2026 – Nov 2026 (Product Design) | Sep 2026 – Oct 2026 (Embedded)",
     roles: [
       {
         title: "Product Design & Additive Manufacturing Intern",

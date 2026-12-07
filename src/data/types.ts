@@ -168,6 +168,9 @@ export interface ResearchDirection {
 export interface AchievementItem {
   title: string;
   category: "Competition / Hackathon" | "Mentoring / Workshop" | "Certification / Training";
-  status: "Pending Confirmation" | "Listed in Brief — Needs Verification";
+  status:
+    | "Verified via LinkedIn"
+    | "Pending Confirmation"
+    | "Listed in Brief — Needs Verification";
   notes: string;
 }

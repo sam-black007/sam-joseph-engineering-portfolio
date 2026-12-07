@@ -37,7 +37,7 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-4">
-            <h3 className="font-mono-tech text-xs font-semibold uppercase tracking-widest text-[#0D9488]">
+            <h3 className="font-mono-tech text-xs font-semibold uppercase tracking-widest text-[#5EEAD4]">
               Dossier Index
             </h3>
             <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
@@ -55,7 +55,7 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-3">
-            <h3 className="font-mono-tech text-xs font-semibold uppercase tracking-widest text-[#0D9488]">
+            <h3 className="font-mono-tech text-xs font-semibold uppercase tracking-widest text-[#5EEAD4]">
               Channels
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">

@@ -24,17 +24,24 @@ export function ProjectCard({ project }: ProjectCardProps) {
   const [imgFailed, setImgFailed] = useState(false);
   const topSpecs = project.specs.slice(0, 3);
   const topCategories = project.categories.slice(0, 2);
+  const mediaCount =
+    project.media.gallery?.length ?? (project.media.primaryImage ? 1 : 0);
 
   return (
-    <article className="group flex flex-col justify-between rounded border border-[#CBD5E1] bg-[#FFFFFF] transition-colors hover:border-[#0F766E]">
+    <article className="group flex flex-col justify-between rounded border border-[#CBD5E1] bg-[#FFFFFF] transition-[border-color,box-shadow] duration-150 hover:border-[#0F766E] hover:shadow-sm motion-reduce:transition-none">
       <div>
         {/* 16:10 Media Slot */}
         <div className="relative aspect-[16/10] w-full overflow-hidden rounded-t border-b border-[#E2E8F0] bg-[#0B1F3A]">
+          {mediaCount > 0 ? (
+            <span className="absolute right-2.5 top-2.5 z-10 rounded border border-[#132D52] bg-[#081426]/85 px-2 py-0.5 font-mono-tech text-[10px] font-medium text-[#F8FAFC]">
+              {mediaCount} MEDIA
+            </span>
+          ) : null}
           {project.media.primaryImage && !imgFailed ? (
             <img
               src={withBasePath(project.media.primaryImage)}
               alt={`${project.title} system preview`}
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transform-none"
               onError={() => setImgFailed(true)}
             />
           ) : (
@@ -115,10 +122,17 @@ export function ProjectCard({ project }: ProjectCardProps) {
       </div>
 
       {/* Card Footer */}
-      <div className="flex items-center justify-between border-t border-[#E2E8F0] bg-[#F8FAFC] px-5 py-3">
-        <span className="font-mono-tech text-[11px] text-[#64748B]">
-          {project.roleAndContribution.ownershipType}
-        </span>
+      <div className="flex items-center justify-between gap-2 border-t border-[#E2E8F0] bg-[#F8FAFC] px-5 py-3">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className="font-mono-tech text-[11px] text-[#475569]">
+            {project.roleAndContribution.ownershipType}
+          </span>
+          {project.stlModel ? (
+            <span className="rounded border border-[#0F766E]/30 bg-[#F0FDFA] px-1.5 py-0.5 font-mono-tech text-[10px] font-medium text-[#115E59]">
+              3D CAD
+            </span>
+          ) : null}
+        </div>
         <Link
           href={`/projects/${project.slug}`}
           className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-semibold text-[#0F766E] transition-colors hover:text-[#115E59]"

@@ -166,18 +166,22 @@ export function CommandPalette({ open: controlledOpen, onOpenChange }: CommandPa
   }, [allEntries, query]);
 
   useEffect(() => {
-    setSelectedIndex(0);
-  }, [query, isOpen]);
-
-  useEffect(() => {
     const handleGlobalKeyDown = (event: KeyboardEvent) => {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
+        if (!isOpen) {
+          setQuery("");
+          setSelectedIndex(0);
+        }
         setOpen(!isOpen);
       }
     };
 
-    const handleCustomOpen = () => setOpen(true);
+    const handleCustomOpen = () => {
+      setQuery("");
+      setSelectedIndex(0);
+      setOpen(true);
+    };
 
     window.addEventListener("keydown", handleGlobalKeyDown);
     window.addEventListener("open-command-palette", handleCustomOpen);
@@ -189,8 +193,6 @@ export function CommandPalette({ open: controlledOpen, onOpenChange }: CommandPa
 
   useEffect(() => {
     if (!isOpen) return;
-    setQuery("");
-    setSelectedIndex(0);
     const timer = window.setTimeout(() => {
       inputRef.current?.focus();
     }, 10);
@@ -271,7 +273,10 @@ export function CommandPalette({ open: controlledOpen, onOpenChange }: CommandPa
             ref={inputRef}
             type="text"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setSelectedIndex(0);
+            }}
             onKeyDown={handleInputKeyDown}
             placeholder="Search pages, projects, tech stack, manufacturing, research..."
             aria-label="Search navigation and engineering catalog"

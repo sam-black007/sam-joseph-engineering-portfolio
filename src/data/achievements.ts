@@ -2,24 +2,59 @@ import type { AchievementItem } from "./types";
 
 export const achievements: AchievementItem[] = [
   {
-    title: "Robotics & Embedded Systems Hackathon Participation",
+    title: "THREX Hackathon — 6th Place Final Round (Team REX)",
     category: "Competition / Hackathon",
-    status: "Listed in Brief — Needs Verification",
+    status: "Verified via LinkedIn",
     notes:
-      "Listed in personal engineering brief; specific event names, dates, and placement records are pending certificate verification and are not overstated.",
+      "3-Day THREX Hackathon finalist placement with Team REX for designing, 3D printing, and assembling the REX quadruped robotic dog.",
   },
   {
-    title: "Peer Technical Mentoring & Lab Workshops",
+    title: "Startup Fest 2026 — Custom LiDAR Multirotor UAV Showcase",
+    category: "Competition / Hackathon",
+    status: "Verified via LinkedIn",
+    notes:
+      "Exhibited a custom-built multirotor UAV platform integrated with LiDAR alongside Skylume Visions.",
+  },
+  {
+    title: "Smart India Hackathon (SIH) — Smart Waste Management Prototype",
+    category: "Competition / Hackathon",
+    status: "Verified via LinkedIn",
+    notes:
+      "Developed an AI/ML-assisted Smart Bin / Smart Dustbin prototype using Raspberry Pi, ESP32, and embedded sensing.",
+  },
+  {
+    title: "AICTE IDEA Lab, Sathyabama Institute — Innovation & Prototyping Workshop",
     category: "Mentoring / Workshop",
-    status: "Listed in Brief — Needs Verification",
+    status: "Verified via LinkedIn",
     notes:
-      "Listed in personal engineering brief covering hands-on robotics/embedded guidance; formal organizer documentation pending confirmation.",
+      "Presented the Raspberry Pi-powered REX quadruped robotic platform (mechanical design, fabrication, and electronics) during workshop sessions.",
   },
   {
-    title: "AI / ML & Robotics Technical Training",
+    title: "MathWorks — Simulink Fundamentals & Image Processing Onramp",
+    category: "Certification / Training",
+    status: "Verified via LinkedIn",
+    notes:
+      "Completed MathWorks Simulink Fundamentals and Image Processing Onramp training credentials documented on LinkedIn.",
+  },
+  {
+    title: "Unstop — Cloud Computing with AI",
+    category: "Certification / Training",
+    status: "Verified via LinkedIn",
+    notes:
+      "Completed Unstop Cloud Computing with AI training documented on LinkedIn.",
+  },
+  {
+    title: "HackerRank — Python & Go Basics",
+    category: "Certification / Training",
+    status: "Verified via LinkedIn",
+    notes:
+      "Earned HackerRank foundational skill assessments in Python and Go documented on LinkedIn.",
+  },
+  {
+    title: "Technathon 2025 & Reliance Foundation Training",
     category: "Certification / Training",
     status: "Listed in Brief — Needs Verification",
     notes:
-      "No unverified public certificates, rankings, or third-party credentials are claimed; official certificate links will be added upon confirmation.",
+      "Listed in personal engineering brief; formal certificate IDs or public links pending confirmation.",
   },
 ];

@@ -22,6 +22,7 @@ import { DomainBadge } from "@/components/DomainBadge";
 import { ProjectArchitectureDiagram } from "@/components/ProjectArchitectureDiagram";
 import { MediaLightboxViewer, type MediaLightboxItem } from "@/components/MediaLightboxViewer";
 import { StlModelViewer } from "@/components/StlModelViewer";
+import { DossierIndex } from "@/components/DossierIndex";
 
 interface ProjectPageProps {
   params: Promise<{ slug: string }>;
@@ -199,6 +200,33 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             ))}
           </dl>
         ) : null}
+
+        {/* Visual Evidence Quick-Jump Strip */}
+        {(galleryItems.length > 0 || project.stlModel) ? (
+          <div className="mt-5 flex flex-wrap items-center gap-2.5 rounded border border-[#CBD5E1] bg-[#F8FAFC] px-4 py-3">
+            <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[#0F766E]">
+              EVIDENCE //
+            </span>
+            {galleryItems.length > 0 ? (
+              <a
+                href="#media-viewer"
+                className="inline-flex items-center gap-1.5 rounded border border-[#0B1F3A]/20 bg-[#FFFFFF] px-3 py-1 font-mono-tech text-xs font-medium text-[#0B1F3A] transition-colors hover:border-[#0F766E] hover:text-[#0F766E]"
+              >
+                <span>Inspect {galleryItems.length} Hardware &amp; Diagram Assets</span>
+                <ArrowRight className="h-3 w-3" />
+              </a>
+            ) : null}
+            {project.stlModel ? (
+              <a
+                href="#mechanical-cad"
+                className="inline-flex items-center gap-1.5 rounded border border-[#0F766E]/30 bg-[#F0FDFA] px-3 py-1 font-mono-tech text-xs font-medium text-[#115E59] transition-colors hover:bg-[#0F766E] hover:text-[#FFFFFF]"
+              >
+                <span>Launch Interactive 3D CAD (.STL)</span>
+                <ArrowRight className="h-3 w-3" />
+              </a>
+            ) : null}
+          </div>
+        ) : null}
       </header>
 
       {/* Disclaimer Banner if present */}
@@ -222,28 +250,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
       {/* Main Content + Sticky TOC */}
       <div className="mt-10 grid gap-10 lg:grid-cols-12">
-        {/* Sticky TOC */}
-        <aside className="lg:col-span-3">
-          <div className="sticky top-24 rounded border border-[#CBD5E1] bg-[#F8FAFC] p-4">
-            <p className="font-mono-tech text-[11px] font-semibold uppercase tracking-widest text-[#0F766E]">
-              DOSSIER INDEX
-            </p>
-            <nav aria-label="Case study sections" className="mt-3">
-              <ul className="space-y-1.5">
-                {tocItems.map((item) => (
-                  <li key={item.id}>
-                    <a
-                      href={`#${item.id}`}
-                      className="block rounded px-2.5 py-1.5 font-mono-tech text-xs text-[#475569] transition-colors hover:bg-[#FFFFFF] hover:text-[#0B1F3A]"
-                    >
-                      {item.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          </div>
-        </aside>
+        <DossierIndex items={tocItems} />
 
         {/* Case Study Sections */}
         <div className="space-y-12 lg:col-span-9">
@@ -420,7 +427,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                       className="rounded border border-[#132D52] bg-[#081426] p-4"
                     >
                       <span className="font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[#0D9488]">
-                        STEP {String(idx + 1).padStart(2, "0")} // {step.stage}
+                        STEP {String(idx + 1).padStart(2, "0")} {"//"} {step.stage}
                       </span>
                       <p className="mt-1.5 text-xs leading-relaxed text-[#E2E8F0]">
                         {step.detail}

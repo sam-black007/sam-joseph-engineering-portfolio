@@ -84,7 +84,7 @@ export function HeroSchematic() {
           <text
             x="16"
             y="24"
-            fill="#0D9488"
+            fill="#5EEAD4"
             fontSize="10"
             fontFamily="monospace"
             fontWeight="600"

@@ -54,7 +54,7 @@ export function ProjectArchitectureDiagram({
                     <span
                       className={`rounded px-2 py-0.5 font-mono-tech text-[11px] font-semibold ${
                         isTop
-                          ? "bg-[#132D52] text-[#0D9488]"
+                          ? "bg-[#132D52] text-[#5EEAD4]"
                           : "border border-[#0F766E]/30 bg-[#F0FDFA] text-[#115E59]"
                       }`}
                     >

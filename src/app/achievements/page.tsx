@@ -77,6 +77,7 @@ export default function AchievementsPage() {
             </thead>
             <tbody className="divide-y divide-[#E2E8F0]">
               {achievements.map((item) => {
+                const isVerified = item.status === "Verified via LinkedIn";
                 const isPending = item.status === "Pending Confirmation";
                 return (
                   <tr key={item.title} className="hover:bg-[#F8FAFC]">
@@ -95,12 +96,18 @@ export default function AchievementsPage() {
                     <td className="px-5 py-4">
                       <span
                         className={`inline-flex items-center gap-1.5 rounded border px-2.5 py-0.5 font-mono-tech text-[11px] font-medium ${
-                          isPending
-                            ? "border-[#B45309]/30 bg-[#FFFBEB] text-[#92400E]"
-                            : "border-[#0F766E]/30 bg-[#F0FDFA] text-[#115E59]"
+                          isVerified
+                            ? "border-[#166534]/30 bg-[#F0FDF4] text-[#166534]"
+                            : isPending
+                              ? "border-[#B45309]/30 bg-[#FFFBEB] text-[#92400E]"
+                              : "border-[#0F766E]/30 bg-[#F0FDFA] text-[#115E59]"
                         }`}
                       >
-                        <AlertCircle className="h-3 w-3" aria-hidden="true" />
+                        {isVerified ? (
+                          <ShieldCheck className="h-3 w-3" aria-hidden="true" />
+                        ) : (
+                          <AlertCircle className="h-3 w-3" aria-hidden="true" />
+                        )}
                         <span>{item.status}</span>
                       </span>
                     </td>

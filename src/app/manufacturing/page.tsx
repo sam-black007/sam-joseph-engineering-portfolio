@@ -96,6 +96,60 @@ const HARDWARE_GALLERY_ITEMS: MediaLightboxItem[] = [
       "REX — Servo articulation and leg linkage locomotion verification",
     category: "Testing & Results",
   },
+  {
+    url: "/images/linkedin/uav_800kmh_cad.jpg",
+    caption:
+      "High-Speed UAV (800 km/h) — 920 mm airframe CAD, CFD & structural FEA overview",
+    category: "CAD & Mechanical",
+  },
+  {
+    url: "/images/linkedin/uav_800kmh_cfd_pressure.jpg",
+    caption:
+      "High-Speed UAV — SimScale 3D surface & midplane pressure at Mach 0.653 (142 kPa stagnation)",
+    category: "Testing & Results",
+  },
+  {
+    url: "/images/linkedin/uav_800kmh_streamlines.jpg",
+    caption:
+      "High-Speed UAV — SimScale high-subsonic flow streamlines (Mach 0.74–0.85)",
+    category: "Testing & Results",
+  },
+  {
+    url: "/images/linkedin/quadcopter_fusion360_cad.jpg",
+    caption:
+      "Quadcopter Airframe — Fusion 360 parametric CAD model with propeller guards",
+    category: "CAD & Mechanical",
+  },
+  {
+    url: "/images/linkedin/quadcopter_fea_study.jpg",
+    caption:
+      "Quadcopter Frame — 186,000-element 3D structural FEA under flight & crash load cases",
+    category: "CAD & Mechanical",
+  },
+  {
+    url: "/images/linkedin/rex_threx_assembly.jpg",
+    caption:
+      "REX Quadruped (THREX Hackathon) — 3D-printed chassis assembly & actuator alignment",
+    category: "Prototype",
+  },
+  {
+    url: "/images/linkedin/rex_threx_validation.jpg",
+    caption:
+      "REX Quadruped — Post-hackathon 3D-printed mechanical stress & stability testing",
+    category: "Testing & Results",
+  },
+  {
+    url: "/images/linkedin/arator_v1_side.jpg",
+    caption:
+      "ARATOR V1 — 6-wheel 3D-printed chassis, multi-DOF arm, and rotary auger drill",
+    category: "Prototype",
+  },
+  {
+    url: "/images/linkedin/smart_dustbin_sih.jpg",
+    caption:
+      "AI/ML Smart Dustbin (SIH) — Raspberry Pi, ESP32 & ML waste-sorting hardware prototype",
+    category: "Prototype",
+  },
 ];
 
 const GALLERY_DOSSIER_LINKS: { label: string; scope: string; href: string }[] = [
@@ -179,7 +233,7 @@ export default function ManufacturingPage() {
 
       {/* End-to-End Horizontal Flow Indicator */}
       <div className="mt-10 rounded border border-[#CBD5E1] bg-[#0B1F3A] p-5 text-[#FFFFFF]">
-        <div className="flex items-center gap-2 font-mono-tech text-xs text-[#0D9488]">
+        <div className="flex items-center gap-2 font-mono-tech text-xs text-[#5EEAD4]">
           <Layers className="h-4 w-4" aria-hidden="true" />
           <span>END-TO-END REALIZATION WORKFLOW</span>
         </div>
@@ -189,7 +243,7 @@ export default function ManufacturingPage() {
               key={stage.code}
               className="rounded border border-[#132D52] bg-[#081426] p-3"
             >
-              <span className="font-mono-tech text-[10px] font-semibold text-[#0D9488]">
+              <span className="font-mono-tech text-[10px] font-semibold text-[#5EEAD4]">
                 {stage.code}
               </span>
               <p className="mt-1 font-heading text-xs font-semibold text-[#FFFFFF]">
