@@ -162,6 +162,11 @@ export const projects: ProjectItem[] = [
           caption: "Team REX 6th Place Final Round placement at 3-Day THREX Hackathon",
           category: "Testing & Results",
         },
+        {
+          url: "/images/manufacturing/rex_topology_optimized_leg_cad.jpeg",
+          caption: "REX Quadruped topology-optimized leg linkage CAD assembly in Fusion 360",
+          category: "CAD & Mechanical",
+        },
       ],
     },
   },

@@ -7,6 +7,7 @@ import {
   MediaLightboxViewer,
   type MediaLightboxItem,
 } from "@/components/MediaLightboxViewer";
+import { withBasePath } from "@/lib/assetPath";
 
 export const metadata: Metadata = {
   title: "Engineering, Manufacturing & Prototyping",
@@ -144,6 +145,63 @@ const HARDWARE_GALLERY_ITEMS: MediaLightboxItem[] = [
     caption:
       "ROS 2 Gazebo — Mobile robot keyboard teleoperation and real-time LiDAR scan simulation",
     category: "Testing & Results",
+  },
+  {
+    url: "/images/manufacturing/simscale_quadcopter_downwash_cfd.jpeg",
+    caption:
+      "SimScale CFD — Quadcopter rotor downwash & ground-effect velocity vector simulation",
+    category: "Testing & Results",
+  },
+  {
+    url: "/images/manufacturing/rex_topology_optimized_leg_cad.jpeg",
+    caption:
+      "REX Quadruped — Topology-optimized leg linkage CAD assembly in Fusion 360",
+    category: "CAD & Mechanical",
+  },
+];
+
+const MANUFACTURING_VIDEOS = [
+  {
+    url: "/videos/manufacturing/co2_laser_cutting_uav_plate.mp4",
+    tag: "MACHINING // CO2 LASER CUTTING",
+    title: "UAV Airframe Base Plate Laser Cutting",
+    caption:
+      "CO2 laser cutting of UAV airframe base plate profile from sheet stock (Skylume Visions shop-floor exposure).",
+  },
+  {
+    url: "/videos/manufacturing/cnc_vmc_carbon_composite_machining.mp4",
+    tag: "MACHINING // CNC & VMC SPINDLE",
+    title: "CNC / VMC Carbon-Composite Pocket Machining",
+    caption:
+      "High-speed CNC / VMC spindle milling on carbon-composite plate stock (Skylume Visions shop-floor exposure).",
+  },
+  {
+    url: "/videos/manufacturing/industrial_6dof_robot_arm.mp4",
+    tag: "ROBOTICS // 6-DOF MANIPULATOR",
+    title: "6-DOF Industrial Robotic Arm Operation",
+    caption:
+      "Hands-on teach-pendant jogging and multi-axis joint motion of a 6-DOF industrial robotic arm.",
+  },
+  {
+    url: "/videos/manufacturing/uav_bench_motor_prop_test.mp4",
+    tag: "UAV TESTING // PROPULSION BENCH",
+    title: "Carbon-Frame Quadcopter ESC & Motor Spin Check",
+    caption:
+      "Brushless ESC initialization, propeller orientation check, and benchtop throttle response test.",
+  },
+  {
+    url: "/videos/manufacturing/interceptor_drone_cv_tracker.mp4",
+    tag: "COMPUTER VISION // TARGET TRACKING",
+    title: "Real-Time Aerial Target Lock & Trajectory Tracker",
+    caption:
+      "OpenCV real-time bounding-box lock and trajectory path estimation on dynamic aerial footage.",
+  },
+  {
+    url: "/videos/manufacturing/drone_vs_bird_yolo_detection.mp4",
+    tag: "COMPUTER VISION // AERIAL DETECTION",
+    title: "Real-Time UAV vs. Bird Detection Pipeline",
+    caption:
+      "Live 13–15 FPS object detection distinguishing multirotor UAVs from birds in sky-background video.",
   },
 ];
 
@@ -337,6 +395,65 @@ export default function ManufacturingPage() {
           );
         })}
       </div>
+
+      {/* Manufacturing, Machining & Robotics Video Showcase */}
+      <section
+        aria-labelledby="manufacturing-videos-heading"
+        className="mt-16 border-t border-[#E2E8F0] pt-12"
+      >
+        <div className="mb-6 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+          <div>
+            <div className="flex items-center gap-2 font-mono-tech text-xs font-medium uppercase tracking-widest text-[#0F766E]">
+              <Wrench className="h-4 w-4" aria-hidden="true" />
+              <span>VIDEO EVIDENCE // MACHINING, ROBOTICS &amp; TESTING</span>
+            </div>
+            <h2
+              id="manufacturing-videos-heading"
+              className="mt-1 font-heading text-2xl font-semibold text-[#0B1F3A]"
+            >
+              Machine Operation, Prototyping &amp; Validation Videos
+            </h2>
+            <p className="mt-1 text-sm text-[#475569]">
+              Recorded shop-floor machining exposure (CO₂ laser &amp; CNC/VMC),
+              6-DOF industrial robot operation, UAV bench testing, and aerial
+              computer-vision validation.
+            </p>
+          </div>
+          <span className="font-mono-tech text-xs text-[#64748B]">
+            {MANUFACTURING_VIDEOS.length} RECORDED CLIPS
+          </span>
+        </div>
+
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {MANUFACTURING_VIDEOS.map((vid) => (
+            <article
+              key={vid.url}
+              className="flex flex-col overflow-hidden rounded border border-[#CBD5E1] bg-[#FFFFFF]"
+            >
+              <div className="border-b border-[#132D52] bg-[#081426] px-3.5 py-2">
+                <span className="font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[#0D9488]">
+                  {vid.tag}
+                </span>
+              </div>
+              <video
+                src={withBasePath(vid.url)}
+                controls
+                playsInline
+                preload="metadata"
+                className="aspect-video w-full bg-[#081426] object-contain"
+              />
+              <div className="flex-1 p-4">
+                <h3 className="font-heading text-sm font-semibold text-[#0B1F3A]">
+                  {vid.title}
+                </h3>
+                <p className="mt-1 text-xs leading-relaxed text-[#475569]">
+                  {vid.caption}
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
 
       {/* Dedicated Hardware, Machining & CAD Photo Gallery */}
       <section
