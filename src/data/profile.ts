@@ -1,12 +1,12 @@
 import type { ProfileData } from "./types";
 
 export const profile: ProfileData = {
-  name: "Sam Joseph",
+  name: "Sam Joseph Thimothy",
   headline: "Engineering Intelligent Systems. Building Real-World Machines.",
   tagline:
     "Hardware-Integrated AI | Robotics | UAV Engineering | Embedded Systems | Mechanical Design",
   heroSummary:
-    "I'm Sam Joseph, an Artificial Intelligence and Robotics engineering undergraduate focused on building intelligent physical systems through robotics, UAV engineering, embedded intelligence, mechanical design and manufacturing.",
+    "I'm Sam Joseph Thimothy, an Artificial Intelligence and Robotics engineering undergraduate focused on building intelligent physical systems through robotics, UAV engineering, embedded intelligence, mechanical design and manufacturing.",
   location: "Chennai, Tamil Nadu, India",
   degree: "B.E. Computer Science, Artificial Intelligence & Robotics",
   institution: "Sathyabama Institute of Science & Technology, Chennai",

@@ -55,7 +55,7 @@ export function Navbar() {
           className="inline-flex items-center gap-2.5 text-[#0B1F3A] transition-colors hover:text-[#0F766E]"
         >
           <span className="font-heading text-base font-bold tracking-tight sm:text-lg">
-            SAM JOSEPH
+            SAM JOSEPH THIMOTHY
           </span>
           <span className="rounded border border-[#0F766E]/30 bg-[#F0FDFA] px-2 py-0.5 font-mono-tech text-[11px] font-medium text-[#115E59] lg:hidden xl:inline-flex">
             ENG // LAB
