@@ -78,7 +78,7 @@ export default function HomePage() {
           className="animate-blueprint-scan pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-transparent via-[#0D9488]/12 to-transparent motion-reduce:hidden"
         />
         <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10">
+          <div className="grid items-stretch gap-10 lg:grid-cols-12 lg:gap-10">
             <div className="space-y-6 lg:col-span-6">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center rounded border border-[#0D9488]/40 bg-[#0D9488]/15 px-2.5 py-0.5 font-mono-tech text-[11px] font-medium text-[#5EEAD4]">
@@ -165,20 +165,20 @@ export default function HomePage() {
               </dl>
             </div>
 
-            <div className="lg:col-span-6">
+            <div className="flex lg:col-span-6">
               {/* Prominent Engineer Dossier Feature Card */}
-              <div className="rounded-lg border border-[#1E3A5F] bg-[#081426]/92 p-6 text-[#FFFFFF] shadow-2xl backdrop-blur-sm sm:p-8">
-                <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
-                  <div className="relative h-72 w-full shrink-0 overflow-hidden rounded-lg border-2 border-[#0D9488]/70 bg-[#000000] shadow-xl sm:h-64 sm:w-52">
+              <div className="flex h-full w-full flex-col justify-between rounded-lg border border-[#1E3A5F] bg-[#081426]/92 p-6 text-[#FFFFFF] shadow-2xl backdrop-blur-sm sm:p-8">
+                <div className="flex flex-1 flex-col gap-6 sm:flex-row sm:items-stretch">
+                  <div className="relative h-80 w-full shrink-0 overflow-hidden rounded-lg border-2 border-[#0D9488]/70 bg-[#000000] shadow-xl sm:h-auto sm:min-h-[320px] sm:w-60 lg:w-64">
                     <Image
                       src={withBasePath("/images/sam-joseph-profile.jpeg")}
                       alt="Sam Joseph — AI, Robotics & UAV Engineering Undergraduate"
                       fill
-                      sizes="(max-width: 640px) 100vw, 224px"
+                      sizes="(max-width: 640px) 100vw, 260px"
                       className="object-cover object-top"
                     />
                   </div>
-                  <div className="min-w-0 flex-1 space-y-3">
+                  <div className="flex min-w-0 flex-1 flex-col justify-center space-y-3.5">
                     <div className="flex items-center gap-2">
                       <span
                         className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#0D9488] animate-pulse motion-reduce:animate-none"
