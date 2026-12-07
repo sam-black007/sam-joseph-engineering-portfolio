@@ -6,6 +6,7 @@ import { experiences as experienceEntries } from "@/data/experience";
 import { SectionHeader } from "@/components/SectionHeader";
 import { ProjectCard } from "@/components/ProjectCard";
 import { DomainBadge } from "@/components/DomainBadge";
+import { HeroTypewriter } from "@/components/HeroTypewriter";
 import { withBasePath } from "@/lib/assetPath";
 
 const MANUFACTURING_ROBOTICS_GALLERY = [
@@ -54,9 +55,7 @@ export default function HomePage() {
                 <h1 className="font-heading text-3xl font-bold tracking-tight text-[#0B1F3A] sm:text-4xl lg:text-5xl">
                   {profileData.name}
                 </h1>
-                <p className="font-heading text-lg font-medium text-[#0F766E] sm:text-xl">
-                  {profileData.headline}
-                </p>
+                <HeroTypewriter />
                 <p className="max-w-xl text-base leading-relaxed text-[#475569]">
                   {profileData.heroSummary}
                 </p>
