@@ -17,8 +17,8 @@ export const profile: ProfileData = {
   expectedGraduation: "2028",
   githubUrl: "https://github.com/sam-black007",
   linkedinUrl: "https://in.linkedin.com/in/sam-josephtimothyh007",
-  emailPlaceholder: "contact@samjoseph-engineering.example",
-  emailConfirmed: false,
+  emailPlaceholder: "samjosephwb@gmail.com",
+  emailConfirmed: true,
   engineeringDomains: [
     {
       code: "01 / AI & ML",
