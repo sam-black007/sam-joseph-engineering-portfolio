@@ -104,6 +104,12 @@ export default function HomePage() {
                 >
                   <span>Industry Experience</span>
                 </Link>
+                <Link
+                  href="/cv"
+                  className="inline-flex items-center gap-2 rounded border border-[#CBD5E1] bg-[#FFFFFF] px-5 py-2.5 text-sm font-semibold text-[#0B1F3A] transition-colors hover:border-[#0F766E] hover:text-[#0F766E]"
+                >
+                  <span>View / Download CV</span>
+                </Link>
               </div>
 
               <div>
