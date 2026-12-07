@@ -1633,6 +1633,90 @@ export const projects: ProjectItem[] = [
       ],
     },
   },
+  {
+    slug: "kavron-smart-helmet",
+    title: "KAVRON: Smart Helmet Safety & Interlock System",
+    subtitle: "ESP32 Alcohol Detection, NEO-6M GPS Tracking & SIM800L SMS Alerting",
+    featured: false,
+    categories: ["Embedded Systems", "Mechanical Design"],
+    status: "Hardware Prototype Verified",
+    statusTone: "verified",
+    repoUrl: "https://github.com/sam-black007/KAVRON",
+    summary:
+      "ESP32-based smart helmet safety system integrating an MQ-3 breath alcohol sensor, NEO-6M GPS receiver, SIM800L GSM SMS alerting, and a 2-channel relay interlock that disables vehicle ignition and fuel pump on threshold violation.",
+    problemStatement:
+      "Two-wheeler safety requires a deterministic hardware interlock that prevents impaired riding while immediately transmitting GPS coordinates to emergency contacts.",
+    systemOverview:
+      "An ESP32 continuously samples the MQ-3 analog alcohol channel (GPIO34) and parses NMEA coordinates from a NEO-6M GPS module (GPIO16/17). Exceeding the alcohol threshold triggers a 2-channel relay cutoff (ignition + fuel pump on GPIO32/33), buzzer/LED warnings, and a SIM800L GSM emergency SMS containing a Google Maps coordinate link.",
+    roleAndContribution: {
+      ownershipType: "Individual",
+      individualContribution:
+        "Designed the ESP32 pinout architecture, MQ-3 threshold & relay interlock logic, TinyGPSPlus coordinate parsing, SIM800L SMS emergency alert pipeline, and physical breadboard/helmet-cavity hardware integration.",
+    },
+    hardwareAndElectronics: [
+      "ESP32 Dev Module (main controller)",
+      "MQ-3 breath alcohol sensor (GPIO34 analog input)",
+      "NEO-6M GPS module (UART GPIO16/17) + SIM800L GSM module (UART GPIO12/13)",
+      "2-channel relay module (GPIO32 ignition cut, GPIO33 fuel pump cut), buzzer (GPIO27), status LEDs (GPIO25/26)",
+    ],
+    mechanicalAndCad: [
+      "Helmet internal cavity layout and hardware fit verification",
+    ],
+    softwareAndAi: [
+      "Arduino-ESP32 firmware (smart_helmet.ino) with TinyGPSPlus library",
+      "Multi-stage buzzer state machine & automatic relay recovery when alcohol clears",
+      "SIM800L AT-command emergency SMS formatter with Google Maps location link",
+    ],
+    implementedFeatures: [
+      "Continuous MQ-3 alcohol sampling with automatic ignition & fuel-pump relay cutoff",
+      "Real-time NEO-6M GPS coordinate extraction and SIM800L emergency SMS dispatch",
+      "Audible buzzer state patterns and dual-LED safe/alert indicators",
+    ],
+    plannedOrConceptual: [
+      "MPU6050 crash/impact detection and helmet-strap interlock",
+      "Companion mobile dashboard and non-blocking state scheduling",
+    ],
+    specs: [
+      { label: "MCU", value: "ESP32 Dev Module" },
+      { label: "Sensing", value: "MQ-3 Alcohol + NEO-6M GPS" },
+      { label: "Comms", value: "SIM800L GSM SMS" },
+      { label: "Actuation", value: "2-Channel Relay Interlock" },
+    ],
+    architectureNodes: [
+      {
+        layer: "Sensing & Location",
+        components: ["MQ-3 Alcohol Sensor (GPIO34)", "NEO-6M GPS (UART)"],
+      },
+      {
+        layer: "Embedded Controller",
+        components: ["ESP32 (smart_helmet.ino)", "TinyGPSPlus", "Alert State Machine"],
+      },
+      {
+        layer: "Interlock & Alerting",
+        components: ["2-Ch Relay (Ignition / Fuel)", "SIM800L SMS", "Buzzer & LEDs"],
+      },
+    ],
+    media: {
+      primaryImage: "/images/projects/kavron/hardware.jpg",
+      gallery: [
+        {
+          url: "/images/projects/kavron/hardware.jpg",
+          caption: "KAVRON physical hardware build (ESP32, MQ-3, NEO-6M GPS, SIM800L & relay)",
+          category: "Prototype",
+        },
+        {
+          url: "/images/projects/kavron/cavity_fit_check.jpg",
+          caption: "Hardware bench verification prior to helmet cavity mounting",
+          category: "Prototype",
+        },
+        {
+          url: "/images/projects/kavron/sms_alert_proof.jpg",
+          caption: "Emergency SMS alert with Google Maps GPS coordinates",
+          category: "Testing & Results",
+        },
+      ],
+    },
+  },
 ];
 
 export const archiveRepos: ArchiveRepoItem[] = [];
