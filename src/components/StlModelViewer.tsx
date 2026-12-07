@@ -125,6 +125,17 @@ export function StlModelViewer({ url, label, repoPath }: StlModelViewerProps) {
             geometry.translate(-center.x, -bbox.min.y, -center.z);
           }
 
+          const rawMaxDim = Math.max(size.x, size.y, size.z, 0.001);
+          const normScale = 100 / rawMaxDim;
+          geometry.scale(normScale, normScale, normScale);
+          geometry.computeBoundingBox();
+
+          const normBox = geometry.boundingBox;
+          const normSize = new THREE.Vector3();
+          if (normBox) {
+            normBox.getSize(normSize);
+          }
+
           material = new THREE.MeshStandardMaterial({
             color: 0x5eead4,
             metalness: 0.32,
@@ -136,9 +147,9 @@ export function StlModelViewer({ url, label, repoPath }: StlModelViewerProps) {
           const mesh = new THREE.Mesh(geometry, material);
           scene.add(mesh);
 
-          const maxDim = Math.max(size.x, size.y, size.z, 20);
-          const dist = maxDim * 1.75;
-          const targetY = size.y * 0.45;
+          const maxDim = Math.max(normSize.x, normSize.y, normSize.z, 100);
+          const dist = maxDim * 1.65;
+          const targetY = normSize.y * 0.45;
           initialTargetRef.current.set(0, targetY, 0);
           initialCameraPosRef.current.set(dist * 0.85, dist * 0.65, dist * 0.85);
 
