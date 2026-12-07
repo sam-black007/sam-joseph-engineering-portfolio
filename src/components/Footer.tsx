@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { profile as profileData } from "@/data/profile";
+import { PrintDossierButton } from "@/components/PrintDossierButton";
 
 const QUICK_LINKS = [
   { href: "/", label: "Home" },
@@ -107,6 +108,9 @@ export function Footer() {
                   <Mail className="h-4 w-4 text-[#0D9488]" />
                   <span>Contact &amp; Inquiry</span>
                 </Link>
+              </li>
+              <li className="pt-2">
+                <PrintDossierButton label="Save / Print Dossier (PDF)" />
               </li>
             </ul>
           </div>
