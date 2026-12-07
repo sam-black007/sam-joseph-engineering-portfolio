@@ -17,6 +17,7 @@ import { EngineeringWorkflowPipeline } from "@/components/EngineeringWorkflowPip
 import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { SpotlightCard } from "@/components/SpotlightCard";
 import { InteractiveTechRadar } from "@/components/InteractiveTechRadar";
+import { InteractiveArchitectureShowcase } from "@/components/InteractiveArchitectureShowcase";
 import { withBasePath } from "@/lib/assetPath";
 
 const DOMAIN_CATEGORY_MAP: Record<string, string> = {
@@ -223,43 +224,47 @@ export default function HomePage() {
                 : "/projects";
 
               return (
-                <Link
+                <SpotlightCard
                   key={domain.code}
-                  href={domainHref}
-                  className="group flex flex-col justify-between rounded border border-[#CBD5E1] border-t-2 border-t-transparent bg-[#FFFFFF] p-5 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#0F766E] hover:border-t-[#0F766E] hover:shadow-md motion-reduce:transform-none motion-reduce:transition-none"
+                  className="rounded border border-[#CBD5E1] border-t-2 border-t-transparent bg-[#FFFFFF] transition-all duration-150 hover:-translate-y-0.5 hover:border-[#0F766E] hover:border-t-[#0F766E] hover:shadow-md motion-reduce:transform-none motion-reduce:transition-none"
                 >
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono-tech text-xs font-semibold text-[#0F766E]">
-                        {domain.code}
-                      </span>
-                      <Cpu className="h-4 w-4 text-[#64748B] transition-colors group-hover:text-[#0F766E]" aria-hidden="true" />
-                    </div>
-                    <h3 className="font-heading text-lg font-semibold text-[#0B1F3A] group-hover:text-[#0F766E]">
-                      {domain.title}
-                    </h3>
-                    <p className="text-sm leading-relaxed text-[#475569]">
-                      {domain.summary}
-                    </p>
-                  </div>
-
-                  <div className="mt-4 space-y-3 border-t border-[#E2E8F0] pt-4">
-                    <div className="flex flex-wrap gap-1.5">
-                      {domain.capabilities.map((cap) => (
-                        <span
-                          key={cap}
-                          className="rounded border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-0.5 font-mono-tech text-[11px] text-[#0F172A]"
-                        >
-                          {cap}
+                  <Link
+                    href={domainHref}
+                    className="group flex h-full flex-col justify-between p-5"
+                  >
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <span className="font-mono-tech text-xs font-semibold text-[#0F766E]">
+                          {domain.code}
                         </span>
-                      ))}
+                        <Cpu className="h-4 w-4 text-[#64748B] transition-colors group-hover:text-[#0F766E]" aria-hidden="true" />
+                      </div>
+                      <h3 className="font-heading text-lg font-semibold text-[#0B1F3A] group-hover:text-[#0F766E]">
+                        {domain.title}
+                      </h3>
+                      <p className="text-sm leading-relaxed text-[#475569]">
+                        {domain.summary}
+                      </p>
                     </div>
-                    <div className="flex items-center justify-between font-mono-tech text-[11px] font-medium text-[#0F766E]">
-                      <span>Filter {mappedCategory ?? "All"} Systems</span>
-                      <ArrowRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transform-none" />
+
+                    <div className="mt-4 space-y-3 border-t border-[#E2E8F0] pt-4">
+                      <div className="flex flex-wrap gap-1.5">
+                        {domain.capabilities.map((cap) => (
+                          <span
+                            key={cap}
+                            className="rounded border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-0.5 font-mono-tech text-[11px] text-[#0F172A]"
+                          >
+                            {cap}
+                          </span>
+                        ))}
+                      </div>
+                      <div className="flex items-center justify-between font-mono-tech text-[11px] font-medium text-[#0F766E]">
+                        <span>Filter {mappedCategory ?? "All"} Systems</span>
+                        <ArrowRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transform-none" />
+                      </div>
                     </div>
-                  </div>
-                </Link>
+                  </Link>
+                </SpotlightCard>
               );
             })}
           </div>
@@ -308,6 +313,10 @@ export default function HomePage() {
                 <ProjectCard key={project.slug} project={project} />
               ))}
             </div>
+          </RevealOnScroll>
+
+          <RevealOnScroll delayMs={120} className="mt-10">
+            <InteractiveArchitectureShowcase />
           </RevealOnScroll>
         </div>
       </section>
@@ -523,65 +532,71 @@ export default function HomePage() {
       {/* 05 // Manufacturing & Research CTA */}
       <section className="bg-[#FFFFFF] py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-6 md:grid-cols-2">
-            <div className="flex flex-col justify-between rounded border border-[#CBD5E1] bg-[#0B1F3A] p-7 text-[#FFFFFF]">
-              <div className="space-y-3">
-                <div className="inline-flex items-center gap-2 font-mono-tech text-xs text-[#0D9488]">
-                  <Wrench className="h-4 w-4" aria-hidden="true" />
-                  <span>PHYSICAL REALIZATION</span>
+          <RevealOnScroll delayMs={60}>
+            <div className="grid gap-6 md:grid-cols-2">
+              <SpotlightCard className="rounded border border-[#CBD5E1] bg-[#0B1F3A] text-[#FFFFFF]">
+                <div className="flex h-full flex-col justify-between p-7">
+                  <div className="space-y-3">
+                    <div className="inline-flex items-center gap-2 font-mono-tech text-xs text-[#0D9488]">
+                      <Wrench className="h-4 w-4" aria-hidden="true" />
+                      <span>PHYSICAL REALIZATION</span>
+                    </div>
+                    <h2 className="font-heading text-2xl font-semibold text-[#FFFFFF]">
+                      Manufacturing &amp; Prototyping Pipeline
+                    </h2>
+                    <p className="text-sm leading-relaxed text-[#CBD5E1]">
+                      From SolidWorks and Fusion 360 CAD to FDM 3D printing,
+                      assisted CNC/VMC &amp; CO₂ laser exposure, mechatronic
+                      assembly, and hardware validation.
+                    </p>
+                  </div>
+                  <div className="mt-6">
+                    <Link
+                      href="/manufacturing"
+                      className="inline-flex items-center gap-2 rounded border border-[#0F766E] bg-[#0F766E] px-4 py-2 text-sm font-semibold text-[#FFFFFF] transition-colors hover:bg-[#115E59]"
+                    >
+                      <span>Explore Manufacturing &amp; Gallery</span>
+                      <ArrowRight className="h-4 w-4" />
+                    </Link>
+                  </div>
                 </div>
-                <h2 className="font-heading text-2xl font-semibold text-[#FFFFFF]">
-                  Manufacturing &amp; Prototyping Pipeline
-                </h2>
-                <p className="text-sm leading-relaxed text-[#CBD5E1]">
-                  From SolidWorks and Fusion 360 CAD to FDM 3D printing,
-                  assisted CNC/VMC &amp; CO₂ laser exposure, mechatronic
-                  assembly, and hardware validation.
-                </p>
-              </div>
-              <div className="mt-6">
-                <Link
-                  href="/manufacturing"
-                  className="inline-flex items-center gap-2 rounded border border-[#0F766E] bg-[#0F766E] px-4 py-2 text-sm font-semibold text-[#FFFFFF] transition-colors hover:bg-[#115E59]"
-                >
-                  <span>Explore Manufacturing &amp; Gallery</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
-            </div>
+              </SpotlightCard>
 
-            <div className="flex flex-col justify-between rounded border border-[#CBD5E1] bg-[#F8FAFC] p-7">
-              <div className="space-y-3">
-                <div className="inline-flex items-center gap-2 font-mono-tech text-xs text-[#0F766E]">
-                  <Microscope className="h-4 w-4" aria-hidden="true" />
-                  <span>FUTURE RESEARCH DIRECTIONS</span>
+              <SpotlightCard className="rounded border border-[#CBD5E1] bg-[#F8FAFC]">
+                <div className="flex h-full flex-col justify-between p-7">
+                  <div className="space-y-3">
+                    <div className="inline-flex items-center gap-2 font-mono-tech text-xs text-[#0F766E]">
+                      <Microscope className="h-4 w-4" aria-hidden="true" />
+                      <span>FUTURE RESEARCH DIRECTIONS</span>
+                    </div>
+                    <h2 className="font-heading text-2xl font-semibold text-[#0B1F3A]">
+                      Research Proposals &amp; Lab Collaboration
+                    </h2>
+                    <p className="text-sm leading-relaxed text-[#475569]">
+                      Five structured research dossiers spanning embodied robotics,
+                      agricultural UAVs, adaptive EMG prosthetics, and edge-AI
+                      autonomy—prepared for faculty and R&amp;D lab collaboration.
+                    </p>
+                  </div>
+                  <div className="mt-6 flex flex-wrap gap-3">
+                    <Link
+                      href="/research"
+                      className="inline-flex items-center gap-2 rounded border border-[#0B1F3A] bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-[#FFFFFF] transition-colors hover:bg-[#132D52]"
+                    >
+                      <Layers className="h-4 w-4" />
+                      <span>View Research Dossiers</span>
+                    </Link>
+                    <Link
+                      href="/contact"
+                      className="inline-flex items-center gap-2 rounded border border-[#CBD5E1] bg-[#FFFFFF] px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition-colors hover:border-[#0F766E] hover:text-[#0F766E]"
+                    >
+                      <span>Collaborate</span>
+                    </Link>
+                  </div>
                 </div>
-                <h2 className="font-heading text-2xl font-semibold text-[#0B1F3A]">
-                  Research Proposals &amp; Lab Collaboration
-                </h2>
-                <p className="text-sm leading-relaxed text-[#475569]">
-                  Five structured research dossiers spanning embodied robotics,
-                  agricultural UAVs, adaptive EMG prosthetics, and edge-AI
-                  autonomy—prepared for faculty and R&amp;D lab collaboration.
-                </p>
-              </div>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <Link
-                  href="/research"
-                  className="inline-flex items-center gap-2 rounded border border-[#0B1F3A] bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-[#FFFFFF] transition-colors hover:bg-[#132D52]"
-                >
-                  <Layers className="h-4 w-4" />
-                  <span>View Research Dossiers</span>
-                </Link>
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2 rounded border border-[#CBD5E1] bg-[#FFFFFF] px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition-colors hover:border-[#0F766E] hover:text-[#0F766E]"
-                >
-                  <span>Collaborate</span>
-                </Link>
-              </div>
+              </SpotlightCard>
             </div>
-          </div>
+          </RevealOnScroll>
         </div>
       </section>
     </div>

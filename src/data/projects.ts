@@ -1,4 +1,5 @@
 import type { ArchiveRepoItem, DomainCategory, ProjectItem } from "./types";
+import { rexAssemblyParts } from "./rexAssembly";
 
 export const domainCategories: DomainCategory[] = [
   "Robotics",
@@ -116,6 +117,12 @@ export const projects: ProjectItem[] = [
       { subsystem: "Joint Actuation", component: "12x RC Servos", railOrSpec: "Dedicated Servo Bus", notes: "Hip, thigh, and knee articulation" },
       { subsystem: "Airframe / Chassis", component: "FDM 3D-Printed Frame v2.2", railOrSpec: "23 STL Parts", notes: "Topology-optimized leg links" },
     ],
+    stlModel: {
+      url: "/models/rex_upper_leg.stl",
+      label: "REX Quadruped — Full 12-DOF URDF Assembly (23 STL Parts)",
+      repoPath: "quad_ws/src/quad_urdf/urdf/zuko.urdf.xacro",
+      parts: rexAssemblyParts,
+    },
     specs: [
       { label: "Degrees of Freedom", value: "12-DOF (3 per leg)" },
       { label: "Middleware", value: "ROS 2 Humble (Docker)" },
