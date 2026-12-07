@@ -129,6 +129,7 @@ export function StlModelViewer({ url, label, repoPath }: StlModelViewerProps) {
           const normScale = 100 / rawMaxDim;
           geometry.scale(normScale, normScale, normScale);
           geometry.computeBoundingBox();
+          geometry.computeBoundingSphere();
 
           const normBox = geometry.boundingBox;
           const normSize = new THREE.Vector3();
@@ -138,13 +139,15 @@ export function StlModelViewer({ url, label, repoPath }: StlModelViewerProps) {
 
           material = new THREE.MeshStandardMaterial({
             color: 0x5eead4,
-            metalness: 0.32,
-            roughness: 0.42,
+            metalness: 0.25,
+            roughness: 0.45,
+            side: THREE.DoubleSide,
             wireframe: false,
           });
           materialRef.current = material;
 
           const mesh = new THREE.Mesh(geometry, material);
+          mesh.frustumCulled = false;
           scene.add(mesh);
 
           const maxDim = Math.max(normSize.x, normSize.y, normSize.z, 100);
