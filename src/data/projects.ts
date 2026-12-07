@@ -306,6 +306,8 @@ export const projects: ProjectItem[] = [
     status: "Hardware & Safety Tested",
     statusTone: "verified",
     repoUrl: "https://github.com/sam-black007/INTENT",
+    liveUrl:
+      "https://www.linkedin.com/feed/update/urn:li:activity:7518716642386894848/",
     summary:
       "Dual-ESP32 assistive wheelchair controller translating MPU6050 head/hand tilt gestures over 20Hz ESP-NOW into bounded differential drive commands, protected by a hardware E-stop and 500ms/700ms fail-safe watchdogs.",
     problemStatement:
@@ -1221,6 +1223,15 @@ export const projects: ProjectItem[] = [
       },
     ],
     media: {
+      primaryImage: "/images/linkedin/lidar_multirotor_uav.jpg",
+      gallery: [
+        {
+          url: "/images/linkedin/lidar_multirotor_uav.jpg",
+          caption:
+            "Custom-built LiDAR-integrated multirotor UAV showcased at Startup Fest 2026 (Skylume Visions)",
+          category: "Prototype",
+        },
+      ],
       diagramNote:
         "Included strictly for verified platform-context exposure at Skylume Visions / Sky Lume; no individual LiDAR processing duties are claimed.",
     },
@@ -1299,8 +1310,10 @@ export const projects: ProjectItem[] = [
     status: "Prototype Stage",
     statusTone: "caution",
     repoUrl: "",
+    liveUrl:
+      "https://www.linkedin.com/feed/update/urn:li:activity:7515035402756464640/",
     summary:
-      "Smart waste-management prototype at RoboHatch exploring automated waste identification/classification integrated with an embedded hardware enclosure and actuation assembly.",
+      "Smart waste-management prototype developed with Raspberry Pi 4B, ESP32, and an EfficientNetV2-S classification model to automate wet and dry waste segregation via servo and stepper actuation (demonstrated in LinkedIn video post).",
     problemStatement:
       "Automated waste sorting at the point of disposal requires combining physical enclosure/actuation hardware with reliable classification workflows.",
     systemOverview:

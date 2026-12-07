@@ -129,6 +129,7 @@ export interface ProjectItem {
   }[];
   media: {
     primaryImage?: string;
+    primaryVideo?: string;
     gallery?: { url: string; caption: string; category?: MediaCategory }[];
     diagramNote?: string;
   };

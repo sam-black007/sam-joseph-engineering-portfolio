@@ -176,7 +176,11 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded border border-[#0F766E] bg-[#F0FDFA] px-4 py-2 font-mono-tech text-xs font-semibold text-[#115E59] hover:bg-[#0F766E] hover:text-[#FFFFFF]"
             >
-              <span>Live Deployment</span>
+              <span>
+                {project.liveUrl.includes("linkedin.com")
+                  ? "Watch Demo on LinkedIn"
+                  : "Live Deployment"}
+              </span>
               <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
           ) : null}

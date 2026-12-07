@@ -34,10 +34,26 @@ export function ProjectCard({ project }: ProjectCardProps) {
         <div className="relative aspect-[16/10] w-full overflow-hidden rounded-t border-b border-[#E2E8F0] bg-[#0B1F3A]">
           {mediaCount > 0 ? (
             <span className="absolute right-2.5 top-2.5 z-10 rounded border border-[#132D52] bg-[#081426]/85 px-2 py-0.5 font-mono-tech text-[10px] font-medium text-[#F8FAFC]">
-              {mediaCount} MEDIA
+              {project.liveUrl?.includes("linkedin.com")
+                ? "VIDEO POST"
+                : `${mediaCount} MEDIA`}
             </span>
           ) : null}
-          {project.media.primaryImage && !imgFailed ? (
+          {project.media.primaryVideo ? (
+            <video
+              src={withBasePath(project.media.primaryVideo)}
+              poster={
+                project.media.primaryImage
+                  ? withBasePath(project.media.primaryImage)
+                  : undefined
+              }
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="h-full w-full object-cover"
+            />
+          ) : project.media.primaryImage && !imgFailed ? (
             <img
               src={withBasePath(project.media.primaryImage)}
               alt={`${project.title} system preview`}
