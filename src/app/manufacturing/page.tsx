@@ -17,6 +17,12 @@ export const metadata: Metadata = {
 
 const HARDWARE_GALLERY_ITEMS: MediaLightboxItem[] = [
   {
+    url: "/images/manufacturing/vmc_cnc_machining_operation.jpg",
+    caption:
+      "VMC / CNC Machining Operation — Handheld controller setup and ArtCAM toolpath machining on plate stock with safety PPE",
+    category: "Prototype",
+  },
+  {
     url: "/images/manufacturing/fdm_post_processing_3d_printing.jpg",
     caption:
       "3D Printing Post-Processing — Hands-on part finishing, cleaning, and surface preparation with safety PPE",
