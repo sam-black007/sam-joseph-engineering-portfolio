@@ -1614,6 +1614,14 @@ export const projects: ProjectItem[] = [
     ],
     media: {
       primaryImage: "/images/projects/vigor/vigor_circuit_schematic.svg",
+      primaryVideo: "/videos/vigor-robo-soccer.mp4",
+      videos: [
+        {
+          url: "/videos/vigor-robo-soccer.mp4",
+          label: "4WD ROBOSOCCER DEMONSTRATION",
+          caption: "VIGOR 4WD Bluetooth robotic soccer rover live demonstration",
+        },
+      ],
       gallery: [
         {
           url: "/images/projects/vigor/vigor_circuit_schematic.svg",
