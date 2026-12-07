@@ -23,6 +23,7 @@ import { ProjectArchitectureDiagram } from "@/components/ProjectArchitectureDiag
 import { MediaLightboxViewer, type MediaLightboxItem } from "@/components/MediaLightboxViewer";
 import { StlModelViewer } from "@/components/StlModelViewer";
 import { DossierIndex } from "@/components/DossierIndex";
+import { GitHubRepoBadge } from "@/components/GitHubRepoBadge";
 import { withBasePath } from "@/lib/assetPath";
 
 interface ProjectPageProps {
@@ -158,17 +159,20 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           {project.subtitle}
         </p>
 
-        <div className="mt-5 flex flex-wrap gap-3">
+        <div className="mt-5 flex flex-wrap items-center gap-3">
           {project.repoUrl ? (
-            <a
-              href={project.repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded border border-[#0B1F3A] bg-[#0B1F3A] px-4 py-2 font-mono-tech text-xs font-semibold text-[#FFFFFF] hover:bg-[#132D52]"
-            >
-              <span>Source Repository</span>
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
+            <>
+              <a
+                href={project.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded border border-[#0B1F3A] bg-[#0B1F3A] px-4 py-2 font-mono-tech text-xs font-semibold text-[#FFFFFF] hover:bg-[#132D52]"
+              >
+                <span>Source Repository</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+              <GitHubRepoBadge repoUrl={project.repoUrl} />
+            </>
           ) : null}
           {project.liveUrl ? (
             <a

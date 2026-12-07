@@ -1,64 +1,55 @@
 # Sam Joseph — Engineering Portfolio
 
-**Identity:** Hardware-Integrated AI | Robotics | UAV Engineering | Embedded Systems | Mechanical Design
+Production portfolio website for **Sam Joseph** (`HARDWARE-INTEGRATED AI | ROBOTICS | UAV ENGINEERING | EMBEDDED SYSTEMS | MECHANICAL DESIGN & MANUFACTURING`), built with Next.js 16 (App Router, static export), React 19, TypeScript, Tailwind CSS v4, and Three.js.
 
-A production-quality Next.js (App Router) + TypeScript + Tailwind CSS engineering portfolio built for international research internship applications, university research laboratories, and robotics/aerospace/AI hardware R&D roles.
+- **Live Production URL:** https://sam-black007.github.io/sam-joseph-engineering-portfolio/
+- **Source Repository:** https://github.com/sam-black007/sam-joseph-engineering-portfolio
 
-## Prerequisites
+---
 
-- **Node.js** `>= 20.x` (verified with `v26.14.0`)
-- **npm** `>= 10.x` (verified with `11.21.3`)
+## Architecture & Routes
+
+1. `/` — Home (Hero, 4-Layer Hardware-to-AI Stack Schematic, Core Capabilities, Featured Case Studies, Experience Summary)
+2. `/about` — Academic Profile (Sathyabama Institute of Science & Technology, B.E. CSE AI & Robotics, 2024–2028) & Engineering Philosophy
+3. `/experience` — Chronological Timeline (Edu-versity → Symbionic Pvt. Ltd. → Skylume Visions → RoboHatch)
+4. `/projects` — Interactive Engineering Case-Study Gallery (domain filters, search, side-by-side comparison)
+5. `/projects/[slug]` — Full Technical Dossier (Specs, Media Lightbox & Diagram Zoom, Interactive 3D `.STL` CAD Viewer, Architecture Diagram, Manufacturing Sequence, Testing/Limitations, Live/Cached GitHub Sync)
+6. `/ai-robotics` — Curated AI, Robotics, UAV & Embedded Systems Showcase
+7. `/manufacturing` — 6-Stage Physical Realization Pipeline & Exposure Matrix
+8. `/skills` — 10-Domain Technical Skills Matrix with Project Proof Links
+9. `/research` — Structured Future Research Proposal Dossiers
+10. `/achievements` — Verification-Scoped Achievements & Credentials Ledger
+11. `/contact` — Verified Channels & `mailto:` Structured Inquiry Composer
+
+---
 
 ## Local Development
 
+### Prerequisites
+- Node.js `>= 20`
+- npm `>= 10`
+
+### Install & Run
+
 ```bash
-cd portfolio
-npm install
+npm ci
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open `http://localhost:3000`.
 
-> **Windows PowerShell note:** If `npm` is blocked by execution policy, use `npm.cmd` (e.g. `npm.cmd run dev`).
-
-## Verification & Production Build
+### Typecheck, Lint & Production Static Export
 
 ```bash
-# TypeScript check
 npx tsc --noEmit
-
-# ESLint check
 npm run lint
-
-# Production build
 npm run build
-
-# Start production server
-npm run start
 ```
 
-## Project Structure
+The static export is generated in `./out` (configured with `output: "export"` and `trailingSlash: true` in `next.config.ts`).
 
-- `src/app/` — App Router pages (`/`, `/about`, `/experience`, `/projects`, `/projects/[slug]`, `/manufacturing`, `/research`, `/achievements`, `/contact`), `sitemap.ts`, `robots.ts`, `icon.svg`.
-- `src/components/` — Reusable UI components (`Navbar`, `Footer`, `ProjectCard`, `ProjectsGallery`, `HeroSchematic`, `ProjectArchitectureDiagram`, `ContactComposer`, `SectionHeader`, `DomainBadge`).
-- `src/data/` — Structured TypeScript content modules separated from presentation (`types.ts`, `profile.ts`, `experience.ts`, `projects.ts`, `manufacturing.ts`, `research.ts`, `achievements.ts`).
-- `public/images/projects/` — Locally hosted project photographs, GIFs, and technical schematics verified from public GitHub repositories.
+---
 
 ## Deployment
 
-### Vercel (Recommended)
-1. Push the `portfolio/` directory (or set Root Directory to `portfolio` in Vercel project settings).
-2. Framework preset: **Next.js** (auto-detected).
-3. Build command: `npm run build` | Output directory: `.next`.
-4. No environment variables or database secrets are required (static SSG + client-side `mailto:` inquiry composer).
-
-### Static / Self-Hosted Node
-Run `npm run build && npm run start` behind Nginx, Caddy, or a cloud container platform.
-
-## Installed Dependencies
-
-- `next` (`16.5.0`)
-- `react` (`19.x`) & `react-dom`
-- `lucide-react`
-- `@fontsource/space-grotesk`, `@fontsource/inter`, `@fontsource/ibm-plex-mono`
-- DevDependencies: `typescript`, `tailwindcss`, `@tailwindcss/turbopack`, `eslint`, `eslint-config-next`, `@types/node`, `@types/react`, `@types/react-dom`
+Pushing to `main` triggers `.github/workflows/deploy-pages.yml`, which sets `NEXT_PUBLIC_BASE_PATH=/sam-joseph-engineering-portfolio`, runs `npm run build`, and publishes `./out` to GitHub Pages.

@@ -12,7 +12,9 @@ const NAV_LINKS = [
   { href: "/about", label: "About" },
   { href: "/experience", label: "Experience" },
   { href: "/projects", label: "Projects" },
+  { href: "/ai-robotics", label: "AI & Robotics" },
   { href: "/manufacturing", label: "Manufacturing" },
+  { href: "/skills", label: "Skills" },
   { href: "/research", label: "Research" },
   { href: "/achievements", label: "Achievements" },
   { href: "/contact", label: "Contact" },
@@ -70,7 +72,7 @@ export function Navbar() {
                     <Link
                       href={item.href}
                       aria-current={active ? "page" : undefined}
-                      className={`rounded px-3 py-2 text-sm font-medium transition-colors ${
+                      className={`whitespace-nowrap rounded px-2.5 py-2 text-xs font-medium transition-colors xl:px-3 xl:text-sm ${
                         active
                           ? "bg-[#F0FDFA] text-[#0F766E]"
                           : "text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0B1F3A]"

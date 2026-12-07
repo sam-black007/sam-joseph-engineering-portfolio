@@ -55,12 +55,28 @@ const PAGE_ENTRIES: PaletteEntry[] = [
     keywords: "projects builds hardware software portfolio",
   },
   {
+    id: "page-ai-robotics",
+    title: "AI & Robotics",
+    subtitle: "Autonomous robotics, UAVs, computer vision & ML",
+    group: "Pages",
+    href: "/ai-robotics",
+    keywords: "ai robotics uav ros ros2 vision autonomy",
+  },
+  {
     id: "page-manufacturing",
     title: "Manufacturing",
     subtitle: "CAD, FDM, CNC/VMC, laser cutting & assembly",
     group: "Pages",
     href: "/manufacturing",
     keywords: "manufacturing cad fdm cnc vmc laser 3d scanning",
+  },
+  {
+    id: "page-skills",
+    title: "Technical Skills",
+    subtitle: "10-domain engineering stack & verified tools",
+    group: "Pages",
+    href: "/skills",
+    keywords: "skills solidworks fusion ros2 esp32 python c++",
   },
   {
     id: "page-research",

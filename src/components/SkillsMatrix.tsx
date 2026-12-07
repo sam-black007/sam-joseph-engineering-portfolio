@@ -1,0 +1,289 @@
+"use client";
+
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { TechnicalTabs, type TechnicalTabItem } from "./TechnicalTabs";
+
+interface SkillDomain {
+  code: string;
+  group: "ai-software" | "robotics-uav" | "hardware-mfg";
+  title: string;
+  exposure: string;
+  summary: string;
+  tools: string[];
+  proofLinks: { label: string; href: string }[];
+}
+
+const SKILL_DOMAINS: SkillDomain[] = [
+  {
+    code: "SK-01",
+    group: "ai-software",
+    title: "Artificial Intelligence & Machine Learning",
+    exposure: "Applied Models & Evaluation",
+    summary:
+      "Supervised classification/regression pipelines, probability calibration, SHAP explainability, and industrial predictive maintenance modeling.",
+    tools: [
+      "Python",
+      "Scikit-Learn",
+      "XGBoost / LightGBM",
+      "TensorFlow / Keras",
+      "SHAP Explainability",
+      "Pandas & NumPy",
+    ],
+    proofLinks: [
+      { label: "DiabetesRisk Intelligence", href: "/projects/diabetes-risk-intelligence" },
+      { label: "Edu-versity ML Internship", href: "/experience#edu-versity" },
+    ],
+  },
+  {
+    code: "SK-02",
+    group: "robotics-uav",
+    title: "Robotics & Autonomous Systems",
+    exposure: "ROS / ROS2 & Kinematics",
+    summary:
+      "12-DOF quadruped locomotion, 6-DOF manipulator motion planning (MoveIt, IKFast, OMPL), OctoMap occupancy, and differential rover kinematics.",
+    tools: [
+      "ROS2 Humble (Docker)",
+      "ROS 1 Noetic & MoveIt",
+      "URDF / Xacro",
+      "Gazebo Simulation",
+      "IKFast / OMPL / Pilz",
+      "Inverse Kinematics",
+    ],
+    proofLinks: [
+      { label: "REX Quadruped", href: "/projects/rex-quadruped-robot" },
+      { label: "PROMETHEUS ARM", href: "/projects/prometheus-arm" },
+      { label: "ARATOR Rover", href: "/projects/arator-rover" },
+    ],
+  },
+  {
+    code: "SK-03",
+    group: "robotics-uav",
+    title: "UAV Engineering & Aerospace Systems",
+    exposure: "Airframe CAD, Assembly & Fit Checks",
+    summary:
+      "Cargo-transport quadrotor structural design, multirotor airframe integration, component fit checks, and LiDAR platform assembly support.",
+    tools: [
+      "Multirotor Airframe CAD",
+      "Payload & Center-of-Gravity Layout",
+      "Propulsion & Frame Assembly",
+      "Pre-Flight Fit Verification",
+      "Turbofan RUL Modeling",
+    ],
+    proofLinks: [
+      { label: "Cargo-Transport UAV", href: "/projects/cargo-transport-uav" },
+      { label: "LiDAR Multirotor UAV", href: "/projects/lidar-multirotor-uav" },
+      { label: "Skylume Visions", href: "/experience#skylume-visions" },
+    ],
+  },
+  {
+    code: "SK-04",
+    group: "hardware-mfg",
+    title: "Mechanical Design & CAD",
+    exposure: "Part Modeling & Assemblies",
+    summary:
+      "Parametric 3D mechanical part modeling, multi-part assembly mates, tolerance clearance design, and DFM preparation.",
+    tools: [
+      "SolidWorks",
+      "Autodesk Fusion 360",
+      "OpenSCAD",
+      "Assembly & Interference Checks",
+      "STL / STEP Export",
+    ],
+    proofLinks: [
+      { label: "Symbionic CAD Role", href: "/experience#symbionic" },
+      { label: "Manufacturing Pipeline", href: "/manufacturing" },
+    ],
+  },
+  {
+    code: "SK-05",
+    group: "hardware-mfg",
+    title: "Manufacturing & Production Engineering",
+    exposure: "Operated + Observed Exposure",
+    summary:
+      "Direct assembly/inspection combined with industrial exposure to CNC milling, CNC routing, VMC machining, CO₂ laser cutting, and 3D scanning.",
+    tools: [
+      "CNC Milling (Observed/Assisted)",
+      "CNC Routing & VMC (Exposure)",
+      "CO₂ Laser Cutting (Exposure)",
+      "3D Scanning (Exposure)",
+      "Mechanical Fit & QA Inspection",
+    ],
+    proofLinks: [
+      { label: "Manufacturing & Prototyping", href: "/manufacturing" },
+      { label: "Skylume Visions", href: "/experience#skylume-visions" },
+    ],
+  },
+  {
+    code: "SK-06",
+    group: "hardware-mfg",
+    title: "Additive Manufacturing & 3D Printing",
+    exposure: "Direct Operator",
+    summary:
+      "Hands-on FDM slicing, layer/infill optimization for structural brackets and enclosures, print-bed calibration, and post-processing.",
+    tools: [
+      "FDM 3D Printing",
+      "Cura / PrusaSlicer",
+      "PLA / PETG / Structural Prints",
+      "Support & Orientation Tuning",
+      "Prototype Iteration",
+    ],
+    proofLinks: [
+      { label: "RoboHatch Internship", href: "/experience#robohatch" },
+      { label: "Manufacturing Pipeline", href: "/manufacturing" },
+    ],
+  },
+  {
+    code: "SK-07",
+    group: "ai-software",
+    title: "Embedded Systems & IoT",
+    exposure: "Firmware & Wireless Telemetry",
+    summary:
+      "Dual-MCU embedded control, ESP-NOW peer-to-peer links, UART/I2C/PWM loops, hardware watchdog timers, and telemetry dashboards.",
+    tools: [
+      "ESP32 / ESP32-S3",
+      "Arduino Mega 2560 / Uno",
+      "Raspberry Pi 4/5",
+      "ESP-NOW & UART",
+      "I2C / SPI / LEDC PWM",
+      "C / C++ (Arduino)",
+    ],
+    proofLinks: [
+      { label: "INTENT Wheelchair", href: "/projects/intent-assistive-wheelchair" },
+      { label: "SYNTERRA Precision Ag", href: "/projects/synterra-precision-ag" },
+      { label: "HELIOS Solar Tracker", href: "/projects/helios-motion-solar-tracker" },
+    ],
+  },
+  {
+    code: "SK-08",
+    group: "ai-software",
+    title: "Computer Vision & Intelligent Sensing",
+    exposure: "Real-Time Inference & Pipelines",
+    summary:
+      "Webcam pose/gaze tracking, screen-content classification, plant pathology image diagnostics, and industrial visual defect detection.",
+    tools: [
+      "OpenCV",
+      "MediaPipe",
+      "MobileNetV2",
+      "OCR Extraction",
+      "Sensor Fusion (IMU + Ultrasonic)",
+    ],
+    proofLinks: [
+      { label: "AI Study Focus Analyzer", href: "/projects/ai-study-focus-analyzer" },
+      { label: "SYNTERRA Pathology", href: "/projects/synterra-precision-ag" },
+    ],
+  },
+  {
+    code: "SK-09",
+    group: "hardware-mfg",
+    title: "Electronics & Hardware Integration",
+    exposure: "Power, Drivers & Safety Interlocks",
+    summary:
+      "High-current H-bridge motor driver wiring, buck regulation, PCA9685 servo multiplexing, E-stop safety interlocks, and schematic documentation.",
+    tools: [
+      "BTS7960 (43A) & L298N",
+      "PCA9685 16-Ch PWM",
+      "MPU6050 6-Axis IMU",
+      "Hardware E-Stop & Watchdogs",
+      "LM2596 Buck & Fuse Protection",
+    ],
+    proofLinks: [
+      { label: "ARATOR Rover", href: "/projects/arator-rover" },
+      { label: "INTENT Safety Rig", href: "/projects/intent-assistive-wheelchair" },
+    ],
+  },
+  {
+    code: "SK-10",
+    group: "robotics-uav",
+    title: "Research, Prototyping, Testing & Validation",
+    exposure: "Bench Verification & Documentation",
+    summary:
+      "Structured separation of implemented vs. planned scope, bench fail-safe validation, simulation-to-hardware verification, and technical dossiers.",
+    tools: [
+      "Bench Fail-Safe Testing",
+      "Simulation Validation (Gazebo)",
+      "Technical Dossier Writing",
+      "Full-Stack Dashboards (Next.js / React)",
+      "Git & CI/CD Workflows",
+    ],
+    proofLinks: [
+      { label: "Research Proposals", href: "/research" },
+      { label: "Case Studies", href: "/projects" },
+    ],
+  },
+];
+
+const TABS: TechnicalTabItem[] = [
+  { id: "all", label: "All 10 Domains", count: SKILL_DOMAINS.length },
+  { id: "robotics-uav", label: "Robotics, UAV & Validation", count: 3 },
+  { id: "hardware-mfg", label: "CAD, Electronics & Mfg", count: 4 },
+  { id: "ai-software", label: "AI, Vision & Embedded", count: 3 },
+];
+
+export function SkillsMatrix() {
+  return (
+    <TechnicalTabs tabs={TABS} defaultTabId="all" ariaLabel="Filter technical skill domains">
+      {(activeTabId) => {
+        const visible =
+          activeTabId === "all"
+            ? SKILL_DOMAINS
+            : SKILL_DOMAINS.filter((d) => d.group === activeTabId);
+
+        return (
+          <div className="grid gap-6 md:grid-cols-2">
+            {visible.map((domain) => (
+              <article
+                key={domain.code}
+                className="flex flex-col justify-between rounded border border-[#CBD5E1] bg-[#FFFFFF] p-6"
+              >
+                <div className="space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] pb-3">
+                    <span className="font-mono-tech text-xs font-semibold text-[#0F766E]">
+                      {domain.code}
+                    </span>
+                    <span className="rounded border border-[#0F766E]/30 bg-[#F0FDFA] px-2.5 py-0.5 font-mono-tech text-[11px] font-medium text-[#115E59]">
+                      {domain.exposure}
+                    </span>
+                  </div>
+
+                  <div>
+                    <h2 className="font-heading text-xl font-semibold text-[#0B1F3A]">
+                      {domain.title}
+                    </h2>
+                    <p className="mt-2 text-sm leading-relaxed text-[#475569]">
+                      {domain.summary}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap gap-1.5">
+                    {domain.tools.map((tool) => (
+                      <span
+                        key={tool}
+                        className="rounded border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 font-mono-tech text-xs text-[#0F172A]"
+                      >
+                        {tool}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mt-5 flex flex-wrap gap-2 border-t border-[#E2E8F0] pt-4">
+                  {domain.proofLinks.map((link) => (
+                    <Link
+                      key={link.href + link.label}
+                      href={link.href}
+                      className="inline-flex items-center gap-1 font-mono-tech text-xs font-semibold text-[#0F766E] hover:text-[#115E59]"
+                    >
+                      <span>{link.label}</span>
+                      <ArrowRight className="h-3 w-3" />
+                    </Link>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        );
+      }}
+    </TechnicalTabs>
+  );
+}
