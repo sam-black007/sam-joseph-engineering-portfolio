@@ -1105,7 +1105,7 @@ export const projects: ProjectItem[] = [
     title: "Cargo-Transport UAV",
     subtitle: "Airframe CAD Refinement, FDM Part Prep & Mechanical Integration",
     featured: false,
-    organizationContext: "Skylume Visions / Sky Lume (Aug 2026 – Oct 2026)",
+    organizationContext: "Skylume Visions (Aug 2026 – Oct 2026)",
     categories: ["UAV Engineering", "Mechanical Design", "Manufacturing"],
     status: "Internship Contribution",
     statusTone: "verified",
@@ -1123,7 +1123,7 @@ export const projects: ProjectItem[] = [
       individualContribution:
         "Refined UAV airframe and payload-mounting CAD models in SolidWorks and Fusion 360, prepared FDM 3D-printed structural parts, performed mechanical assembly and fit checks, and assisted with pre-flight UAV test prep.",
       teamOrAttribution:
-        "Skylume Visions / Sky Lume UAV Engineering & Manufacturing team (observed/assisted CNC, VMC, CO2 laser cutting, and 3D scanning on shop floor).",
+        "Skylume Visions UAV Engineering & Manufacturing team (observed/assisted CNC, VMC, CO2 laser cutting, and 3D scanning on shop floor).",
     },
     hardwareAndElectronics: [
       "Cargo-transport UAV airframe & payload-mounting hardware (organization platform)",
@@ -1143,7 +1143,7 @@ export const projects: ProjectItem[] = [
       "Shop-floor subtractive machining (CNC/VMC/CO2 laser) handled by senior manufacturing staff (assisted/observed only)",
     ],
     specs: [
-      { label: "Organization", value: "Skylume Visions / Sky Lume" },
+      { label: "Organization", value: "Skylume Visions" },
       { label: "Period", value: "Aug 2026 – Oct 2026" },
       { label: "CAD Tools", value: "SolidWorks & Fusion 360" },
       { label: "Fabrication", value: "FDM 3D Printing & Mechanical Assembly" },
@@ -1177,14 +1177,14 @@ export const projects: ProjectItem[] = [
         "Flight-session video post published on LinkedIn (https://lnkd.in/p/gTwMq3Ri); internal CAD and proprietary company files remain withheld out of respect for organizational IP.",
     },
     disclaimer:
-      "Internship contribution at Skylume Visions / Sky Lume. Direct work covered CAD refinement, FDM prep, mechanical assembly, fit checks, and test-prep exposure; CNC/VMC/laser/3D-scanning were assisted or observed.",
+      "Internship contribution at Skylume Visions. Direct work covered CAD refinement, FDM prep, mechanical assembly, fit checks, and test-prep exposure; CNC/VMC/laser/3D-scanning were assisted or observed.",
   },
   {
     slug: "lidar-multirotor-uav",
     title: "LiDAR-Integrated Multirotor UAV",
     subtitle: "Platform Exposure & Aerial Mapping Application Context",
     featured: false,
-    organizationContext: "Skylume Visions / Sky Lume (Aug 2026 – Oct 2026)",
+    organizationContext: "Skylume Visions (Aug 2026 – Oct 2026)",
     categories: ["UAV Engineering", "Mechanical Design"],
     status: "Platform Exposure",
     statusTone: "testing",
@@ -1201,7 +1201,7 @@ export const projects: ProjectItem[] = [
       ownershipType: "Internship Project",
       individualContribution:
         "Platform-level observation and application-context exposure to multirotor airframe layout and LiDAR payload integration. No individual LiDAR point-cloud processing or sensor-firmware development is claimed.",
-      teamOrAttribution: "Skylume Visions / Sky Lume engineering team.",
+      teamOrAttribution: "Skylume Visions engineering team.",
     },
     hardwareAndElectronics: [
       "Multirotor UAV airframe with integrated LiDAR payload (organization platform)",
@@ -1217,7 +1217,7 @@ export const projects: ProjectItem[] = [
       "Individual LiDAR point-cloud processing (not part of internship scope)",
     ],
     specs: [
-      { label: "Organization", value: "Skylume Visions / Sky Lume" },
+      { label: "Organization", value: "Skylume Visions" },
       { label: "Period", value: "Aug 2026 – Oct 2026" },
       { label: "Scope", value: "Platform & Application Context Exposure" },
     ],
@@ -1242,10 +1242,10 @@ export const projects: ProjectItem[] = [
         },
       ],
       diagramNote:
-        "Included strictly for verified platform-context exposure at Skylume Visions / Sky Lume; no individual LiDAR processing duties are claimed.",
+        "Included strictly for verified platform-context exposure at Skylume Visions; no individual LiDAR processing duties are claimed.",
     },
     disclaimer:
-      "Scope note: Exposure was limited to platform and application context at Skylume Visions / Sky Lume; no individual LiDAR data processing or algorithm ownership is claimed.",
+      "Scope note: Exposure was limited to platform and application context at Skylume Visions; no individual LiDAR data processing or algorithm ownership is claimed.",
   },
   {
     slug: "seed-dropping-dispenser",

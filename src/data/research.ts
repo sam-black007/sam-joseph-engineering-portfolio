@@ -106,7 +106,7 @@ export const researchDirections: ResearchDirection[] = [
       "Vision-Based Surface Defect Inspection",
     ],
     priorPreparation:
-      "Informed by CAD/R&D work at Symbionic, manufacturing exposure at Sky Lume, and defect-detection ML work at Edu-versity.",
+      "Informed by CAD/R&D work at Symbionic, manufacturing exposure at Skylume Visions, and defect-detection ML work at Edu-versity.",
     evaluationPlan:
       "Quantify assembly fit-check pass rates, mass reduction, and structural stiffness across iterative hardware revisions.",
   },

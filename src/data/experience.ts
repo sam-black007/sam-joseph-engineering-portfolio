@@ -90,7 +90,7 @@ export const experiences: ExperienceEntry[] = [
   },
   {
     id: "skylume-visions",
-    organization: "Skylume Visions / Sky Lume",
+    organization: "Skylume Visions",
     period: "Aug 2026 – Oct 2026",
     roles: [
       {

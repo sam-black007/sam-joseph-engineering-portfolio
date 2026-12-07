@@ -5,14 +5,14 @@ export const manufacturingOverview = {
   summary:
     "Hands-on experience spans parametric CAD, FDM additive manufacturing, mechatronic assembly, and fit verification across UAV airframes, robotics frames, and IoT prototypes—complemented by assisted and observed shop-floor exposure to industrial CNC, VMC, laser cutting, and 3D scanning.",
   distinctionNote:
-    "Direct operator experience (CAD, FDM printing, assembly, fit checks) is explicitly separated from assisted, observed, or theoretical industrial machining exposure at Skylume Visions / Sky Lume and product prototyping at RoboHatch.",
+    "Direct operator experience (CAD, FDM printing, assembly, fit checks) is explicitly separated from assisted, observed, or theoretical industrial machining exposure at Skylume Visions and product prototyping at RoboHatch.",
 };
 
 export const manufacturingStages: ManufacturingStage[] = [
   {
     code: "STAGE 01",
     title: "Mechanical Design",
-    exposureLevel: "Direct Operator (Personal, Symbionic, Sky Lume & RoboHatch)",
+    exposureLevel: "Direct Operator (Personal, Symbionic, Skylume Visions & RoboHatch)",
     scope:
       "Parametric 3D component and multi-part assembly modeling, kinematic/URDF setup, and iterative tolerance refinement before fabrication.",
     processesAndTools: [
@@ -33,7 +33,7 @@ export const manufacturingStages: ManufacturingStage[] = [
   {
     code: "STAGE 02",
     title: "Additive Manufacturing",
-    exposureLevel: "Direct Operator (Sky Lume, RoboHatch & Personal Builds)",
+    exposureLevel: "Direct Operator (Skylume Visions, RoboHatch & Personal Builds)",
     scope:
       "End-to-end FDM 3D printing workflow including slicing preparation, print orientation for structural load paths, and physical printed component iteration.",
     processesAndTools: [
@@ -53,7 +53,7 @@ export const manufacturingStages: ManufacturingStage[] = [
   {
     code: "STAGE 03",
     title: "Machining and Production",
-    exposureLevel: "Assisted / Observed / Theoretical Exposure (Skylume Visions / Sky Lume)",
+    exposureLevel: "Assisted / Observed / Theoretical Exposure (Skylume Visions)",
     scope:
       "Shop-floor exposure during UAV engineering internship observing and assisting senior engineers with subtractive machining, sheet cutting, and 3D metrology—explicitly distinct from personally operated FDM printing and mechanical assembly.",
     processesAndTools: [
@@ -73,7 +73,7 @@ export const manufacturingStages: ManufacturingStage[] = [
   {
     code: "STAGE 04",
     title: "Prototyping and Assembly",
-    exposureLevel: "Direct Operator (Sky Lume, RoboHatch & Personal Builds)",
+    exposureLevel: "Direct Operator (Skylume Visions, RoboHatch & Personal Builds)",
     scope:
       "Mechanical sub-assembly, fastener and mounting integration, power/signal electrical wiring, and iterative prototype refinement.",
     processesAndTools: [
@@ -100,7 +100,7 @@ export const manufacturingStages: ManufacturingStage[] = [
     processesAndTools: [
       "Mechanical Fit & Dimensional Clearance Checks",
       "Hardware Debugging & 500ms/700ms Watchdog / E-Stop Verification",
-      "UAV Pre-Flight Test Prep & Flight-Test Exposure (Sky Lume)",
+      "UAV Pre-Flight Test Prep & Flight-Test Exposure (Skylume Visions)",
       "Live Robotics & Telemetry Demonstrations",
     ],
     materialsAndTolerances:

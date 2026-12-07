@@ -101,6 +101,6 @@ export const profile: ProfileData = {
     integrationApproach:
       "Across robotics, UAVs, and IoT platforms, I work across the full stack—from CAD geometry and 3D-printed mounts to microcontroller firmware, ROS/simulation pipelines, and operator-facing telemetry dashboards.",
     researchAndProductFocus:
-      "My industry internships span machine learning (Edu-versity), CAD and R&D (Symbionic Pvt. Ltd.), UAV engineering and manufacturing (Skylume Visions / Sky Lume), and product design plus embedded IoT (RoboHatch). I am focused on advancing embodied AI, field robotics, and manufacturable autonomous hardware.",
+      "My industry internships span machine learning (Edu-versity), CAD and R&D (Symbionic Pvt. Ltd.), UAV engineering and manufacturing (Skylume Visions), and product design plus embedded IoT (RoboHatch). I am focused on advancing embodied AI, field robotics, and manufacturable autonomous hardware.",
   },
 };

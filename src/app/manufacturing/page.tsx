@@ -276,7 +276,7 @@ export default function ManufacturingPage() {
               <span>Assisted / Observed Exposure</span>
             </div>
             <p className="mt-1.5 text-xs leading-relaxed text-[#92400E]">
-              Shop-floor internship exposure (Skylume Visions / Sky Lume):
+              Shop-floor internship exposure (Skylume Visions):
               assisted and observed CNC milling/routing, VMC, CO2 laser cutting,
               and 3D scanning—explicitly separated from solo machinist claims.
             </p>
