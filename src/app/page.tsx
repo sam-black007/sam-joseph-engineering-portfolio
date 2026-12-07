@@ -13,6 +13,7 @@ import { CommandSearchTrigger } from "@/components/CommandSearchTrigger";
 import { LabTelemetryStrip } from "@/components/LabTelemetryStrip";
 import { FlagshipMetricsStrip } from "@/components/FlagshipMetricsStrip";
 import { EngineeringWorkflowPipeline } from "@/components/EngineeringWorkflowPipeline";
+import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { withBasePath } from "@/lib/assetPath";
 
 const DOMAIN_CATEGORY_MAP: Record<string, string> = {
@@ -57,8 +58,12 @@ export default function HomePage() {
   return (
     <div>
       {/* Hero Section */}
-      <section className="bg-lab-grid border-b border-[#E2E8F0] bg-[#FFFFFF]">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+      <section className="bg-lab-grid relative overflow-hidden border-b border-[#E2E8F0] bg-[#FFFFFF]">
+        <div
+          aria-hidden="true"
+          className="animate-blueprint-scan pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-transparent via-[#0F766E]/6 to-transparent motion-reduce:hidden"
+        />
+        <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10">
             <div className="space-y-6 lg:col-span-6">
               <div className="flex flex-wrap items-center gap-2">
@@ -249,7 +254,9 @@ export default function HomePage() {
             subtitle="Interactive breakdown of how mechanical design, fabrication, embedded control, and edge-AI converge across every build."
           />
           <FlagshipMetricsStrip />
-          <EngineeringWorkflowPipeline />
+          <RevealOnScroll delayMs={80}>
+            <EngineeringWorkflowPipeline />
+          </RevealOnScroll>
         </div>
       </section>
 
@@ -271,11 +278,13 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {featuredProjects.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
-            ))}
-          </div>
+          <RevealOnScroll delayMs={60}>
+            <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {featuredProjects.map((project) => (
+                <ProjectCard key={project.slug} project={project} />
+              ))}
+            </div>
+          </RevealOnScroll>
         </div>
       </section>
 
