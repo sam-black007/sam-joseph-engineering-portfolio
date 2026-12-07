@@ -64,7 +64,29 @@ export const experiences: ExperienceEntry[] = [
         ],
       },
     ],
-    projects: [],
+    projects: [
+      {
+        title: "Next-Generation Gym Assistant System (NDA-Protected)",
+        context: "Symbionic Pvt. Ltd. — Current-Generation Hardware & CAD R&D",
+        summary:
+          "Actively contributed to the current-generation Gym Assistant system at Symbionic Pvt. Ltd., advancing from the company's earlier-generation gym assistant platform through mechanical CAD refinement, R&D prototyping, and iterative validation.",
+        highlights: [
+          "Worked on the current-generation Gym Assistant architecture building upon Symbionic Pvt. Ltd.'s prior-generation product.",
+          "Handled parametric mechanical CAD modeling, assembly refinement, and design-for-manufacturing (DFM) improvements.",
+          "Executed iterative R&D prototyping, physical fit checks, and component validation.",
+          "Documented engineering revisions and test feedback while maintaining strict confidentiality under NDA.",
+        ],
+        stack: [
+          "Mechanical CAD",
+          "Assembly Refinement",
+          "R&D Prototyping",
+          "DFM",
+          "Prototype Validation",
+        ],
+        verificationNote:
+          "Proprietary hardware, CAD files, and technical specifications are protected under a signed non-disclosure agreement (NDA) with Symbionic Pvt. Ltd.",
+      },
+    ],
   },
   {
     id: "skylume-visions",
