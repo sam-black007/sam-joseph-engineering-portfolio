@@ -23,6 +23,7 @@ import { ProjectArchitectureDiagram } from "@/components/ProjectArchitectureDiag
 import { MediaLightboxViewer, type MediaLightboxItem } from "@/components/MediaLightboxViewer";
 import { StlModelViewer } from "@/components/StlModelViewer";
 import { DossierIndex } from "@/components/DossierIndex";
+import { withBasePath } from "@/lib/assetPath";
 
 interface ProjectPageProps {
   params: Promise<{ slug: string }>;
@@ -292,12 +293,37 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           </section>
 
           {/* B. Actual Project Photographs & Interactive Media Viewer */}
-          {galleryItems.length > 0 ? (
+          {(galleryItems.length > 0 || project.media.primaryVideo) ? (
             <section id="media-viewer" className="scroll-mt-24 space-y-4">
               <h2 className="font-heading text-2xl font-semibold text-[#0B1F3A]">
                 B. Project Photographs &amp; Interactive Media Viewer
               </h2>
-              <MediaLightboxViewer items={galleryItems} />
+              {project.media.primaryVideo ? (
+                <div className="overflow-hidden rounded border border-[#CBD5E1] bg-[#081426]">
+                  <div className="flex items-center justify-between border-b border-[#132D52] px-4 py-2">
+                    <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[#0D9488]">
+                      VIDEO // HARDWARE DEMONSTRATION
+                    </span>
+                    <span className="font-mono-tech text-[11px] text-[#94A3B8]">
+                      MP4 PLAYBACK
+                    </span>
+                  </div>
+                  <video
+                    src={withBasePath(project.media.primaryVideo)}
+                    poster={
+                      project.media.primaryImage
+                        ? withBasePath(project.media.primaryImage)
+                        : undefined
+                    }
+                    controls
+                    playsInline
+                    className="aspect-video w-full bg-[#081426] object-contain"
+                  />
+                </div>
+              ) : null}
+              {galleryItems.length > 0 ? (
+                <MediaLightboxViewer items={galleryItems} />
+              ) : null}
             </section>
           ) : null}
 

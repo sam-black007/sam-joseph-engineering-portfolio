@@ -408,6 +408,7 @@ export const projects: ProjectItem[] = [
     ],
     media: {
       primaryImage: "/images/projects/intent-assistive-wheelchair/hardware-1.jpeg",
+      primaryVideo: "/videos/intent-demo.mp4",
       gallery: [
         {
           url: "/images/projects/intent-assistive-wheelchair/hardware-1.jpeg",
