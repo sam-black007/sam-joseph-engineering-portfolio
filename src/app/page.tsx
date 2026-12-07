@@ -3,7 +3,6 @@ import { ArrowRight, Cpu, Layers, Microscope, Wrench } from "lucide-react";
 import { profile as profileData } from "@/data/profile";
 import { projects } from "@/data/projects";
 import { experiences as experienceEntries } from "@/data/experience";
-import { HeroSchematic } from "@/components/HeroSchematic";
 import { SectionHeader } from "@/components/SectionHeader";
 import { ProjectCard } from "@/components/ProjectCard";
 import { DomainBadge } from "@/components/DomainBadge";
@@ -16,8 +15,7 @@ export default function HomePage() {
       {/* Hero Section */}
       <section className="bg-lab-grid border-b border-[#E2E8F0] bg-[#FFFFFF]">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="space-y-6 lg:col-span-6">
+          <div className="max-w-4xl space-y-6">
               <div className="flex flex-wrap items-center gap-2">
                 <DomainBadge label="ROBOTICS · UAV · EMBEDDED · AI" tone="teal" />
                 <DomainBadge label={profileData.educationPeriod} tone="neutral" />
@@ -81,11 +79,6 @@ export default function HomePage() {
                   </dd>
                 </div>
               </dl>
-            </div>
-
-            <div className="lg:col-span-6">
-              <HeroSchematic />
-            </div>
           </div>
         </div>
       </section>
