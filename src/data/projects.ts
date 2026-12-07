@@ -1448,15 +1448,80 @@ export const projects: ProjectItem[] = [
     disclaimer:
       "Simulation and benchmark dataset (NASA C-MAPSS / N-CMAPSS) prognostics platform; not certified for operational aviation maintenance.",
   },
-];
-
-export const archiveRepos: ArchiveRepoItem[] = [
   {
-    title: "CareerBridge AI (careerbridge-ai)",
+    slug: "careerbridge-ai",
+    title: "CareerBridge AI",
+    subtitle: "AI-Powered Campus Placement & Career Intelligence Platform (MERN + Gemini)",
+    featured: false,
+    categories: ["AI/ML"],
+    status: "Live Web App Deployed",
+    statusTone: "verified",
     repoUrl: "https://github.com/sam-black007/careerbridge-ai",
-    stack: ["AI/ML", "Web Application", "Career Matching"],
+    liveUrl: "https://careerbridge-ai-omega.vercel.app/",
     summary:
-      "AI-assisted career readiness and skill-gap exploration web application.",
-    status: "Archived Software Repository",
+      "Full-stack MERN campus placement and career intelligence platform integrating server-side Google Gemini (gemini-3.5-flash-lite), Zod schema validation, HS256 JWT authentication, and student/recruiter placement workflows.",
+    problemStatement:
+      "Campus placement cells and students need structured resume evaluation, role-readiness scoring, and placement tracking in one unified workflow.",
+    systemOverview:
+      "A React 18 + Vite frontend communicates with an Express + MongoDB Atlas backend that validates payloads via Zod, secures sessions with HS256 JWT, and invokes @google/genai server-side for career and resume intelligence.",
+    roleAndContribution: {
+      ownershipType: "Individual",
+      individualContribution:
+        "Designed and built the full-stack MERN architecture, Express REST API, Zod input validation, HS256 JWT auth, server-side Gemini integration, and frontend audit evidence.",
+    },
+    hardwareAndElectronics: [],
+    mechanicalAndCad: [],
+    softwareAndAi: [
+      "React 18 + Vite 8 frontend",
+      "Node.js + Express + MongoDB Atlas backend",
+      "Server-side @google/genai (gemini-3.5-flash-lite)",
+      "Zod schema validation & HS256 JWT authentication",
+    ],
+    implementedFeatures: [
+      "Student dashboard, profile management, and resume intelligence workflows",
+      "Server-side Gemini AI evaluation with Zod validation",
+      "Production Vercel frontend and Render backend deployment",
+    ],
+    plannedOrConceptual: [
+      "Institutional ERP/SIS single sign-on integration",
+    ],
+    specs: [
+      { label: "Stack", value: "MERN (React 18 + Express + MongoDB)" },
+      { label: "AI Engine", value: "Gemini 3.5 Flash Lite (Server-Side)" },
+      { label: "Auth & Validation", value: "HS256 JWT + Zod" },
+      { label: "Deployment", value: "Vercel + Render" },
+    ],
+    architectureNodes: [
+      {
+        layer: "Client Application",
+        components: ["React 18 + Vite 8", "Student & Placement Dashboards"],
+      },
+      {
+        layer: "API & Auth",
+        components: ["Express REST API", "HS256 JWT", "Zod Validation"],
+      },
+      {
+        layer: "Data & AI",
+        components: ["MongoDB Atlas", "Server-Side @google/genai"],
+      },
+    ],
+    media: {
+      primaryImage:
+        "/images/projects/careerbridge-ai/02-student-dashboard-1440x900.png",
+      gallery: [
+        {
+          url: "/images/projects/careerbridge-ai/02-student-dashboard-1440x900.png",
+          caption: "CareerBridge AI student dashboard (1440x900)",
+          category: "Testing & Results",
+        },
+        {
+          url: "/images/projects/careerbridge-ai/04-student-resume-1440x900.png",
+          caption: "CareerBridge AI student resume analysis interface",
+          category: "Testing & Results",
+        },
+      ],
+    },
   },
 ];
+
+export const archiveRepos: ArchiveRepoItem[] = [];
