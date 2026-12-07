@@ -8,7 +8,6 @@ import { SectionHeader } from "@/components/SectionHeader";
 import { ProjectCard } from "@/components/ProjectCard";
 import { DomainBadge } from "@/components/DomainBadge";
 import { HeroTypewriter } from "@/components/HeroTypewriter";
-import { HeroShowcase } from "@/components/HeroShowcase";
 import { HardwareReelCard } from "@/components/HardwareReelCard";
 import { CommandSearchTrigger } from "@/components/CommandSearchTrigger";
 import { LabTelemetryStrip } from "@/components/LabTelemetryStrip";
@@ -57,7 +56,6 @@ const MANUFACTURING_ROBOTICS_GALLERY = [
 
 export default function HomePage() {
   const featuredProjects = projects.filter((p) => p.featured);
-  const rexProject = projects.find((p) => p.slug === "rex-quadruped-robot");
 
   return (
     <div>
@@ -180,8 +178,6 @@ export default function HomePage() {
                   <ArrowRight className="h-3 w-3 text-[#0D9488]" />
                 </Link>
               </div>
-
-              <HeroShowcase rexStl={rexProject?.stlModel} />
             </div>
           </div>
         </div>
