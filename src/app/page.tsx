@@ -169,16 +169,16 @@ export default function HomePage() {
               {/* Prominent Engineer Dossier Feature Card */}
               <div className="rounded-lg border border-[#1E3A5F] bg-[#081426]/92 p-6 text-[#FFFFFF] shadow-2xl backdrop-blur-sm sm:p-8">
                 <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
-                  <div className="relative h-40 w-32 shrink-0 overflow-hidden rounded-md border-2 border-[#0D9488]/60 bg-[#000000] shadow-lg sm:h-44 sm:w-36">
+                  <div className="relative h-72 w-full shrink-0 overflow-hidden rounded-lg border-2 border-[#0D9488]/70 bg-[#000000] shadow-xl sm:h-64 sm:w-52">
                     <Image
                       src={withBasePath("/images/sam-joseph-profile.jpeg")}
                       alt="Sam Joseph — AI, Robotics & UAV Engineering Undergraduate"
                       fill
-                      sizes="160px"
+                      sizes="(max-width: 640px) 100vw, 224px"
                       className="object-cover object-top"
                     />
                   </div>
-                  <div className="min-w-0 flex-1 space-y-2.5">
+                  <div className="min-w-0 flex-1 space-y-3">
                     <div className="flex items-center gap-2">
                       <span
                         className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#0D9488] animate-pulse motion-reduce:animate-none"
