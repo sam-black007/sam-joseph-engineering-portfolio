@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 680" width="1050" height="680">
+  <defs>
+    <linearGradient id="kinBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080e1c"/>
+      <stop offset="100%" stop-color="#0c162b"/>
+    </linearGradient>
+    <linearGradient id="chassisGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="wheelLeftGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#be185d"/>
+      <stop offset="100%" stop-color="#f43f5e"/>
+    </linearGradient>
+    <linearGradient id="wheelRightGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+
+    <filter id="kShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1050" height="680" fill="url(#kinBg)" rx="16"/>
+  <rect x="15" y="15" width="1020" height="650" rx="14" fill="none" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Title -->
+  <g transform="translate(50, 30)">
+    <rect width="950" height="55" rx="10" fill="#0c1830" stroke="#00d4ff" stroke-width="1.5" filter="url(#kShadow)"/>
+    <text x="475" y="27" fill="#00d4ff" font-family="'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="900" text-anchor="middle" letter-spacing="2">VIGOR — 4WD SKID-STEER KINEMATIC GEOMETRY</text>
+    <text x="475" y="46" fill="#94a3b8" font-family="'Segoe UI', Roboto, sans-serif" font-size="12" text-anchor="middle">4-Wheel Drive Differential Track Velocities, Instantaneous Center of Curvature &amp; Pivot Dynamics</text>
+  </g>
+
+  <!-- Left Side: 4WD Chassis Top-Down View -->
+  <g transform="translate(60, 115)">
+    <!-- Chassis Body -->
+    <rect x="80" y="60" width="220" height="340" rx="20" fill="url(#chassisGrad)" stroke="#38bdf8" stroke-width="2" filter="url(#kShadow)"/>
+    
+    <!-- Front Marker (Forward Direction Arrow) -->
+    <polygon points="190,20 210,55 170,55" fill="#00d4ff"/>
+    <text x="190" y="90" fill="#00d4ff" font-family="'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="800" text-anchor="middle">FRONT (FORWARD F)</text>
+
+    <!-- Center of Gravity (CG) -->
+    <circle cx="190" cy="230" r="10" fill="#fbbf24" stroke="#ffffff" stroke-width="2"/>
+    <text x="190" y="255" fill="#fbbf24" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" text-anchor="middle">CG</text>
+
+    <!-- LEFT WHEELS (Left Bank - 2 Wheels) -->
+    <!-- Front Left Wheel FL -->
+    <rect x="35" y="80" width="45" height="95" rx="8" fill="url(#wheelLeftGrad)" stroke="#fda4af" stroke-width="1.5"/>
+    <text x="57" y="132" fill="#ffffff" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" text-anchor="middle">FL</text>
+
+    <!-- Rear Left Wheel RL -->
+    <rect x="35" y="285" width="45" height="95" rx="8" fill="url(#wheelLeftGrad)" stroke="#fda4af" stroke-width="1.5"/>
+    <text x="57" y="337" fill="#ffffff" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" text-anchor="middle">RL</text>
+
+    <!-- RIGHT WHEELS (Right Bank - 2 Wheels) -->
+    <!-- Front Right Wheel FR -->
+    <rect x="300" y="80" width="45" height="95" rx="8" fill="url(#wheelRightGrad)" stroke="#7dd3fc" stroke-width="1.5"/>
+    <text x="322" y="132" fill="#ffffff" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" text-anchor="middle">FR</text>
+
+    <!-- Rear Right Wheel RR -->
+    <rect x="300" y="285" width="45" height="95" rx="8" fill="url(#wheelRightGrad)" stroke="#7dd3fc" stroke-width="1.5"/>
+    <text x="322" y="337" fill="#ffffff" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" text-anchor="middle">RR</text>
+
+    <!-- Track Width W Dimension Line -->
+    <line x1="57" y1="420" x2="322" y2="420" stroke="#fbbf24" stroke-width="1.5"/>
+    <line x1="57" y1="410" x2="57" y2="430" stroke="#fbbf24" stroke-width="1.5"/>
+    <line x1="322" y1="410" x2="322" y2="430" stroke="#fbbf24" stroke-width="1.5"/>
+    <text x="190" y="440" fill="#fbbf24" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Track Width (W)</text>
+
+    <!-- Wheelbase L Dimension Line -->
+    <line x1="365" y1="127" x2="365" y2="332" stroke="#38bdf8" stroke-width="1.5"/>
+    <line x1="355" y1="127" x2="375" y2="127" stroke="#38bdf8" stroke-width="1.5"/>
+    <line x1="355" y1="332" x2="375" y2="332" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="400" y="235" fill="#38bdf8" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" transform="rotate(90 400,235)">Wheelbase (L)</text>
+  </g>
+
+  <!-- Right Side: Kinematic Derivations & Motion Truth Table -->
+  <g transform="translate(530, 115)">
+    <!-- Mathematical Box -->
+    <rect width="470" height="230" rx="12" fill="#111d35" stroke="#38bdf8" stroke-width="1.5" filter="url(#kShadow)"/>
+    <text x="235" y="26" fill="#38bdf8" font-family="'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="800" text-anchor="middle">4WD DIFFERENTIAL DRIVE KINEMATICS</text>
+    
+    <text x="20" y="55" fill="#f1f5f9" font-family="'Segoe UI', Roboto, sans-serif" font-size="12">• Linear Velocity (Forward / Reverse):</text>
+    <text x="40" y="75" fill="#fbbf24" font-family="'Courier New', monospace" font-size="13" font-weight="700">v = (v_R + v_L) / 2 = r·(ω_R + ω_L) / 2</text>
+
+    <text x="20" y="105" fill="#f1f5f9" font-family="'Segoe UI', Roboto, sans-serif" font-size="12">• Angular Yaw Velocity (Pivot Rate):</text>
+    <text x="40" y="125" fill="#fbbf24" font-family="'Courier New', monospace" font-size="13" font-weight="700">ω = (v_R - v_L) / W = r·(ω_R - ω_L) / W</text>
+
+    <text x="20" y="155" fill="#f1f5f9" font-family="'Segoe UI', Roboto, sans-serif" font-size="12">• Instantaneous Radius of Curvature (R):</text>
+    <text x="40" y="175" fill="#fbbf24" font-family="'Courier New', monospace" font-size="13" font-weight="700">R = (W / 2) · (v_R + v_L) / (v_R - v_L)</text>
+
+    <text x="20" y="205" fill="#94a3b8" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">Where r = wheel radius, W = track width between left and right wheels.</text>
+  </g>
+
+  <!-- 4WD Motion Truth Table Box -->
+  <g transform="translate(530, 365)">
+    <rect width="470" height="260" rx="12" fill="#111d35" stroke="#10b981" stroke-width="1.5" filter="url(#kShadow)"/>
+    <text x="235" y="26" fill="#34d399" font-family="'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="800" text-anchor="middle">4WD 8-DIRECTION MOTION TRUTH TABLE</text>
+
+    <text x="20" y="55" fill="#a7f3d0" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700">Motion Mode</text>
+    <text x="145" y="55" fill="#a7f3d0" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700">Left Bank (FL + RL)</text>
+    <text x="280" y="55" fill="#a7f3d0" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700">Right Bank (FR + RR)</text>
+    <text x="410" y="55" fill="#a7f3d0" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700">Radius</text>
+    <line x1="15" y1="62" x2="455" y2="62" stroke="#1e3a5f" stroke-width="1"/>
+
+    <text x="20" y="82" fill="#f1f5f9" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">Forward (F)</text>
+    <text x="145" y="82" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">+speed (FWD)</text>
+    <text x="280" y="82" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">+speed (FWD)</text>
+    <text x="410" y="82" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">R = ∞</text>
+
+    <text x="20" y="104" fill="#f1f5f9" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">Backward (B)</text>
+    <text x="145" y="104" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">-speed (REV)</text>
+    <text x="280" y="104" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">-speed (REV)</text>
+    <text x="410" y="104" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">R = ∞</text>
+
+    <text x="20" y="126" fill="#f1f5f9" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">Spin Left (L)</text>
+    <text x="145" y="126" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">+speed (FWD)</text>
+    <text x="280" y="126" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">-speed (REV)</text>
+    <text x="410" y="126" fill="#fbbf24" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700">R = 0 (Pivot)</text>
+
+    <text x="20" y="148" fill="#f1f5f9" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">Spin Right (R)</text>
+    <text x="145" y="148" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">-speed (REV)</text>
+    <text x="280" y="148" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">+speed (FWD)</text>
+    <text x="410" y="148" fill="#fbbf24" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700">R = 0 (Pivot)</text>
+
+    <text x="20" y="170" fill="#f1f5f9" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">Fwd-Right (I)</text>
+    <text x="145" y="170" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">0 (Braked)</text>
+    <text x="280" y="170" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">+speed (FWD)</text>
+    <text x="410" y="170" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">R = W/2</text>
+
+    <text x="20" y="192" fill="#f1f5f9" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">Fwd-Left (G)</text>
+    <text x="145" y="192" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">+speed (FWD)</text>
+    <text x="280" y="192" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">0 (Braked)</text>
+    <text x="410" y="192" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">R = W/2</text>
+
+    <text x="20" y="214" fill="#fca5a5" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">Stop (S)</text>
+    <text x="145" y="214" fill="#fca5a5" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">0 (Float / Cut)</text>
+    <text x="280" y="214" fill="#fca5a5" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">0 (Float / Cut)</text>
+    <text x="410" y="214" fill="#fca5a5" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">Stationary</text>
+
+    <text x="20" y="242" fill="#94a3b8" font-family="'Segoe UI', Roboto, sans-serif" font-size="10">4-wheel skid-steer allows agile zero-radius turns with minimal tire scrub</text>
+  </g>
+</svg>

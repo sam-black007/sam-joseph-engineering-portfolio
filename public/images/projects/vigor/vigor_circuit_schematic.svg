@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 820" width="1150" height="820">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070c18"/>
+      <stop offset="50%" stop-color="#0d1527"/>
+      <stop offset="100%" stop-color="#0a1022"/>
+    </linearGradient>
+    <linearGradient id="mcuGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="btsGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#831843"/>
+      <stop offset="100%" stop-color="#be185d"/>
+    </linearGradient>
+    <linearGradient id="battGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#b45309"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="buckGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#047857"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+
+    <marker id="arrCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#00d4ff"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="1150" height="820" fill="url(#bgGrad)" rx="16"/>
+  <rect x="15" y="15" width="1120" height="790" rx="14" fill="none" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Title Header -->
+  <g transform="translate(50, 30)">
+    <rect width="1050" height="60" rx="12" fill="#0c1830" stroke="#00d4ff" stroke-width="1.5" filter="url(#shadow)"/>
+    <text x="525" y="27" fill="#00d4ff" font-family="'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="900" text-anchor="middle" letter-spacing="2">VIGOR — HIGH-POWER 4WD DUAL MOTOR DRIVER CIRCUIT SCHEMATIC</text>
+    <text x="525" y="47" fill="#94a3b8" font-family="'Segoe UI', Roboto, sans-serif" font-size="12" text-anchor="middle">4-Wheel Drive (4WD) Skid-Steer Architecture • ESP32 LEDC PWM Timers &amp; Dual H-Bridge Drivers</text>
+  </g>
+
+  <!-- BLOCK: 3S LIPO BATTERY & POWER BUS -->
+  <g transform="translate(45, 115)">
+    <rect width="210" height="150" rx="12" fill="#201505" stroke="#f59e0b" stroke-width="2" filter="url(#shadow)"/>
+    <rect x="0" y="0" width="210" height="26" rx="12" fill="url(#battGrad)"/>
+    <text x="105" y="18" fill="#ffffff" font-family="'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" text-anchor="middle">3S LiPo BATTERY (11.1V - 12.6V)</text>
+    <text x="15" y="52" fill="#fbbf24" font-family="'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700">⚡ 2200 - 5000 mAh (30C+)</text>
+    <text x="15" y="74" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• In-line 30A-40A Blade Fuse</text>
+    <text x="15" y="94" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• Master SPST Kill Switch</text>
+    <text x="15" y="114" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• Powers 4WD High-Current Motors</text>
+    <text x="15" y="134" fill="#f87171" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700">V_BAT+ (Red) &amp; GND (Black)</text>
+  </g>
+
+  <!-- BLOCK: LM2596 DC-DC BUCK CONVERTER -->
+  <g transform="translate(45, 305)">
+    <rect width="210" height="130" rx="12" fill="#06241a" stroke="#10b981" stroke-width="2" filter="url(#shadow)"/>
+    <rect x="0" y="0" width="210" height="26" rx="12" fill="url(#buckGrad)"/>
+    <text x="105" y="18" fill="#ffffff" font-family="'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" text-anchor="middle">LM2596 BUCK CONVERTER</text>
+    <text x="15" y="52" fill="#6ee7b7" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700">Step-Down Voltage Regulator</text>
+    <text x="15" y="72" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• Input: 12V LiPo (IN+ / IN-)</text>
+    <text x="15" y="92" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• Output: Regulated 5.0V / 3A</text>
+    <text x="15" y="112" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• Powers ESP32 Vin &amp; Driver Logic</text>
+  </g>
+
+  <!-- BLOCK: WIRELESS BLUETOOTH CONTROLLER -->
+  <g transform="translate(45, 480)">
+    <rect width="210" height="135" rx="12" fill="#131c33" stroke="#38bdf8" stroke-width="1.5" filter="url(#shadow)"/>
+    <text x="105" y="25" fill="#38bdf8" font-family="'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" text-anchor="middle">MOBILE CONTROLLER APP</text>
+    <text x="15" y="48" fill="#93c5fd" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700">RoboSoccerController.apk</text>
+    <text x="15" y="68" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• Bluetooth SPP Protocol (2.4 GHz)</text>
+    <text x="15" y="88" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• 8-Direction 4WD D-Pad Controls</text>
+    <text x="15" y="108" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• 10-Speed Throttle (0-9, 'q' = 255)</text>
+    <text x="15" y="125" fill="#38bdf8" font-family="'Segoe UI', Roboto, sans-serif" font-size="10">Zero Latency Wireless Stream</text>
+  </g>
+
+  <!-- CENTRAL BLOCK: ESP32 MICROCONTROLLER -->
+  <g transform="translate(320, 115)">
+    <rect width="320" height="500" rx="16" fill="url(#mcuGrad)" stroke="#3b82f6" stroke-width="2.5" filter="url(#shadow)"/>
+    <rect x="0" y="0" width="320" height="34" rx="16" fill="#1e40af"/>
+    <text x="160" y="23" fill="#ffffff" font-family="'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="900" text-anchor="middle" letter-spacing="1">ESP32 DEVKIT V1 (WROOM-32)</text>
+
+    <!-- Sub-Block: Bluetooth Stack -->
+    <g transform="translate(15, 45)">
+      <rect width="290" height="85" rx="8" fill="#0f172a" stroke="#1e293b"/>
+      <text x="145" y="20" fill="#38bdf8" font-family="'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Bluetooth Classic SPP Engine</text>
+      <text x="15" y="42" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• Broadcast Service: "VIGOR"</text>
+      <text x="15" y="60" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• Non-blocking serialBT.read() polling</text>
+      <text x="15" y="76" fill="#38bdf8" font-family="'Segoe UI', Roboto, sans-serif" font-size="10">2.4 GHz Integrated On-board PCB Antenna</text>
+    </g>
+
+    <!-- Sub-Block: LEDC Hardware PWM Timers -->
+    <g transform="translate(15, 140)">
+      <rect width="290" height="150" rx="8" fill="#0f172a" stroke="#1e293b"/>
+      <text x="145" y="20" fill="#a855f7" font-family="'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" text-anchor="middle">LEDC Hardware PWM Generators</text>
+      <text x="15" y="42" fill="#f1f5f9" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700">Timer: 5 kHz Frequency, 8-Bit (0-255)</text>
+      <text x="15" y="64" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• GPIO 19 (CH 0): Right Forward (RPWM 1 / IN1)</text>
+      <text x="15" y="84" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• GPIO 21 (CH 1): Right Reverse (LPWM 1 / IN2)</text>
+      <text x="15" y="104" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• GPIO 23 (CH 2): Left Forward (RPWM 2 / IN3)</text>
+      <text x="15" y="124" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• GPIO 22 (CH 3): Left Reverse (LPWM 2 / IN4)</text>
+      <text x="15" y="142" fill="#c084fc" font-family="'Segoe UI', Roboto, sans-serif" font-size="10">Controls 4WD Right &amp; Left Motor Banks</text>
+    </g>
+
+    <!-- Sub-Block: Motion & Kinematic Logic -->
+    <g transform="translate(15, 300)">
+      <rect width="290" height="110" rx="8" fill="#0f172a" stroke="#1e293b"/>
+      <text x="145" y="20" fill="#10b981" font-family="'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" text-anchor="middle">4WD Skid-Steer Differential Logic</text>
+      <text x="15" y="42" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• Forward / Reverse: Symmetrical 4-wheel drive</text>
+      <text x="15" y="60" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• Left / Right Pivot: Zero-radius tank spin</text>
+      <text x="15" y="78" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• 4 Diagonal Banking Turns (Curved evasion)</text>
+      <text x="15" y="96" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• Emergency Stop ('S'): Dynamic Zero-PWM</text>
+    </g>
+
+    <!-- Sub-Block: Power Input Pins -->
+    <g transform="translate(15, 420)">
+      <rect width="290" height="65" rx="8" fill="#0f172a" stroke="#1e293b"/>
+      <text x="145" y="20" fill="#f59e0b" font-family="'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Power &amp; Ground Rail Pins</text>
+      <text x="15" y="42" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• VIN Pin: 5.0V from LM2596 Buck Converter</text>
+      <text x="15" y="58" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• GND Pin: Tied to Common Star Ground Point</text>
+    </g>
+  </g>
+
+  <!-- RIGHT SIDE: DUAL H-BRIDGE DRIVERS FOR 4WD -->
+
+  <!-- DRIVER 1: RIGHT SIDE 2 MOTORS -->
+  <g transform="translate(720, 115)">
+    <rect width="380" height="235" rx="14" fill="#200b18" stroke="#be185d" stroke-width="2" filter="url(#shadow)"/>
+    <rect x="0" y="0" width="380" height="28" rx="14" fill="url(#btsGrad)"/>
+    <text x="190" y="19" fill="#ffffff" font-family="'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="800" text-anchor="middle">RIGHT BANK DRIVER (2 MOTORS — 4WD)</text>
+
+    <!-- Logic Header -->
+    <text x="20" y="52" fill="#f472b6" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700">Logic Header (BTS7960 #1 / L298N OUT 1&amp;2):</text>
+    <text x="20" y="70" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• RPWM / IN1 ➔ ESP32 GPIO 19 (Right Forward)</text>
+    <text x="20" y="88" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• LPWM / IN2 ➔ ESP32 GPIO 21 (Right Reverse)</text>
+    <text x="20" y="106" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• Enables (R_EN / L_EN / ENA) ➔ Tied to 5V</text>
+    <text x="20" y="124" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• VCC ➔ 5V (LM2596) | GND ➔ Star Ground</text>
+
+    <!-- Motor Terminals -->
+    <text x="20" y="148" fill="#fb7185" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700">Actuator Connection (2 Right Motors in Parallel):</text>
+    <text x="20" y="168" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• B+ ➔ Battery +12V (Via 30A-40A Fuse)</text>
+    <text x="20" y="186" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• B- ➔ Battery Ground (Power Return)</text>
+    <text x="20" y="206" fill="#fbcfe8" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700">• OUT_A / OUT_B ➔ 2× Parallel Right Motors</text>
+    <text x="20" y="224" fill="#94a3b8" font-family="'Segoe UI', Roboto, sans-serif" font-size="10">Front-Right Motor (FR) + Rear-Right Motor (RR)</text>
+  </g>
+
+  <!-- DRIVER 2: LEFT SIDE 2 MOTORS -->
+  <g transform="translate(720, 380)">
+    <rect width="380" height="235" rx="14" fill="#200b18" stroke="#be185d" stroke-width="2" filter="url(#shadow)"/>
+    <rect x="0" y="0" width="380" height="28" rx="14" fill="url(#btsGrad)"/>
+    <text x="190" y="19" fill="#ffffff" font-family="'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="800" text-anchor="middle">LEFT BANK DRIVER (2 MOTORS — 4WD)</text>
+
+    <!-- Logic Header -->
+    <text x="20" y="52" fill="#f472b6" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700">Logic Header (BTS7960 #2 / L298N OUT 3&amp;4):</text>
+    <text x="20" y="70" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• RPWM / IN3 ➔ ESP32 GPIO 23 (Left Forward)</text>
+    <text x="20" y="88" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• LPWM / IN4 ➔ ESP32 GPIO 22 (Left Reverse)</text>
+    <text x="20" y="106" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• Enables (R_EN / L_EN / ENB) ➔ Tied to 5V</text>
+    <text x="20" y="124" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• VCC ➔ 5V (LM2596) | GND ➔ Star Ground</text>
+
+    <!-- Motor Terminals -->
+    <text x="20" y="148" fill="#fb7185" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700">Actuator Connection (2 Left Motors in Parallel):</text>
+    <text x="20" y="168" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• B+ ➔ Battery +12V (Via 30A-40A Fuse)</text>
+    <text x="20" y="186" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• B- ➔ Battery Ground (Power Return)</text>
+    <text x="20" y="206" fill="#fbcfe8" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700">• OUT_A / OUT_B ➔ 2× Parallel Left Motors</text>
+    <text x="20" y="224" fill="#94a3b8" font-family="'Segoe UI', Roboto, sans-serif" font-size="10">Front-Left Motor (FL) + Rear-Left Motor (RL)</text>
+  </g>
+
+  <!-- CONNECTING SIGNAL BUSES & WIRES -->
+
+  <!-- Battery to Buck Converter -->
+  <path d="M 150 265 L 150 305" fill="none" stroke="#f59e0b" stroke-width="3" marker-end="url(#arrRed)"/>
+  <text x="160" y="290" fill="#fbbf24" font-family="'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="700">+12V In</text>
+
+  <!-- Buck 5V Out to ESP32 -->
+  <path d="M 255 370 L 320 540" fill="none" stroke="#10b981" stroke-width="2.5" marker-end="url(#arrGreen)"/>
+  <text x="260" y="470" fill="#34d399" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700">5V Vin</text>
+
+  <!-- Bluetooth RF Link -->
+  <path d="M 255 540 L 320 200" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrCyan)"/>
+  <text x="250" y="310" fill="#38bdf8" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" transform="rotate(-30 250,310)">BT SPP (2.4 GHz)</text>
+
+  <!-- ESP32 to Driver 1 (Right RPWM & LPWM) -->
+  <path d="M 640 220 L 720 180" fill="none" stroke="#00d4ff" stroke-width="2.5" marker-end="url(#arrCyan)"/>
+  <text x="645" y="195" fill="#38bdf8" font-family="'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="700">Right PWM (19, 21)</text>
+
+  <!-- ESP32 to Driver 2 (Left RPWM & LPWM) -->
+  <path d="M 640 260 L 720 440" fill="none" stroke="#00d4ff" stroke-width="2.5" marker-end="url(#arrCyan)"/>
+  <text x="645" y="360" fill="#38bdf8" font-family="'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="700">Left PWM (23, 22)</text>
+
+  <!-- 12V High Current Bus to Drivers -->
+  <path d="M 255 180 L 290 180 L 290 85 L 890 85 L 890 115" fill="none" stroke="#ef4444" stroke-width="3" marker-end="url(#arrRed)"/>
+  <text x="560" y="78" fill="#f87171" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700">High-Current 12V Rail (30A-40A Protected)</text>
+
+  <path d="M 890 85 L 1120 85 L 1120 420 L 1100 420" fill="none" stroke="#ef4444" stroke-width="3"/>
+
+  <!-- BOTTOM LEGEND PANEL: 4WD PARALLEL WIRING RULES -->
+  <g transform="translate(45, 645)">
+    <rect width="1055" height="135" rx="12" fill="#0d172c" stroke="#1e293b" stroke-width="1.5" filter="url(#shadow)"/>
+    <text x="527" y="24" fill="#38bdf8" font-family="'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="800" text-anchor="middle">4-WHEEL DRIVE (4WD) PARALLEL WIRING &amp; STAR-GROUND TOPOLOGY</text>
+
+    <!-- Motor Parallel Rules -->
+    <g transform="translate(25, 45)">
+      <rect width="480" height="75" rx="8" fill="#091322" stroke="#0284c7"/>
+      <text x="240" y="20" fill="#38bdf8" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" text-anchor="middle">4WD Parallel Wiring (2 Motors per Driver Channel)</text>
+      <text x="15" y="40" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• Right Bank: OUT_A ➔ Front-Right (+) &amp; Rear-Right (+)</text>
+      <text x="15" y="58" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• Left Bank:  OUT_A ➔ Front-Left (+) &amp; Rear-Left (+)</text>
+    </g>
+
+    <g transform="translate(545, 45)">
+      <rect width="480" height="75" rx="8" fill="#091322" stroke="#10b981"/>
+      <text x="240" y="20" fill="#34d399" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Common Star Ground Topology (No Ground Loops)</text>
+      <text x="15" y="40" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• Connect Battery (-), LM2596 (GND), ESP32 (GND), and Driver (GND)</text>
+      <text x="15" y="58" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• Prevents motor inductive spikes from resetting the ESP32 microcontroller</text>
+    </g>
+  </g>
+</svg>

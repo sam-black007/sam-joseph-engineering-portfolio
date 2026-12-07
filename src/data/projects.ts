@@ -1543,6 +1543,96 @@ export const projects: ProjectItem[] = [
       ],
     },
   },
+  {
+    slug: "vigor-soccer-rover",
+    title: "VIGOR: 4WD Robotic Soccer Combat Rover",
+    subtitle: "High-Torque 4WD Skid-Steer Rover with Dual BTS7960/L298N & ESP32/Arduino Baselines",
+    featured: false,
+    categories: ["Robotics", "Embedded Systems", "Mechanical Design"],
+    status: "Combat & Field Ready",
+    statusTone: "verified",
+    repoUrl: "https://github.com/sam-black007/vigor",
+    summary:
+      "Heavy-duty 4-wheel-drive differential skid-steer robotic soccer rover pairing 4 DC motors in two parallel banks with dual BTS7960 43A or L298N drivers, ESP32 Bluetooth Classic SPP (5 kHz LEDC PWM), and an Arduino + HC-05/HC-06 baseline.",
+    problemStatement:
+      "Competitive RoboSoccer and combat rovers require instant zero-radius pivot turns, high pushing torque, brownout-resistant power distribution, and sub-millisecond wireless command response.",
+    systemOverview:
+      "An Android Bluetooth SPP controller streams 11-speed throttle and 8-directional vector commands to either an ESP32 Dev Module (Bluetooth Classic SPP + 5 kHz 8-bit hardware LEDC PWM) or an Arduino Uno/Nano + HC-05 baseline, driving dual BTS7960 43A H-bridges powered through an LM2596 5V logic buck and automotive blade fuse.",
+    roleAndContribution: {
+      ownershipType: "Individual",
+      individualContribution:
+        "Designed and documented the 4WD parallel motor wiring topology, ESP32 LEDC PWM & Arduino HC-05 firmware baselines, LM2596/fuse power protection, and vector circuit/kinematic schematics.",
+    },
+    hardwareAndElectronics: [
+      "ESP32 Dev Module (Bluetooth Classic SPP, 5 kHz 8-bit LEDC PWM) & Arduino Uno/Nano + HC-05/HC-06",
+      "Dual BTS7960 43A high-current H-bridge motor drivers (or L298N module)",
+      "4x high-torque DC gearmotors wired in two parallel side banks (2 per channel)",
+      "LM2596 DC-DC step-down buck (12V -> 5V, 3A), inline blade fuse (25A–35A), XT60 + SPST master switch",
+    ],
+    mechanicalAndCad: [
+      "4WD aluminum/acrylic skid-steer chassis assembly",
+      "High-traction wheel and parallel motor bank layout",
+    ],
+    softwareAndAi: [
+      "ESP32 Bluetooth Classic SPP firmware (robo_soccer_bot.ino) with 5 kHz hardware PWM",
+      "Arduino Uno/Nano HC-05 baseline firmware (robo_soccer_bot_arduino.ino)",
+      "11-speed throttle control (0–9 + boost q) & 8-directional vector maneuvers",
+      "Android Native SPP Controller APK",
+    ],
+    implementedFeatures: [
+      "Dual firmware baselines for ESP32 Bluetooth Classic and Arduino + HC-05",
+      "8-directional movement + zero-radius pivot spins + dynamic braking",
+      "Dedicated LM2596 logic supply isolation & automotive blade fuse protection",
+    ],
+    plannedOrConceptual: [
+      "Autonomous vision-based ball tracking upgrade",
+    ],
+    specs: [
+      { label: "Drivetrain", value: "4WD Differential Skid-Steer" },
+      { label: "Drivers", value: "Dual BTS7960 (43A) / L298N" },
+      { label: "MCUs", value: "ESP32 (BT SPP) + Arduino (HC-05)" },
+      { label: "PWM", value: "5 kHz Hardware LEDC (8-bit)" },
+    ],
+    architectureNodes: [
+      {
+        layer: "Wireless Control",
+        components: ["Android SPP App", "Bluetooth Classic (2.4 GHz)"],
+      },
+      {
+        layer: "Compute & PWM",
+        components: ["ESP32 Dev Module / Arduino + HC-05", "5 kHz LEDC PWM"],
+      },
+      {
+        layer: "Power & 4WD Drive",
+        components: ["LM2596 5V Buck + 25A–35A Fuse", "Dual BTS7960", "4WD Parallel Banks"],
+      },
+    ],
+    media: {
+      primaryImage: "/images/projects/vigor/vigor_circuit_schematic.svg",
+      gallery: [
+        {
+          url: "/images/projects/vigor/vigor_circuit_schematic.svg",
+          caption: "VIGOR 4WD circuit schematic and signal topology",
+          category: "Circuit & Wiring",
+        },
+        {
+          url: "/images/projects/vigor/4wd_motor_parallel_wiring.svg",
+          caption: "4-wheel parallel motor bank wiring (2 motors per H-bridge channel)",
+          category: "Circuit & Wiring",
+        },
+        {
+          url: "/images/projects/vigor/vigor_kinematics_diagram.svg",
+          caption: "4WD differential skid-steer kinematics & vector geometry",
+          category: "CAD & Mechanical",
+        },
+        {
+          url: "/images/projects/vigor/vigor_control_flowchart.svg",
+          caption: "Firmware command parsing and motor control flowchart",
+          category: "Architecture & Flow",
+        },
+      ],
+    },
+  },
 ];
 
 export const archiveRepos: ArchiveRepoItem[] = [];

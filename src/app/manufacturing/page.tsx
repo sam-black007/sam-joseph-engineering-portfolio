@@ -22,11 +22,6 @@ const HARDWARE_GALLERY_ITEMS: MediaLightboxItem[] = [
     category: "Prototype",
   },
   {
-    url: "/images/projects/arator-rover/arm_on_rover.jpg",
-    caption: "ARATOR — 4-DOF SG90 planting arm mounted on rover frame",
-    category: "Prototype",
-  },
-  {
     url: "/images/projects/arator-rover/3motor.png",
     caption: "ARATOR — High-current motor driver and drivetrain wiring layout",
     category: "Circuit & Wiring",
@@ -125,12 +120,6 @@ const HARDWARE_GALLERY_ITEMS: MediaLightboxItem[] = [
     caption:
       "Quadcopter Frame — 186,000-element 3D structural FEA under flight & crash load cases",
     category: "CAD & Mechanical",
-  },
-  {
-    url: "/images/linkedin/rex_threx_assembly.jpg",
-    caption:
-      "REX Quadruped (THREX Hackathon) — 3D-printed chassis assembly & actuator alignment",
-    category: "Prototype",
   },
   {
     url: "/images/linkedin/rex_threx_validation.jpg",

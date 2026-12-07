@@ -10,9 +10,9 @@ import { withBasePath } from "@/lib/assetPath";
 
 const MANUFACTURING_ROBOTICS_GALLERY = [
   {
-    src: "/images/linkedin/rex_threx_assembly.jpg",
+    src: "/images/projects/rex-quadruped-robot/walking.gif",
     tag: "ROBOTICS // 3D PRINTING",
-    title: "REX 12-DOF Quadruped Assembly",
+    title: "REX 12-DOF Quadruped Locomotion",
     href: "/projects/rex-quadruped-robot",
   },
   {
@@ -68,6 +68,13 @@ export default function HomePage() {
                 >
                   <span>Explore Case Studies</span>
                   <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  href="/manufacturing"
+                  className="inline-flex items-center gap-2 rounded border border-[#0F766E] bg-[#0F766E] px-5 py-2.5 text-sm font-semibold text-[#FFFFFF] transition-colors hover:bg-[#115E59]"
+                >
+                  <Wrench className="h-4 w-4" aria-hidden="true" />
+                  <span>Manufacturing &amp; CAD</span>
                 </Link>
                 <Link
                   href="/experience"
