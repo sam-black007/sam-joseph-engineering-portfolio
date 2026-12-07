@@ -55,10 +55,13 @@ export default function HomePage() {
               <dl className="grid grid-cols-2 gap-3 border-t border-[#E2E8F0] pt-6 sm:grid-cols-3">
                 <div className="rounded border border-[#E2E8F0] bg-[#F8FAFC] p-3">
                   <dt className="font-mono-tech text-[10px] uppercase tracking-wider text-[#64748B]">
-                    ACADEMIC
+                    ACADEMIC ({profileData.educationPeriod})
                   </dt>
                   <dd className="mt-1 font-heading text-sm font-semibold text-[#0B1F3A]">
-                    CGPA {profileData.cgpa}
+                    Pursuing B.E. · CGPA {profileData.cgpa}
+                  </dd>
+                  <dd className="mt-0.5 font-mono-tech text-[11px] text-[#475569]">
+                    Expected Graduation: {profileData.expectedGraduation}
                   </dd>
                 </div>
                 <div className="rounded border border-[#E2E8F0] bg-[#F8FAFC] p-3">
