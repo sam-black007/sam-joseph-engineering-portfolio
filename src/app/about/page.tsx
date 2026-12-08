@@ -6,7 +6,6 @@ import { profile as profileData } from "@/data/profile";
 import { SectionHeader } from "@/components/SectionHeader";
 import { DomainBadge } from "@/components/DomainBadge";
 import { withBasePath } from "@/lib/assetPath";
-import { PrintDossierButton } from "@/components/PrintDossierButton";
 
 export const metadata: Metadata = {
   title: "About",
@@ -27,9 +26,6 @@ export default function AboutPage() {
         <p className="mt-3 max-w-3xl text-base leading-relaxed text-[#475569]">
           {profileData.tagline}
         </p>
-        <div className="mt-4">
-          <PrintDossierButton label="Print / Save Profile (PDF)" />
-        </div>
       </div>
 
       {/* Academic & Profile Snapshot */}
