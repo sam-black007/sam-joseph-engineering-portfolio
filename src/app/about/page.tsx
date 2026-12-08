@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, GraduationCap, MapPin } from "lucide-react";
+import { ArrowRight, Download, FileText, GraduationCap, MapPin } from "lucide-react";
 import { profile as profileData } from "@/data/profile";
 import { SectionHeader } from "@/components/SectionHeader";
 import { DomainBadge } from "@/components/DomainBadge";
@@ -34,75 +34,133 @@ export default function AboutPage() {
 
       {/* Academic & Profile Snapshot */}
       <section className="mt-10 grid gap-6 lg:grid-cols-12">
-        <div className="rounded border border-[#CBD5E1] bg-[#0B1F3A] p-6 text-[#FFFFFF] lg:col-span-5">
-          <div className="flex items-center justify-between border-b border-[#132D52] pb-3">
-            <span className="font-mono-tech text-xs uppercase tracking-wider text-[#0D9488]">
-              ACADEMIC RECORD
-            </span>
-            <GraduationCap className="h-4 w-4 text-[#0D9488]" aria-hidden="true" />
+        <div className="flex flex-col justify-between rounded border border-[#CBD5E1] bg-[#0B1F3A] p-6 text-[#FFFFFF] lg:col-span-5">
+          <div>
+            <div className="flex items-center justify-between border-b border-[#132D52] pb-3">
+              <span className="font-mono-tech text-xs uppercase tracking-wider text-[#0D9488]">
+                ACADEMIC RECORD
+              </span>
+              <GraduationCap className="h-4 w-4 text-[#0D9488]" aria-hidden="true" />
+            </div>
+
+            <dl className="mt-5 space-y-4 text-sm">
+              <div>
+                <dt className="font-mono-tech text-[11px] uppercase text-[#64748B]">
+                  Degree Program
+                </dt>
+                <dd className="mt-0.5 font-heading text-base font-semibold text-[#FFFFFF]">
+                  {profileData.degree}
+                </dd>
+              </div>
+              <div>
+                <dt className="font-mono-tech text-[11px] uppercase text-[#64748B]">
+                  Institution
+                </dt>
+                <dd className="mt-0.5 text-[#CBD5E1]">
+                  {profileData.institution}
+                </dd>
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <dt className="font-mono-tech text-[11px] uppercase text-[#64748B]">
+                    Cohort / Period
+                  </dt>
+                  <dd className="mt-0.5 font-mono-tech text-sm text-[#F0FDFA]">
+                    {profileData.educationPeriod}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-mono-tech text-[11px] uppercase text-[#64748B]">
+                    Cumulative GPA
+                  </dt>
+                  <dd className="mt-0.5 font-mono-tech text-sm font-semibold text-[#0D9488]">
+                    {profileData.cgpa}
+                  </dd>
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <dt className="font-mono-tech text-[11px] uppercase text-[#64748B]">
+                    Status
+                  </dt>
+                  <dd className="mt-0.5 text-xs text-[#CBD5E1]">
+                    {profileData.academicStatus}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-mono-tech text-[11px] uppercase text-[#64748B]">
+                    Expected Graduation
+                  </dt>
+                  <dd className="mt-0.5 font-mono-tech text-xs text-[#CBD5E1]">
+                    {profileData.expectedGraduation}
+                  </dd>
+                </div>
+              </div>
+              <div className="border-t border-[#132D52] pt-3">
+                <dt className="sr-only">Location</dt>
+                <dd className="inline-flex items-center gap-1.5 font-mono-tech text-xs text-[#CBD5E1]">
+                  <MapPin className="h-3.5 w-3.5 text-[#0D9488]" aria-hidden="true" />
+                  <span>{profileData.location}</span>
+                </dd>
+              </div>
+            </dl>
+
+            {/* Key Milestones & Technical Stack */}
+            <div className="mt-5 space-y-4 border-t border-[#132D52] pt-4">
+              <div>
+                <p className="font-mono-tech text-[11px] uppercase tracking-wider text-[#0D9488]">
+                  VERIFIED MILESTONES
+                </p>
+                <ul className="mt-2 space-y-1.5 text-xs text-[#CBD5E1]">
+                  <li>• 4 Industry Internships (Edu-versity, Symbionic, Skylume, RoboHatch)</li>
+                  <li>• Smart India Hackathon (SIH) 2025 — Nominated for Finals</li>
+                  <li>• THREX Hackathon — 6th Place Final Round (Team REX)</li>
+                  <li>• Technathon 2025 — Top 4 · AICTE IDEA Lab Workshop Support</li>
+                </ul>
+              </div>
+
+              <div>
+                <p className="font-mono-tech text-[11px] uppercase tracking-wider text-[#0D9488]">
+                  CORE STACK
+                </p>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {[
+                    "Python",
+                    "OpenCV / YOLO",
+                    "ESP32 / RPi",
+                    "SolidWorks",
+                    "Fusion 360",
+                    "ROS 2 / FEA",
+                  ].map((item) => (
+                    <span
+                      key={item}
+                      className="rounded border border-[#1E3A5F] bg-[#081426] px-2 py-0.5 font-mono-tech text-[11px] text-[#E2E8F0]"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
 
-          <dl className="mt-5 space-y-4 text-sm">
-            <div>
-              <dt className="font-mono-tech text-[11px] uppercase text-[#64748B]">
-                Degree Program
-              </dt>
-              <dd className="mt-0.5 font-heading text-base font-semibold text-[#FFFFFF]">
-                {profileData.degree}
-              </dd>
-            </div>
-            <div>
-              <dt className="font-mono-tech text-[11px] uppercase text-[#64748B]">
-                Institution
-              </dt>
-              <dd className="mt-0.5 text-[#CBD5E1]">
-                {profileData.institution}
-              </dd>
-            </div>
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <dt className="font-mono-tech text-[11px] uppercase text-[#64748B]">
-                  Cohort / Period
-                </dt>
-                <dd className="mt-0.5 font-mono-tech text-sm text-[#F0FDFA]">
-                  {profileData.educationPeriod}
-                </dd>
-              </div>
-              <div>
-                <dt className="font-mono-tech text-[11px] uppercase text-[#64748B]">
-                  Cumulative GPA
-                </dt>
-                <dd className="mt-0.5 font-mono-tech text-sm font-semibold text-[#0D9488]">
-                  {profileData.cgpa}
-                </dd>
-              </div>
-            </div>
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <dt className="font-mono-tech text-[11px] uppercase text-[#64748B]">
-                  Status
-                </dt>
-                <dd className="mt-0.5 text-xs text-[#CBD5E1]">
-                  {profileData.academicStatus}
-                </dd>
-              </div>
-              <div>
-                <dt className="font-mono-tech text-[11px] uppercase text-[#64748B]">
-                  Expected Graduation
-                </dt>
-                <dd className="mt-0.5 font-mono-tech text-xs text-[#CBD5E1]">
-                  {profileData.expectedGraduation}
-                </dd>
-              </div>
-            </div>
-            <div className="border-t border-[#132D52] pt-3">
-              <dt className="sr-only">Location</dt>
-              <dd className="inline-flex items-center gap-1.5 font-mono-tech text-xs text-[#CBD5E1]">
-                <MapPin className="h-3.5 w-3.5 text-[#0D9488]" aria-hidden="true" />
-                <span>{profileData.location}</span>
-              </dd>
-            </div>
-          </dl>
+          <div className="mt-6 grid grid-cols-2 gap-2.5 border-t border-[#132D52] pt-4">
+            <Link
+              href="/cv"
+              className="inline-flex items-center justify-center gap-1.5 rounded border border-[#0D9488] bg-[#0F766E] px-3 py-2 font-mono-tech text-xs font-semibold text-[#FFFFFF] transition-colors hover:bg-[#0D9488]"
+            >
+              <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>View CV</span>
+            </Link>
+            <a
+              href={withBasePath("/cv/Sam-Joseph-Engineering-CV.pdf")}
+              download="Sam-Joseph-Engineering-CV.pdf"
+              className="inline-flex items-center justify-center gap-1.5 rounded border border-[#1E3A5F] bg-[#081426] px-3 py-2 font-mono-tech text-xs font-semibold text-[#CBD5E1] transition-colors hover:border-[#0D9488] hover:text-[#FFFFFF]"
+            >
+              <Download className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Download PDF</span>
+            </a>
+          </div>
         </div>
 
         <div className="space-y-6 lg:col-span-7">
