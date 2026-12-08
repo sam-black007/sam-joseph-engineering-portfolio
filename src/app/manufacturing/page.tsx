@@ -170,6 +170,12 @@ const HARDWARE_GALLERY_ITEMS: MediaLightboxItem[] = [
       "REX Quadruped — Topology-optimized leg linkage CAD assembly in Fusion 360",
     category: "CAD & Mechanical",
   },
+  {
+    url: "/images/projects/topo-x5-fpv-frame/03-fusion-fea-stress.jpg",
+    caption:
+      "TOPO-X5 FPV Frame — Fusion 360 mapped FEA stress contours (LC3: 150N Crash M2 vs. LC1: 60N Thrust)",
+    category: "Testing & Results",
+  },
 ];
 
 const MANUFACTURING_VIDEOS = [
@@ -224,6 +230,11 @@ const MANUFACTURING_VIDEOS = [
 ];
 
 const GALLERY_DOSSIER_LINKS: { label: string; scope: string; href: string }[] = [
+  {
+    label: "TOPO-X5 FPV Frame",
+    scope: "Fusion 360 + MCP CAD & 186k-Elem FEA",
+    href: "/projects/topo-x5-fpv-frame",
+  },
   {
     label: "High-Speed UAV CFD/FEA",
     scope: "800 km/h SimScale CFD & 186k-Elem FEA",
