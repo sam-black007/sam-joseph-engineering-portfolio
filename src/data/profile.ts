@@ -86,7 +86,7 @@ export const profile: ProfileData = {
       summary:
         "Connecting physical hardware and ML models to responsive web consoles, WebSocket streams, and structured clinical or agricultural decision dashboards.",
       capabilities: [
-        "React 18, Next.js 14 & TypeScript",
+        "Next.js 16, React 19 & TypeScript",
         "WebSockets & AsyncWebServer",
         "Real-Time Sensor Visualization",
         "Privacy-First Local Desktop Tools",

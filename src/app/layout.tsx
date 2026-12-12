@@ -14,11 +14,31 @@ import { Footer } from "@/components/Footer";
 import { BackToTop } from "@/components/BackToTop";
 import { PageTransition } from "@/components/PageTransition";
 import { profile as profileData } from "@/data/profile";
+import { withBasePath } from "@/lib/assetPath";
+
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const SITE_ORIGIN = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://sam-black007.github.io"
+).replace(/\/$/, "");
+const METADATA_BASE_URL = `${SITE_ORIGIN}${BASE_PATH}`;
+const OG_IMAGE_URL = withBasePath("/images/og-banner.jpg");
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profileData.name,
+  jobTitle: "AI, Robotics & UAV Engineer",
+  description: profileData.heroSummary,
+  url: METADATA_BASE_URL,
+  sameAs: [profileData.githubUrl, profileData.linkedinUrl],
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: profileData.institution,
+  },
+};
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://sam-black007.github.io",
-  ),
+  metadataBase: new URL(METADATA_BASE_URL),
   title: {
     default: `${profileData.name} — ${profileData.headline}`,
     template: `%s | ${profileData.name}`,
@@ -42,7 +62,7 @@ export const metadata: Metadata = {
     siteName: `${profileData.name} Engineering Portfolio`,
     images: [
       {
-        url: "/images/og-banner.jpg",
+        url: OG_IMAGE_URL,
         width: 1200,
         height: 450,
         alt: "Sam Joseph — Design. Build. Innovate. Automate. Robotics, UAV & AI Portfolio",
@@ -51,7 +71,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    images: ["/images/og-banner.jpg"],
+    images: [OG_IMAGE_URL],
   },
 };
 
@@ -67,6 +87,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var t=localStorage.getItem('sj_portfolio_theme');var d=t?t==='dark':true;if(d)document.documentElement.classList.add('dark');}catch(e){document.documentElement.classList.add('dark');}})();`,
           }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
       </head>
       <body className="flex min-h-full flex-col bg-[#FFFFFF] text-[#0F172A] antialiased">

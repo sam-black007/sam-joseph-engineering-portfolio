@@ -23,18 +23,41 @@ export function RevealOnScroll({
       return () => window.cancelAnimationFrame(id);
     }
 
+    const reveal = () => {
+      setVisible(true);
+    };
+
+    const rect = el.getBoundingClientRect();
+    if (rect.top <= window.innerHeight + 120) {
+      const id = window.requestAnimationFrame(reveal);
+      return () => window.cancelAnimationFrame(id);
+    }
+
+    const fallbackTimer = window.setTimeout(() => {
+      reveal();
+      observer.disconnect();
+    }, 500);
+
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setVisible(true);
+        const entry = entries[0];
+        if (
+          entry?.isIntersecting ||
+          (entry && entry.boundingClientRect.top <= window.innerHeight + 120)
+        ) {
+          reveal();
+          window.clearTimeout(fallbackTimer);
           observer.disconnect();
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -32px 0px" }
+      { threshold: 0.01, rootMargin: "120px 0px" }
     );
 
     observer.observe(el);
-    return () => observer.disconnect();
+    return () => {
+      window.clearTimeout(fallbackTimer);
+      observer.disconnect();
+    };
   }, []);
 
   return (

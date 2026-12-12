@@ -12,6 +12,7 @@ const QUICK_LINKS = [
   { href: "/manufacturing", label: "Manufacturing" },
   { href: "/skills", label: "Skills" },
   { href: "/achievements", label: "Achievements" },
+  { href: "/cv", label: "CV" },
   { href: "/contact", label: "Contact" },
 ] as const;
 

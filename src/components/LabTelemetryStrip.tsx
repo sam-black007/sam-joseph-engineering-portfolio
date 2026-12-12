@@ -40,7 +40,7 @@ const TELEMETRY_ITEMS: TelemetryItem[] = [
     code: "SYS-05",
     label: "PROMETHEUS Arm",
     metric: "6-DOF · MoveIt! IKFast",
-    href: "/projects/prometheus-6dof-arm",
+    href: "/projects/prometheus-arm",
   },
   {
     code: "SYS-06",

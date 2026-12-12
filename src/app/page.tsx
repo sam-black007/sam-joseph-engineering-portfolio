@@ -1,56 +1,40 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Cpu, Download, FileText, Wrench } from "lucide-react";
+import { ArrowRight, Cpu, Download, FileText, Mail, Wrench } from "lucide-react";
 import { profile as profileData } from "@/data/profile";
 import { projects } from "@/data/projects";
 import { experiences as experienceEntries } from "@/data/experience";
 import { SectionHeader } from "@/components/SectionHeader";
 import { ProjectCard } from "@/components/ProjectCard";
-import { DomainBadge } from "@/components/DomainBadge";
 import { HeroTypewriter } from "@/components/HeroTypewriter";
 import { HardwareReelCard } from "@/components/HardwareReelCard";
 import { CommandSearchTrigger } from "@/components/CommandSearchTrigger";
 import { LabTelemetryStrip } from "@/components/LabTelemetryStrip";
 import { FlagshipMetricsStrip } from "@/components/FlagshipMetricsStrip";
-import { EngineeringWorkflowPipeline } from "@/components/EngineeringWorkflowPipeline";
+import { RoleFocusShowcase } from "@/components/RoleFocusShowcase";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { SpotlightCard } from "@/components/SpotlightCard";
-import { InteractiveTechRadar } from "@/components/InteractiveTechRadar";
 import { InteractiveArchitectureShowcase } from "@/components/InteractiveArchitectureShowcase";
 import { withBasePath } from "@/lib/assetPath";
 
-const DOMAIN_CATEGORY_MAP: Record<string, string> = {
-  "01 / AI & ML": "AI/ML",
-  "02 / ROBOTICS": "Robotics",
-  "03 / UAV & AERO": "UAV Engineering",
-  "04 / EMBEDDED": "Embedded Systems",
-  "05 / CAD & DFM": "Mechanical Design",
-};
-
-const MANUFACTURING_ROBOTICS_GALLERY = [
+const HARDWARE_REELS = [
   {
-    src: "/images/projects/rex-quadruped-robot/walking.gif",
-    tag: "ROBOTICS // 3D PRINTING",
-    title: "REX 12-DOF Quadruped Locomotion",
-    href: "/projects/rex-quadruped-robot",
+    src: "/videos/cargo-uav-demo.mp4",
+    tag: "UAV // SKYLUME VISIONS",
+    title: "Cargo-Transport Quadrotor Flight",
+    href: "/projects/cargo-transport-uav",
   },
   {
-    src: "/images/linkedin/arator_v1_side.jpg",
-    tag: "MECHATRONICS // FIELD ROVER",
-    title: "ARATOR 6WD & 4-DOF Planting Arm",
-    href: "/projects/arator-rover",
+    src: "/videos/intent-demo.mp4",
+    tag: "ASSISTIVE ROBOTICS // ESP-NOW",
+    title: "INTENT Gesture Wheelchair Test",
+    href: "/projects/intent-assistive-wheelchair",
   },
   {
-    src: "/images/linkedin/uav_800kmh_cad.jpg",
-    tag: "CAD / CFD / FEA",
-    title: "920 mm High-Speed UAV Airframe",
-    href: "/manufacturing",
-  },
-  {
-    src: "/images/linkedin/ros2_gazebo_lidar.jpg",
-    tag: "ROS 2 // GAZEBO LIDAR",
-    title: "Mobile Robot Teleop & LiDAR Scan",
-    href: "/manufacturing",
+    src: "/videos/smart-dustbin-test.mp4",
+    tag: "EMBEDDED + ML // ROBOHATCH",
+    title: "Dry/Wet Waste Segregation Bench",
+    href: "/projects/ai-ml-smart-dustbin",
   },
 ];
 
@@ -59,7 +43,7 @@ export default function HomePage() {
 
   return (
     <div>
-      {/* Hero Section */}
+      {/* 1 // Editorial Hero + Dossier Card */}
       <section className="relative overflow-hidden border-b border-[#1E3A5F] bg-[#070B14] text-[#FFFFFF]">
         <Image
           src={withBasePath("/images/hero-bg.jpg")}
@@ -79,58 +63,47 @@ export default function HomePage() {
         />
         <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
           <div className="grid items-stretch gap-10 lg:grid-cols-12 lg:gap-10">
-            <div className="space-y-6 lg:col-span-6">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center rounded border border-[#0D9488]/40 bg-[#0D9488]/15 px-2.5 py-0.5 font-mono-tech text-[11px] font-medium text-[#5EEAD4]">
-                  ROBOTICS · UAV · EMBEDDED · AI
-                </span>
-                <span className="inline-flex items-center rounded border border-[#334155] bg-[#0F172A]/80 px-2.5 py-0.5 font-mono-tech text-[11px] font-medium text-[#CBD5E1]">
-                  {profileData.educationPeriod}
-                </span>
-              </div>
+            <div className="flex flex-col justify-between space-y-6 lg:col-span-6">
+              <div className="space-y-5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center rounded border border-[#0D9488]/40 bg-[#0D9488]/15 px-2.5 py-0.5 font-mono-tech text-[11px] font-medium text-[#5EEAD4]">
+                    ROBOTICS · UAV · EMBEDDED · AI
+                  </span>
+                  <span className="inline-flex items-center rounded border border-[#334155] bg-[#0F172A]/80 px-2.5 py-0.5 font-mono-tech text-[11px] font-medium text-[#CBD5E1]">
+                    {profileData.educationPeriod}
+                  </span>
+                </div>
 
-              <div className="space-y-3">
-                <h1 className="font-heading text-3xl font-bold tracking-tight text-[#FFFFFF] sm:text-4xl lg:text-5xl">
-                  {profileData.name}
-                </h1>
-                <HeroTypewriter />
-                <p className="max-w-xl text-base leading-relaxed text-[#CBD5E1]">
-                  {profileData.heroSummary}
-                </p>
-              </div>
+                <div className="space-y-3">
+                  <h1 className="font-heading text-3xl font-bold tracking-tight text-[#FFFFFF] sm:text-4xl lg:text-5xl">
+                    {profileData.name}
+                  </h1>
+                  <HeroTypewriter />
+                  <p className="max-w-xl text-base leading-relaxed text-[#CBD5E1]">
+                    {profileData.heroSummary}
+                  </p>
+                </div>
 
-              <div className="flex flex-wrap gap-3 pt-1">
-                <Link
-                  href="/projects"
-                  className="inline-flex items-center gap-2 rounded border border-[#0D9488] bg-[#0F766E] px-5 py-2.5 text-sm font-semibold text-[#FFFFFF] transition-colors hover:bg-[#0D9488]"
-                >
-                  <span>Explore Case Studies</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link
-                  href="/manufacturing"
-                  className="inline-flex items-center gap-2 rounded border border-[#F59E0B]/60 bg-[#F59E0B]/15 px-5 py-2.5 text-sm font-semibold text-[#FDE68A] transition-colors hover:bg-[#F59E0B]/25"
-                >
-                  <Wrench className="h-4 w-4" aria-hidden="true" />
-                  <span>Manufacturing &amp; CAD</span>
-                </Link>
-                <Link
-                  href="/experience"
-                  className="inline-flex items-center gap-2 rounded border border-[#334155] bg-[#0B1F3A]/85 px-5 py-2.5 text-sm font-semibold text-[#F8FAFC] transition-colors hover:border-[#0D9488] hover:text-[#FFFFFF]"
-                >
-                  <span>Industry Experience</span>
-                </Link>
-                <Link
-                  href="/cv"
-                  className="inline-flex items-center gap-2 rounded border border-[#334155] bg-[#0B1F3A]/85 px-5 py-2.5 text-sm font-semibold text-[#F8FAFC] transition-colors hover:border-[#F59E0B] hover:text-[#FDE68A]"
-                >
-                  <FileText className="h-4 w-4" aria-hidden="true" />
-                  <span>View / Download CV</span>
-                </Link>
-              </div>
+                <div className="flex flex-wrap gap-3 pt-1">
+                  <Link
+                    href="/projects"
+                    className="inline-flex items-center gap-2 rounded border border-[#0D9488] bg-[#0F766E] px-5 py-2.5 text-sm font-semibold text-[#FFFFFF] transition-colors hover:bg-[#0D9488]"
+                  >
+                    <span>Explore Case Studies</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                  <Link
+                    href="/cv"
+                    className="inline-flex items-center gap-2 rounded border border-[#334155] bg-[#0B1F3A]/85 px-5 py-2.5 text-sm font-semibold text-[#F8FAFC] transition-colors hover:border-[#F59E0B] hover:text-[#FDE68A]"
+                  >
+                    <FileText className="h-4 w-4" aria-hidden="true" />
+                    <span>View / Download CV</span>
+                  </Link>
+                </div>
 
-              <div>
-                <CommandSearchTrigger />
+                <div>
+                  <CommandSearchTrigger />
+                </div>
               </div>
 
               {/* Telemetry Quick-Read Bar */}
@@ -231,91 +204,24 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* 2 // Telemetry Strip + Role-Filter Showcase */}
       <LabTelemetryStrip />
 
-      {/* 01 // Engineering Domains */}
-      <section className="border-b border-[#E2E8F0] bg-[#F8FAFC] py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeader
-            index="01 // CORE CAPABILITIES"
-            title="Six-Domain Engineering Matrix"
-            subtitle="Integrated execution across mechanical CAD, physical fabrication, embedded avionics, and applied AI."
-          />
-
-          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {profileData.engineeringDomains.map((domain) => {
-              const mappedCategory = DOMAIN_CATEGORY_MAP[domain.code];
-              const domainHref = mappedCategory
-                ? `/projects?category=${encodeURIComponent(mappedCategory)}`
-                : "/projects";
-
-              return (
-                <SpotlightCard
-                  key={domain.code}
-                  className="rounded border border-[#CBD5E1] border-t-2 border-t-transparent bg-[#FFFFFF] transition-all duration-150 hover:-translate-y-0.5 hover:border-[#0F766E] hover:border-t-[#0F766E] hover:shadow-md motion-reduce:transform-none motion-reduce:transition-none"
-                >
-                  <Link
-                    href={domainHref}
-                    className="group flex h-full flex-col justify-between p-5"
-                  >
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between">
-                        <span className="font-mono-tech text-xs font-semibold text-[#0F766E]">
-                          {domain.code}
-                        </span>
-                        <Cpu className="h-4 w-4 text-[#64748B] transition-colors group-hover:text-[#0F766E]" aria-hidden="true" />
-                      </div>
-                      <h3 className="font-heading text-lg font-semibold text-[#0B1F3A] group-hover:text-[#0F766E]">
-                        {domain.title}
-                      </h3>
-                      <p className="text-sm leading-relaxed text-[#475569]">
-                        {domain.summary}
-                      </p>
-                    </div>
-
-                    <div className="mt-4 space-y-3 border-t border-[#E2E8F0] pt-4">
-                      <div className="flex flex-wrap gap-1.5">
-                        {domain.capabilities.map((cap) => (
-                          <span
-                            key={cap}
-                            className="rounded border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-0.5 font-mono-tech text-[11px] text-[#0F172A]"
-                          >
-                            {cap}
-                          </span>
-                        ))}
-                      </div>
-                      <div className="flex items-center justify-between font-mono-tech text-[11px] font-medium text-[#0F766E]">
-                        <span>Filter {mappedCategory ?? "All"} Systems</span>
-                        <ArrowRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transform-none" />
-                      </div>
-                    </div>
-                  </Link>
-                </SpotlightCard>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 01.5 // Flagship Metrics & Execution Pipeline */}
-      <section className="bg-lab-grid border-b border-[#E2E8F0] bg-[#FFFFFF] py-16">
+      <section className="bg-lab-grid border-b border-[#E2E8F0] bg-[#F8FAFC] py-16">
         <div className="mx-auto max-w-7xl space-y-10 px-4 sm:px-6 lg:px-8">
           <SectionHeader
-            index="EXECUTION // HARDWARE-TO-AI PIPELINE"
-            title="From Parametric CAD to Field-Validated Autonomy"
-            subtitle="Interactive breakdown of how mechanical design, fabrication, embedded control, and edge-AI converge across every build."
+            index="01 // EXECUTION & ROLE LENS"
+            title="Flagship Metrics & Track-Focused Capabilities"
+            subtitle="Select an engineering track to inspect verified performance metrics, core stack, and matching flagship systems."
           />
           <FlagshipMetricsStrip />
-          <RevealOnScroll delayMs={80}>
-            <EngineeringWorkflowPipeline />
-          </RevealOnScroll>
-          <RevealOnScroll delayMs={140}>
-            <InteractiveTechRadar />
+          <RevealOnScroll delayMs={60}>
+            <RoleFocusShowcase />
           </RevealOnScroll>
         </div>
       </section>
 
-      {/* 02 // Featured Projects */}
+      {/* 3 // Selected Engineering Case Studies + Live Signal Architecture */}
       <section className="border-b border-[#E2E8F0] bg-[#FFFFFF] py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -347,215 +253,100 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 03 // Experience Summary Rail */}
+      {/* 4 // Experience Rail + Manufacturing & Hardware Reel */}
       <section className="border-b border-[#E2E8F0] bg-[#F8FAFC] py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <SectionHeader
-              index="03 // INDUSTRY & LAB EXPOSURE"
-              title="Engineering Experience"
-              subtitle="Hands-on R&D, drone prototyping, assistive hardware, and manufacturing exposure across four organizations."
-            />
-            <Link
-              href="/experience"
-              className="inline-flex shrink-0 items-center gap-1.5 font-mono-tech text-xs font-semibold text-[#0F766E] hover:text-[#115E59]"
-            >
-              <span>FULL TIMELINE</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
+        <div className="mx-auto max-w-7xl space-y-14 px-4 sm:px-6 lg:px-8">
+          {/* Experience Rail */}
+          <div>
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <SectionHeader
+                index="03 // INDUSTRY & HARDWARE VALIDATION"
+                title="Engineering Experience & Hardware Reels"
+                subtitle="Hands-on R&D, drone prototyping, assistive hardware, and bench-validated prototypes across four organizations."
+              />
+              <Link
+                href="/experience"
+                className="inline-flex shrink-0 items-center gap-1.5 font-mono-tech text-xs font-semibold text-[#0F766E] hover:text-[#115E59]"
+              >
+                <span>FULL TIMELINE</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+
+            <RevealOnScroll delayMs={60}>
+              <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {experienceEntries.map((entry, idx) => (
+                  <SpotlightCard
+                    key={entry.id}
+                    className="rounded border border-[#CBD5E1] border-t-2 border-t-transparent bg-[#FFFFFF] transition-all duration-150 hover:-translate-y-0.5 hover:border-[#0F766E] hover:border-t-[#0F766E] hover:shadow-md motion-reduce:transform-none motion-reduce:transition-none"
+                  >
+                    <Link
+                      href={`/experience#${entry.id}`}
+                      className="group flex h-full flex-col justify-between p-5"
+                    >
+                      <div className="space-y-2.5">
+                        <div className="flex items-center justify-between font-mono-tech text-[11px] text-[#0F766E]">
+                          <span>EXP // 0{idx + 1}</span>
+                          <span className="text-[#64748B]">{entry.period}</span>
+                        </div>
+                        <h3 className="font-heading text-base font-semibold text-[#0B1F3A] group-hover:text-[#0F766E]">
+                          {entry.organization}
+                        </h3>
+                        <p className="text-xs font-medium text-[#475569]">
+                          {entry.roles.map((r) => r.title).join(" · ")}
+                        </p>
+                      </div>
+
+                      <div className="mt-4 flex items-center justify-between border-t border-[#E2E8F0] pt-3 font-mono-tech text-[11px] text-[#64748B]">
+                        <span>
+                          {entry.projects.length}{" "}
+                          {entry.projects.length === 1 ? "Project" : "Projects"}
+                        </span>
+                        <ArrowRight className="h-3.5 w-3.5 text-[#0F766E]" />
+                      </div>
+                    </Link>
+                  </SpotlightCard>
+                ))}
+              </div>
+            </RevealOnScroll>
           </div>
 
-          <RevealOnScroll delayMs={60}>
-            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {experienceEntries.map((entry, idx) => (
-                <SpotlightCard
-                  key={entry.id}
-                  className="rounded border border-[#CBD5E1] border-t-2 border-t-transparent bg-[#FFFFFF] transition-all duration-150 hover:-translate-y-0.5 hover:border-[#0F766E] hover:border-t-[#0F766E] hover:shadow-md motion-reduce:transform-none motion-reduce:transition-none"
-                >
-                  <Link
-                    href={`/experience#${entry.id}`}
-                    className="group flex h-full flex-col justify-between p-5"
-                  >
-                    <div className="space-y-2.5">
-                      <div className="flex items-center justify-between font-mono-tech text-[11px] text-[#0F766E]">
-                        <span>EXP // 0{idx + 1}</span>
-                        <span className="text-[#64748B]">{entry.period}</span>
-                      </div>
-                      <h3 className="font-heading text-base font-semibold text-[#0B1F3A] group-hover:text-[#0F766E]">
-                        {entry.organization}
-                      </h3>
-                      <p className="text-xs font-medium text-[#475569]">
-                        {entry.roles.map((r) => r.title).join(" · ")}
-                      </p>
-                    </div>
+          {/* Hardware in Motion Reel */}
+          <div className="border-t border-[#E2E8F0] pt-12">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div>
+                <p className="font-mono-tech text-xs font-semibold uppercase tracking-widest text-[#0F766E]">
+                  HARDWARE IN MOTION // BENCH &amp; FLIGHT REELS
+                </p>
+                <h3 className="mt-1 font-heading text-2xl font-bold tracking-tight text-[#0B1F3A]">
+                  Physical Prototypes Under Test
+                </h3>
+              </div>
+              <Link
+                href="/manufacturing"
+                className="inline-flex shrink-0 items-center gap-1.5 font-mono-tech text-xs font-semibold text-[#0F766E] hover:underline"
+              >
+                <span>Manufacturing &amp; CAD Gallery</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
 
-                    <div className="mt-4 flex items-center justify-between border-t border-[#E2E8F0] pt-3 font-mono-tech text-[11px] text-[#64748B]">
-                      <span>
-                        {entry.projects.length}{" "}
-                        {entry.projects.length === 1 ? "Project" : "Projects"}
-                      </span>
-                      <ArrowRight className="h-3.5 w-3.5 text-[#0F766E]" />
-                    </div>
-                  </Link>
-                </SpotlightCard>
+            <div className="mt-8 grid gap-6 md:grid-cols-3">
+              {HARDWARE_REELS.map((reel) => (
+                <HardwareReelCard
+                  key={reel.src}
+                  src={reel.src}
+                  tag={reel.tag}
+                  title={reel.title}
+                  href={reel.href}
+                />
               ))}
             </div>
-          </RevealOnScroll>
-        </div>
-      </section>
-
-      {/* 04 // Manufacturing & Robotics Skills Showcase */}
-      <section className="border-b border-[#E2E8F0] bg-[#FFFFFF] py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-            <SectionHeader
-              index="04 // HANDS-ON FABRICATION & ROBOTICS"
-              title="Manufacturing & Robotics Capabilities"
-              subtitle="End-to-end physical realization from parametric CAD and additive manufacturing to multi-DOF robotic integration and simulation."
-            />
-            <Link
-              href="/manufacturing"
-              className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-semibold text-[#0F766E] hover:underline"
-            >
-              <span>Full Manufacturing Gallery</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          </div>
-
-          <div className="grid gap-6 lg:grid-cols-2">
-            {/* Manufacturing & CAD Card */}
-            <div className="rounded border border-[#CBD5E1] bg-[#F8FAFC] p-6">
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-mono-tech text-xs font-semibold uppercase tracking-wider text-[#0F766E]">
-                  CAD &amp; MANUFACTURING
-                </span>
-                <DomainBadge label="Hands-On + Shop-Floor Exposure" tone="teal" />
-              </div>
-              <h3 className="mt-2 font-heading text-lg font-semibold text-[#0B1F3A]">
-                Mechanical Design, 3D Printing &amp; Machining
-              </h3>
-              <ul className="mt-4 space-y-2 text-sm text-[#475569]">
-                <li className="flex items-start gap-2">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0F766E]" aria-hidden="true" />
-                  <span>
-                    <strong className="font-semibold text-[#0B1F3A]">Personally Operated:</strong>{" "}
-                    SolidWorks &amp; Fusion 360 parametric CAD, FDM 3D printing (STL prep &amp; tolerance tuning), mechatronic assembly, and component fit checks.
-                  </span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0F766E]" aria-hidden="true" />
-                  <span>
-                    <strong className="font-semibold text-[#0B1F3A]">Assisted / Observed Exposure:</strong>{" "}
-                    CNC milling, CNC routing, VMC machining, CO₂ laser cutting, and 3D scanning at Skylume Visions.
-                  </span>
-                </li>
-              </ul>
-            </div>
-
-            {/* Robotics & Embedded Control Card */}
-            <div className="rounded border border-[#CBD5E1] bg-[#F8FAFC] p-6">
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-mono-tech text-xs font-semibold uppercase tracking-wider text-[#0F766E]">
-                  ROBOTICS &amp; CONTROL
-                </span>
-                <DomainBadge label="Hardware + Simulation" tone="navy" />
-              </div>
-              <h3 className="mt-2 font-heading text-lg font-semibold text-[#0B1F3A]">
-                Kinematics, Embedded Actuation &amp; Simulation
-              </h3>
-              <ul className="mt-4 space-y-2 text-sm text-[#475569]">
-                <li className="flex items-start gap-2">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0F766E]" aria-hidden="true" />
-                  <span>
-                    <strong className="font-semibold text-[#0B1F3A]">Robotics Middleware &amp; Sim:</strong>{" "}
-                    ROS 1 Noetic, ROS 2 Humble/Jazzy, MoveIt! 1.1 (IKFast, OMPL, Pilz), Gazebo 11, OctoMap, and PyBullet physics simulation.
-                  </span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0F766E]" aria-hidden="true" />
-                  <span>
-                    <strong className="font-semibold text-[#0B1F3A]">Physical Platforms:</strong>{" "}
-                    12-DOF quadruped locomotion (REX), 6WD skid-steer &amp; 4-DOF arm (ARATOR), dual-ESP32 ESP-NOW wheelchair (INTENT), and 6-DOF arm architecture (PROMETHEUS).
-                  </span>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          {/* 4-Card Visual Proof Strip */}
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {MANUFACTURING_ROBOTICS_GALLERY.map((item) => (
-              <Link
-                key={item.title}
-                href={item.href}
-                className="group overflow-hidden rounded border border-[#CBD5E1] bg-[#FFFFFF] transition-colors hover:border-[#0F766E]"
-              >
-                <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[#E2E8F0] bg-[#081426]">
-                  <Image
-                    src={withBasePath(item.src)}
-                    alt={item.title}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    className="object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transform-none"
-                  />
-                </div>
-                <div className="p-3.5">
-                  <p className="font-mono-tech text-[10px] font-medium uppercase tracking-wider text-[#0F766E]">
-                    {item.tag}
-                  </p>
-                  <p className="mt-1 font-heading text-sm font-semibold text-[#0B1F3A] group-hover:text-[#0F766E]">
-                    {item.title}
-                  </p>
-                </div>
-              </Link>
-            ))}
           </div>
         </div>
       </section>
 
-      {/* 04.5 // Hardware in Motion — Bench & Field Reels */}
-      <section className="border-b border-[#E2E8F0] bg-[#FFFFFF] py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeader
-            index="HARDWARE IN MOTION // BENCH & FLIGHT REELS"
-            title="Physical Prototypes Under Test"
-            subtitle="Direct hardware validation clips from UAV flight sessions, gesture-controlled wheelchair safety runs, and embedded ML segregation tests."
-          />
-
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {[
-              {
-                src: "/videos/cargo-uav-demo.mp4",
-                tag: "UAV // SKYLUME VISIONS",
-                title: "Cargo-Transport Quadrotor Flight",
-                href: "/projects/cargo-transport-uav",
-              },
-              {
-                src: "/videos/intent-demo.mp4",
-                tag: "ASSISTIVE ROBOTICS // ESP-NOW",
-                title: "INTENT Gesture Wheelchair Test",
-                href: "/projects/intent-assistive-wheelchair",
-              },
-              {
-                src: "/videos/smart-dustbin-test.mp4",
-                tag: "EMBEDDED + ML // ROBOHATCH",
-                title: "Dry/Wet Waste Segregation Bench",
-                href: "/projects/ai-ml-smart-dustbin",
-              },
-            ].map((reel) => (
-              <HardwareReelCard
-                key={reel.src}
-                src={reel.src}
-                tag={reel.tag}
-                title={reel.title}
-                href={reel.href}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 05 // Manufacturing & Research CTA */}
+      {/* 5 // Bottom CTA: Manufacturing & Prototyping + Engineering CV, Skills & Contact */}
       <section className="bg-[#FFFFFF] py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <RevealOnScroll delayMs={60}>
@@ -568,7 +359,7 @@ export default function HomePage() {
                       <span>PHYSICAL REALIZATION</span>
                     </div>
                     <h2 className="font-heading text-2xl font-semibold text-[#FFFFFF]">
-                      Manufacturing &amp; Prototyping Pipeline
+                      Manufacturing &amp; Prototyping
                     </h2>
                     <p className="text-sm leading-relaxed text-[#CBD5E1]">
                       From SolidWorks and Fusion 360 CAD to FDM 3D printing,
@@ -593,15 +384,15 @@ export default function HomePage() {
                   <div className="space-y-3">
                     <div className="inline-flex items-center gap-2 font-mono-tech text-xs text-[#0F766E]">
                       <FileText className="h-4 w-4" aria-hidden="true" />
-                      <span>ENGINEER DOSSIER // CREDENTIALS &amp; STACK</span>
+                      <span>ENGINEER DOSSIER // CREDENTIALS &amp; CONTACT</span>
                     </div>
                     <h2 className="font-heading text-2xl font-semibold text-[#0B1F3A]">
-                      Engineering CV &amp; Verified Skills
+                      Engineering CV, Skills &amp; Contact
                     </h2>
                     <p className="text-sm leading-relaxed text-[#475569]">
-                      Full curriculum vitae, academic credentials, and a
-                      10-domain technical skills matrix covering robotics, UAV
-                      systems, embedded firmware, CAD/FEA, and edge AI.
+                      Full curriculum vitae, 10-domain technical skills matrix
+                      covering robotics, UAV systems, embedded firmware, and
+                      direct contact for R&amp;D internships or collaborations.
                     </p>
                   </div>
                   <div className="mt-6 flex flex-wrap gap-3">
@@ -617,7 +408,14 @@ export default function HomePage() {
                       className="inline-flex items-center gap-2 rounded border border-[#CBD5E1] bg-[#FFFFFF] px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition-colors hover:border-[#0F766E] hover:text-[#0F766E]"
                     >
                       <Cpu className="h-4 w-4" aria-hidden="true" />
-                      <span>Explore Skills Matrix</span>
+                      <span>Skills Matrix</span>
+                    </Link>
+                    <Link
+                      href="/contact"
+                      className="inline-flex items-center gap-2 rounded border border-[#CBD5E1] bg-[#FFFFFF] px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition-colors hover:border-[#0F766E] hover:text-[#0F766E]"
+                    >
+                      <Mail className="h-4 w-4" aria-hidden="true" />
+                      <span>Contact</span>
                     </Link>
                   </div>
                 </div>
