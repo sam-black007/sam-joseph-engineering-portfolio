@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Download, ExternalLink, Mail, MapPin, Phone } from "lucide-react";
-import { SectionHeader } from "@/components/SectionHeader";
 import { withBasePath } from "@/lib/assetPath";
 
 export const metadata: Metadata = {
@@ -18,11 +17,17 @@ export default function CvPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       <div className="flex flex-col gap-6 border-b border-[#E2E8F0] pb-8 lg:flex-row lg:items-end lg:justify-between">
-        <SectionHeader
-          index="CURRICULUM VITAE // ENGINEERING CV"
-          title="Sam Joseph Thimothy — Engineering CV"
-          subtitle="B.E. Computer Science, Artificial Intelligence & Robotics (2024–2028) · UAV engineering, mechanical CAD, manufacturing, embedded systems, and applied AI."
-        />
+        <div className="space-y-2">
+          <p className="font-mono-tech text-xs font-medium uppercase tracking-widest text-[#0F766E]">
+            CURRICULUM VITAE // ENGINEERING CV
+          </p>
+          <h1 className="text-2xl font-semibold tracking-tight text-[#0B1F3A] sm:text-3xl">
+            Sam Joseph Thimothy — Engineering CV
+          </h1>
+          <p className="max-w-3xl text-base leading-relaxed text-[#475569]">
+            B.E. Computer Science, Artificial Intelligence &amp; Robotics (2024–2028) · UAV engineering, mechanical CAD, manufacturing, embedded systems, and applied AI.
+          </p>
+        </div>
 
         <div className="flex flex-wrap gap-3">
           <a

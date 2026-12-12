@@ -21,7 +21,7 @@ import { projects } from "@/data/projects";
 import { DomainBadge } from "@/components/DomainBadge";
 import { ProjectArchitectureDiagram } from "@/components/ProjectArchitectureDiagram";
 import { MediaLightboxViewer, type MediaLightboxItem } from "@/components/MediaLightboxViewer";
-import { StlModelViewer } from "@/components/StlModelViewer";
+import { DynamicStlViewer } from "@/components/DynamicStlViewer";
 import { DossierIndex } from "@/components/DossierIndex";
 import { GitHubRepoBadge } from "@/components/GitHubRepoBadge";
 import { PrintDossierButton } from "@/components/PrintDossierButton";
@@ -403,7 +403,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             </div>
 
             {project.stlModel ? (
-              <StlModelViewer
+              <DynamicStlViewer
                 url={project.stlModel.url}
                 label={project.stlModel.label}
                 repoPath={project.stlModel.repoPath}

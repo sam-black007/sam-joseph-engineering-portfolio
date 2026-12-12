@@ -50,7 +50,7 @@ export function HardwareReelCard({
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="none"
           className="aspect-video w-full object-contain"
         />
       </div>

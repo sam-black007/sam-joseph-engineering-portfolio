@@ -1,6 +1,7 @@
 "use client";
 
 import { Search } from "lucide-react";
+import { projects } from "@/data/projects";
 
 export function CommandSearchTrigger() {
   const openPalette = () => {
@@ -16,7 +17,7 @@ export function CommandSearchTrigger() {
     >
       <span className="flex items-center gap-2.5 text-xs text-[#475569] group-hover:text-[#0B1F3A]">
         <Search className="h-3.5 w-3.5 text-[#0F766E]" aria-hidden="true" />
-        <span>Search 14 systems, CAD, stack...</span>
+        <span>Search {projects.length} systems, CAD, stack...</span>
       </span>
       <kbd className="rounded border border-[#CBD5E1] bg-[#FFFFFF] px-1.5 py-0.5 font-mono-tech text-[10px] font-medium text-[#475569] shadow-2xs">
         Ctrl+K

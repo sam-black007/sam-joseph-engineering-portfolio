@@ -241,6 +241,11 @@ html.dark [class*="bg-[#0B1F3A]"] [class*="text-[#FFFFFF]"] {
   color: #ffffff !important;
 }
 
+html.dark [role="tab"][aria-selected="false"] > span:nth-child(2) {
+  background-color: #272b36 !important;
+  color: #e2e8f0 !important;
+}
+
 @media print {
   @page {
     size: A4;

@@ -21,14 +21,23 @@ import { CommandPalette } from "@/components/CommandPalette";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
-const NAV_LINKS = [
-  { href: "/about", label: "About", icon: User },
-  { href: "/experience", label: "Experience", icon: Briefcase },
+const DESKTOP_NAV_LINKS = [
   { href: "/projects", label: "Projects", icon: FolderKanban },
+  { href: "/experience", label: "Experience", icon: Briefcase },
+  { href: "/manufacturing", label: "Manufacturing", icon: Factory },
+  { href: "/skills", label: "Skills", icon: Cpu },
+  { href: "/about", label: "About", icon: User },
+  { href: "/cv", label: "CV", icon: FileText },
+] as const;
+
+const MOBILE_NAV_LINKS = [
+  { href: "/projects", label: "Projects", icon: FolderKanban },
+  { href: "/experience", label: "Experience", icon: Briefcase },
   { href: "/ai-robotics", label: "AI & Robotics", icon: Bot },
   { href: "/manufacturing", label: "Manufacturing", icon: Factory },
   { href: "/skills", label: "Skills", icon: Cpu },
   { href: "/achievements", label: "Achievements", icon: Award },
+  { href: "/about", label: "About", icon: User },
   { href: "/cv", label: "CV", icon: FileText },
   { href: "/contact", label: "Contact", icon: Mail },
 ] as const;
@@ -79,7 +88,7 @@ export function Navbar() {
         <div className="hidden items-center gap-1.5 lg:flex xl:gap-2">
           <nav aria-label="Primary navigation">
             <ul className="flex items-center gap-0.5 xl:gap-1">
-              {NAV_LINKS.map((item) => {
+              {DESKTOP_NAV_LINKS.map((item) => {
                 const active = isActive(item.href);
                 const Icon = item.icon;
                 return (
@@ -117,6 +126,14 @@ export function Navbar() {
             </ul>
           </nav>
 
+          <Link
+            href="/contact"
+            aria-current={isActive("/contact") ? "page" : undefined}
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-md bg-[#0F766E] px-3 py-1.5 text-xs font-semibold text-[#FFFFFF] shadow-xs transition-colors hover:bg-[#115E59] xl:text-[13px]"
+          >
+            <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>Contact</span>
+          </Link>
           <button
             type="button"
             onClick={() => setPaletteOpen(true)}
@@ -160,7 +177,7 @@ export function Navbar() {
         >
           <nav aria-label="Mobile navigation">
             <ul className="space-y-1">
-              {NAV_LINKS.map((item) => {
+              {MOBILE_NAV_LINKS.map((item) => {
                 const active = isActive(item.href);
                 const Icon = item.icon;
                 return (

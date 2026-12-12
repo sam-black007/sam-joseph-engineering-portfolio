@@ -14,7 +14,7 @@ export default function SkillsPage() {
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
       <div className="border-b border-[#E2E8F0] pb-10">
         <p className="font-mono-tech text-xs font-medium uppercase tracking-widest text-[#0F766E]">
-          CAPABILITIES // 10-DOMAIN ENGINEERING MATRIX
+          CAPABILITIES // 17-DOMAIN ENGINEERING MATRIX
         </p>
         <h1 className="mt-2 font-heading text-3xl font-bold tracking-tight text-[#0B1F3A] sm:text-4xl">
           Technical Skills &amp; Engineering Stack
