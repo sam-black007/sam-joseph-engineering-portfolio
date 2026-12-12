@@ -24,9 +24,10 @@ const SKILL_DOMAINS: SkillDomain[] = [
       "Supervised classification/regression pipelines, probability calibration, SHAP explainability, and industrial predictive maintenance modeling.",
     tools: [
       "Python",
-      "Scikit-Learn",
-      "XGBoost / LightGBM",
+      "YOLO (Object Detection)",
       "TensorFlow / Keras",
+      "EfficientNetV2-S",
+      "Scikit-Learn & XGBoost",
       "SHAP Explainability",
       "Pandas & NumPy",
     ],
@@ -45,10 +46,10 @@ const SKILL_DOMAINS: SkillDomain[] = [
     tools: [
       "ROS2 Humble (Docker)",
       "ROS 1 Noetic & MoveIt",
+      "PyBullet & Gazebo",
       "URDF / Xacro",
-      "Gazebo Simulation",
       "IKFast / OMPL / Pilz",
-      "Inverse Kinematics",
+      "Inverse Kinematics & SLAM",
     ],
     proofLinks: [
       { label: "REX Quadruped", href: "/projects/rex-quadruped-robot" },
@@ -65,10 +66,11 @@ const SKILL_DOMAINS: SkillDomain[] = [
       "Cargo-transport quadrotor structural design, multirotor airframe integration, component fit checks, and LiDAR platform assembly support.",
     tools: [
       "Multirotor Airframe CAD",
+      "Flight Controller Integration",
+      "LiDAR Payload Integration",
+      "Propeller Guard & Impact Design",
       "Payload & Center-of-Gravity Layout",
-      "Propulsion & Frame Assembly",
       "Pre-Flight Fit Verification",
-      "Turbofan RUL Modeling",
     ],
     proofLinks: [
       { label: "Cargo-Transport UAV", href: "/projects/cargo-transport-uav" },
@@ -211,13 +213,65 @@ const SKILL_DOMAINS: SkillDomain[] = [
       { label: "Case Studies", href: "/projects" },
     ],
   },
+  {
+    code: "SK-11",
+    group: "robotics-uav",
+    title: "Computational Simulation, FEA & CFD",
+    exposure: "Gmsh, scikit-fem & SimScale",
+    summary:
+      "3D tetrahedral structural FEA (~186,000 elements), high-subsonic aerodynamic CFD, rotor downwash modeling, and CAD-to-FEA design loops.",
+    tools: [
+      "Gmsh (3D Tetrahedral Meshing)",
+      "scikit-fem (Linear Elastic FEA)",
+      "SimScale CFD & FEA",
+      "Fusion 360 Simulation",
+      "Von Mises Stress & Strain Mapping",
+      "MATLAB / Simulink",
+    ],
+    proofLinks: [
+      { label: "TOPO-X5 FPV Frame", href: "/projects/topo-x5-fpv-frame" },
+      { label: "High-Speed UAV CFD/FEA", href: "/projects/high-speed-uav-cfd-fea" },
+    ],
+  },
+  {
+    code: "SK-12",
+    group: "ai-software",
+    title: "AI-Assisted CAD & MCP Automation",
+    exposure: "Parametric Automation & Agentic Workflows",
+    summary:
+      "Connecting LLMs and Model Context Protocol (MCP) with Fusion 360 and Python FEA solvers for rapid iterative structural optimization.",
+    tools: [
+      "Google Antigravity",
+      "Model Context Protocol (MCP)",
+      "Fusion 360 Python API",
+      "Automated FEA Post-Processing",
+      "Matplotlib Engineering Plots",
+      "Go Programming",
+    ],
+    proofLinks: [
+      { label: "TOPO-X5 FPV Frame", href: "/projects/topo-x5-fpv-frame" },
+      { label: "Curriculum Vitae", href: "/cv" },
+    ],
+  },
 ];
 
 const TABS: TechnicalTabItem[] = [
-  { id: "all", label: "All 10 Domains", count: SKILL_DOMAINS.length },
-  { id: "robotics-uav", label: "Robotics, UAV & Validation", count: 3 },
-  { id: "hardware-mfg", label: "CAD, Electronics & Mfg", count: 4 },
-  { id: "ai-software", label: "AI, Vision & Embedded", count: 3 },
+  { id: "all", label: `All ${SKILL_DOMAINS.length} Domains`, count: SKILL_DOMAINS.length },
+  {
+    id: "robotics-uav",
+    label: "Robotics, UAV & Simulation",
+    count: SKILL_DOMAINS.filter((d) => d.group === "robotics-uav").length,
+  },
+  {
+    id: "hardware-mfg",
+    label: "CAD, Electronics & Mfg",
+    count: SKILL_DOMAINS.filter((d) => d.group === "hardware-mfg").length,
+  },
+  {
+    id: "ai-software",
+    label: "AI, Vision & Embedded",
+    count: SKILL_DOMAINS.filter((d) => d.group === "ai-software").length,
+  },
 ];
 
 export function SkillsMatrix() {
@@ -234,7 +288,7 @@ export function SkillsMatrix() {
             {visible.map((domain) => (
               <article
                 key={domain.code}
-                className="flex flex-col justify-between rounded border border-[#CBD5E1] bg-[#FFFFFF] p-6"
+                className="flex flex-col justify-between rounded border border-[#CBD5E1] bg-[#FFFFFF] p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0F766E] hover:shadow-md"
               >
                 <div className="space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] pb-3">

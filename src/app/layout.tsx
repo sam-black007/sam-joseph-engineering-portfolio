@@ -12,6 +12,7 @@ import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { BackToTop } from "@/components/BackToTop";
+import { PageTransition } from "@/components/PageTransition";
 import { profile as profileData } from "@/data/profile";
 
 export const metadata: Metadata = {
@@ -74,7 +75,7 @@ export default function RootLayout({
         </a>
         <Navbar />
         <main id="main-content" className="flex-1">
-          {children}
+          <PageTransition>{children}</PageTransition>
         </main>
         <Footer />
         <BackToTop />
