@@ -16,7 +16,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/ai-robotics",
     "/manufacturing",
     "/skills",
-    "/research",
     "/achievements",
     "/contact",
   ].map((route) => ({

@@ -53,7 +53,7 @@ export function TechnicalTabs({
               aria-selected={active}
               data-checked={active ? "true" : "false"}
               onClick={() => handleSelect(tab.id)}
-              className={`inline-flex min-h-[44px] items-center gap-2 rounded px-3.5 py-2 font-mono-tech text-xs font-medium transition-colors duration-150 motion-reduce:transition-none sm:min-h-[36px] ${
+              className={`inline-flex min-h-[44px] items-center gap-2 rounded px-3.5 py-2 font-mono-tech text-xs font-medium transition-all duration-200 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100 sm:min-h-[36px] ${
                 active
                   ? "border border-[#0B1F3A] bg-[#0B1F3A] text-[#FFFFFF] shadow-xs"
                   : "border border-transparent text-[#475569] hover:bg-[#FFFFFF] hover:text-[#0B1F3A]"
@@ -76,7 +76,11 @@ export function TechnicalTabs({
         })}
       </div>
 
-      {children ? <div>{children(activeId)}</div> : null}
+      {children ? (
+        <div key={activeId} className="tab-panel-enter">
+          {children(activeId)}
+        </div>
+      ) : null}
     </div>
   );
 }

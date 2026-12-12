@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Cpu, Download, FileText, Layers, Microscope, Wrench } from "lucide-react";
+import { ArrowRight, Cpu, Download, FileText, Wrench } from "lucide-react";
 import { profile as profileData } from "@/data/profile";
 import { projects } from "@/data/projects";
 import { experiences as experienceEntries } from "@/data/experience";
@@ -592,31 +592,32 @@ export default function HomePage() {
                 <div className="flex h-full flex-col justify-between p-7">
                   <div className="space-y-3">
                     <div className="inline-flex items-center gap-2 font-mono-tech text-xs text-[#0F766E]">
-                      <Microscope className="h-4 w-4" aria-hidden="true" />
-                      <span>FUTURE RESEARCH DIRECTIONS</span>
+                      <FileText className="h-4 w-4" aria-hidden="true" />
+                      <span>ENGINEER DOSSIER // CREDENTIALS &amp; STACK</span>
                     </div>
                     <h2 className="font-heading text-2xl font-semibold text-[#0B1F3A]">
-                      Research Proposals &amp; Lab Collaboration
+                      Engineering CV &amp; Verified Skills
                     </h2>
                     <p className="text-sm leading-relaxed text-[#475569]">
-                      Five structured research dossiers spanning embodied robotics,
-                      agricultural UAVs, adaptive EMG prosthetics, and edge-AI
-                      autonomy—prepared for faculty and R&amp;D lab collaboration.
+                      Full curriculum vitae, academic credentials, and a
+                      10-domain technical skills matrix covering robotics, UAV
+                      systems, embedded firmware, CAD/FEA, and edge AI.
                     </p>
                   </div>
                   <div className="mt-6 flex flex-wrap gap-3">
                     <Link
-                      href="/research"
+                      href="/cv"
                       className="inline-flex items-center gap-2 rounded border border-[#0B1F3A] bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-[#FFFFFF] transition-colors hover:bg-[#132D52]"
                     >
-                      <Layers className="h-4 w-4" />
-                      <span>View Research Dossiers</span>
+                      <FileText className="h-4 w-4" aria-hidden="true" />
+                      <span>View Engineering CV</span>
                     </Link>
                     <Link
-                      href="/contact"
+                      href="/skills"
                       className="inline-flex items-center gap-2 rounded border border-[#CBD5E1] bg-[#FFFFFF] px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition-colors hover:border-[#0F766E] hover:text-[#0F766E]"
                     >
-                      <span>Collaborate</span>
+                      <Cpu className="h-4 w-4" aria-hidden="true" />
+                      <span>Explore Skills Matrix</span>
                     </Link>
                   </div>
                 </div>

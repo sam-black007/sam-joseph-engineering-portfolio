@@ -11,7 +11,6 @@ const QUICK_LINKS = [
   { href: "/ai-robotics", label: "AI & Robotics" },
   { href: "/manufacturing", label: "Manufacturing" },
   { href: "/skills", label: "Skills" },
-  { href: "/research", label: "R&D Ideas" },
   { href: "/achievements", label: "Achievements" },
   { href: "/contact", label: "Contact" },
 ] as const;

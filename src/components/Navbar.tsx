@@ -3,22 +3,34 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Search, X } from "lucide-react";
+import {
+  Award,
+  Bot,
+  Briefcase,
+  Cpu,
+  Factory,
+  FileText,
+  FolderKanban,
+  Mail,
+  Menu,
+  Search,
+  User,
+  X,
+} from "lucide-react";
 import { CommandPalette } from "@/components/CommandPalette";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 const NAV_LINKS = [
-  { href: "/about", label: "About" },
-  { href: "/experience", label: "Experience" },
-  { href: "/projects", label: "Projects" },
-  { href: "/ai-robotics", label: "AI & Robotics" },
-  { href: "/manufacturing", label: "Manufacturing" },
-  { href: "/skills", label: "Skills" },
-  { href: "/research", label: "R&D Ideas" },
-  { href: "/achievements", label: "Achievements" },
-  { href: "/cv", label: "CV" },
-  { href: "/contact", label: "Contact" },
+  { href: "/about", label: "About", icon: User },
+  { href: "/experience", label: "Experience", icon: Briefcase },
+  { href: "/projects", label: "Projects", icon: FolderKanban },
+  { href: "/ai-robotics", label: "AI & Robotics", icon: Bot },
+  { href: "/manufacturing", label: "Manufacturing", icon: Factory },
+  { href: "/skills", label: "Skills", icon: Cpu },
+  { href: "/achievements", label: "Achievements", icon: Award },
+  { href: "/cv", label: "CV", icon: FileText },
+  { href: "/contact", label: "Contact", icon: Mail },
 ] as const;
 
 export function Navbar() {
@@ -53,8 +65,11 @@ export function Navbar() {
       <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="inline-flex items-center gap-2.5 text-[#0B1F3A] transition-colors hover:text-[#0F766E]"
+          className="group inline-flex items-center gap-2.5 text-[#0B1F3A] transition-all duration-200 hover:text-[#0F766E]"
         >
+          <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#CBD5E1] bg-[#F0FDFA] text-[#0F766E] transition-all duration-200 group-hover:border-[#0F766E]/50 group-hover:bg-[#0F766E] group-hover:text-[#FFFFFF]">
+            <Cpu className="h-4 w-4" aria-hidden="true" />
+          </span>
           <span className="font-heading text-base font-bold tracking-tight sm:text-lg">
             SAM JOSEPH THIMOTHY
           </span>
@@ -65,18 +80,35 @@ export function Navbar() {
             <ul className="flex items-center gap-0.5 xl:gap-1">
               {NAV_LINKS.map((item) => {
                 const active = isActive(item.href);
+                const Icon = item.icon;
                 return (
                   <li key={item.href}>
                     <Link
                       href={item.href}
                       aria-current={active ? "page" : undefined}
-                      className={`whitespace-nowrap rounded px-2 py-2 text-xs font-medium transition-colors xl:px-3 xl:text-sm ${
+                      className={`group relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-2 py-2 text-xs font-medium transition-all duration-200 xl:px-2.5 xl:text-sm ${
                         active
-                          ? "bg-[#F0FDFA] text-[#0F766E]"
+                          ? "bg-[#F0FDFA] text-[#0F766E] shadow-xs"
                           : "text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0B1F3A]"
                       }`}
                     >
-                      {item.label}
+                      <Icon
+                        className={`h-3.5 w-3.5 shrink-0 transition-colors duration-200 ${
+                          active
+                            ? "text-[#0F766E]"
+                            : "text-[#64748B] group-hover:text-[#0F766E]"
+                        }`}
+                        aria-hidden="true"
+                      />
+                      <span>{item.label}</span>
+                      <span
+                        aria-hidden="true"
+                        className={`pointer-events-none absolute inset-x-2 -bottom-0.5 h-0.5 rounded-full bg-[#0F766E] transition-all duration-200 ${
+                          active
+                            ? "scale-x-100 opacity-100"
+                            : "scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-60"
+                        }`}
+                      />
                     </Link>
                   </li>
                 );
@@ -129,19 +161,26 @@ export function Navbar() {
             <ul className="space-y-1">
               {NAV_LINKS.map((item) => {
                 const active = isActive(item.href);
+                const Icon = item.icon;
                 return (
                   <li key={item.href}>
                     <Link
                       href={item.href}
                       aria-current={active ? "page" : undefined}
                       onClick={() => setMobileOpen(false)}
-                      className={`flex min-h-[44px] items-center rounded border px-3 py-2.5 text-sm font-medium transition-colors ${
+                      className={`flex min-h-[44px] items-center gap-2.5 rounded-md border px-3 py-2.5 text-sm font-medium transition-all duration-200 ${
                         active
                           ? "border-[#0F766E]/30 bg-[#F0FDFA] text-[#0F766E]"
                           : "border-transparent text-[#0F172A] hover:border-[#E2E8F0] hover:bg-[#F8FAFC]"
                       }`}
                     >
-                      {item.label}
+                      <Icon
+                        className={`h-4 w-4 shrink-0 transition-colors duration-200 ${
+                          active ? "text-[#0F766E]" : "text-[#64748B]"
+                        }`}
+                        aria-hidden="true"
+                      />
+                      <span>{item.label}</span>
                     </Link>
                   </li>
                 );

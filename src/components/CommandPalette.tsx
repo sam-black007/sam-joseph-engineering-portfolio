@@ -2,10 +2,9 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Compass, Cpu, FlaskConical, Search, Wrench, X } from "lucide-react";
+import { ArrowRight, Compass, Cpu, Search, Wrench, X } from "lucide-react";
 import { projects } from "@/data/projects";
 import { manufacturingStages } from "@/data/manufacturing";
-import { researchDirections } from "@/data/research";
 
 export interface CommandPaletteProps {
   open?: boolean;
@@ -16,7 +15,7 @@ interface PaletteEntry {
   id: string;
   title: string;
   subtitle: string;
-  group: "Pages" | "Projects" | "Manufacturing" | "Research";
+  group: "Pages" | "Projects" | "Manufacturing";
   href: string;
   keywords: string;
 }
@@ -77,14 +76,6 @@ const PAGE_ENTRIES: PaletteEntry[] = [
     group: "Pages",
     href: "/skills",
     keywords: "skills solidworks fusion ros2 esp32 python c++",
-  },
-  {
-    id: "page-research",
-    title: "Research",
-    subtitle: "Edge-AI UAVs, sim-to-real & precision agriculture",
-    group: "Pages",
-    href: "/research",
-    keywords: "research directions edge ai sim to real",
   },
   {
     id: "page-achievements",
@@ -155,18 +146,7 @@ export function CommandPalette({ open: controlledOpen, onOpenChange }: CommandPa
         .toLowerCase(),
     }));
 
-    const researchEntries: PaletteEntry[] = researchDirections.map((dir) => ({
-      id: `res-${dir.code}`,
-      title: `${dir.code}: ${dir.title}`,
-      subtitle: dir.problem,
-      group: "Research",
-      href: "/research",
-      keywords: [dir.code, dir.title, dir.problem, ...dir.hardware, ...dir.aiComponents]
-        .join(" ")
-        .toLowerCase(),
-    }));
-
-    return [...PAGE_ENTRIES, ...projectEntries, ...mfgEntries, ...researchEntries];
+    return [...PAGE_ENTRIES, ...projectEntries, ...mfgEntries];
   }, []);
 
   const filteredEntries = useMemo(() => {
@@ -271,8 +251,6 @@ export function CommandPalette({ open: controlledOpen, onOpenChange }: CommandPa
         return <Cpu className="h-4 w-4 text-[#0F766E]" />;
       case "Manufacturing":
         return <Wrench className="h-4 w-4 text-[#0F766E]" />;
-      case "Research":
-        return <FlaskConical className="h-4 w-4 text-[#0F766E]" />;
     }
   };
 
@@ -304,7 +282,7 @@ export function CommandPalette({ open: controlledOpen, onOpenChange }: CommandPa
               setSelectedIndex(0);
             }}
             onKeyDown={handleInputKeyDown}
-            placeholder="Search pages, projects, tech stack, manufacturing, research..."
+            placeholder="Search pages, projects, tech stack, manufacturing..."
             aria-label="Search navigation and engineering catalog"
             className="w-full bg-transparent text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none"
           />
