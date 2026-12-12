@@ -15,7 +15,7 @@ const NAV_LINKS = [
   { href: "/ai-robotics", label: "AI & Robotics" },
   { href: "/manufacturing", label: "Manufacturing" },
   { href: "/skills", label: "Skills" },
-  { href: "/research", label: "Research" },
+  { href: "/research", label: "R&D Ideas" },
   { href: "/achievements", label: "Achievements" },
   { href: "/cv", label: "CV" },
   { href: "/contact", label: "Contact" },

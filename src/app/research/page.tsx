@@ -5,9 +5,9 @@ import { researchDirections } from "@/data/research";
 import { DomainBadge } from "@/components/DomainBadge";
 
 export const metadata: Metadata = {
-  title: "Research",
+  title: "Proposed R&D Topics",
   description:
-    "Five structured future research proposal dossiers in embodied robotics, agricultural UAVs, adaptive prosthetics, and edge-AI autonomy.",
+    "Five proposed undergraduate R&D exploration topics in embodied robotics, agricultural UAVs, adaptive prosthetics, and edge-AI autonomy (future study only, no published papers claimed).",
 };
 
 export default function ResearchPage() {
@@ -16,15 +16,15 @@ export default function ResearchPage() {
       {/* Header */}
       <div className="border-b border-[#E2E8F0] pb-10">
         <p className="font-mono-tech text-xs font-medium uppercase tracking-widest text-[#0F766E]">
-          PROPOSALS // FUTURE RESEARCH DIRECTIONS
+          PROPOSALS // FUTURE R&amp;D EXPLORATION TOPICS
         </p>
         <h1 className="mt-2 font-heading text-3xl font-bold tracking-tight text-[#0B1F3A] sm:text-4xl">
-          Research Proposal Dossiers
+          Proposed R&amp;D Topics (Future Study)
         </h1>
         <p className="mt-3 max-w-3xl text-base leading-relaxed text-[#475569]">
-          Structured R&amp;D proposals outlining problem formulations,
-          hardware-software architectures, prior preparation, and experimental
-          evaluation plans for faculty supervision and lab collaboration.
+          Structured R&amp;D exploration ideas outlining problem formulations,
+          hardware-software architectures, and evaluation plans for future faculty
+          supervision or lab collaboration.
         </p>
 
         <div
@@ -33,9 +33,11 @@ export default function ResearchPage() {
         >
           <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <p>
-            <strong>Scope Framing:</strong> These dossiers represent proposed
-            and ongoing research directions built upon prior hardware/software
-            projects—not claimed peer-reviewed publications.
+            <strong>Transparency Note (No Published Papers Claimed):</strong> I have
+            not published research papers or participated in formal academic research
+            publications. These 5 dossiers are proposed future R&amp;D topics
+            (matching the &ldquo;Proposed Research Topics&rdquo; section of my CV)
+            intended for future mentorship or lab projects.
           </p>
         </div>
       </div>
