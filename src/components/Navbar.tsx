@@ -65,13 +65,14 @@ export function Navbar() {
       <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="group inline-flex items-center gap-2.5 text-[#0B1F3A] transition-all duration-200 hover:text-[#0F766E]"
+          className="group inline-flex shrink-0 items-center gap-2.5 text-[#0B1F3A] transition-all duration-200 hover:text-[#0F766E]"
         >
-          <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#CBD5E1] bg-[#F0FDFA] text-[#0F766E] transition-all duration-200 group-hover:border-[#0F766E]/50 group-hover:bg-[#0F766E] group-hover:text-[#FFFFFF]">
+          <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#CBD5E1] bg-[#F0FDFA] text-[#0F766E] transition-all duration-200 group-hover:border-[#0F766E]/50 group-hover:bg-[#0F766E] group-hover:text-[#FFFFFF]">
             <Cpu className="h-4 w-4" aria-hidden="true" />
           </span>
-          <span className="font-heading text-base font-bold tracking-tight sm:text-lg">
-            SAM JOSEPH THIMOTHY
+          <span className="flex flex-col whitespace-nowrap font-heading text-sm font-bold leading-[1.1] tracking-tight sm:text-[15px]">
+            <span>SAM JOSEPH</span>
+            <span>THIMOTHY</span>
           </span>
         </Link>
 
@@ -86,7 +87,7 @@ export function Navbar() {
                     <Link
                       href={item.href}
                       aria-current={active ? "page" : undefined}
-                      className={`group relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-2 py-2 text-xs font-medium transition-all duration-200 xl:px-2.5 xl:text-sm ${
+                      className={`group relative inline-flex items-center gap-1 whitespace-nowrap rounded-md px-1.5 py-1.5 text-xs font-medium transition-all duration-200 xl:gap-1.5 xl:px-2 xl:text-[13px] ${
                         active
                           ? "bg-[#F0FDFA] text-[#0F766E] shadow-xs"
                           : "text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0B1F3A]"
