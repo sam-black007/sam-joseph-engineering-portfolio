@@ -10,6 +10,7 @@ import {
   Cpu,
   Factory,
   Layers,
+  LayoutGrid,
   Plane,
   Radio,
   Ruler,
@@ -364,6 +365,27 @@ const SKILL_DOMAINS: SkillDomain[] = [
     proofLinks: [
       { label: "REX Quadruped", href: "/projects/rex-quadruped-robot" },
       { label: "SYNTERRA Precision Ag", href: "/projects/synterra-precision-ag" },
+    ],
+  },
+  {
+    code: "SK-17",
+    group: "ai-software",
+    icon: LayoutGrid,
+    title: "UI/UX Design & Interactive Web Dashboards",
+    exposure: "Design Systems & Telemetry UI",
+    summary:
+      "Designing responsive engineering dashboards, accessible component systems, micro-interaction motion, and real-time hardware monitoring UIs.",
+    tools: [
+      "Next.js & React (TypeScript)",
+      "Tailwind CSS & Design Tokens",
+      "Component Systems (shadcn / 21st.dev)",
+      "Motion & Page Transitions",
+      "WCAG 2.2 AA Accessibility",
+      "Real-Time Sensor Dashboards",
+    ],
+    proofLinks: [
+      { label: "SYNTERRA Precision Ag", href: "/projects/synterra-precision-ag" },
+      { label: "HELIOS Solar Tracker", href: "/projects/helios-motion-solar-tracker" },
     ],
   },
 ];
