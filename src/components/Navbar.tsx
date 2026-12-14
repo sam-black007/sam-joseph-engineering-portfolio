@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -47,6 +47,40 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const menuBtnRef = useRef<HTMLButtonElement | null>(null);
+  const navListRef = useRef<HTMLUListElement | null>(null);
+  const [pillStyle, setPillStyle] = useState<{
+    left: number;
+    width: number;
+    visible: boolean;
+  }>({ left: 0, width: 0, visible: false });
+
+  const isActive = useCallback(
+    (href: string) =>
+      pathname === href || (href !== "/" && pathname.startsWith(`${href}/`)),
+    [pathname],
+  );
+
+  useEffect(() => {
+    const updatePill = () => {
+      const list = navListRef.current;
+      if (!list) return;
+      const activeEl = list.querySelector<HTMLElement>('[aria-current="page"]');
+      if (!activeEl) {
+        setPillStyle((prev) => (prev.visible ? { ...prev, visible: false } : prev));
+        return;
+      }
+      const target = activeEl.parentElement ?? activeEl;
+      setPillStyle({
+        left: target.offsetLeft,
+        width: target.offsetWidth,
+        visible: true,
+      });
+    };
+
+    updatePill();
+    window.addEventListener("resize", updatePill);
+    return () => window.removeEventListener("resize", updatePill);
+  }, [pathname, isActive]);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -63,9 +97,6 @@ export function Navbar() {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [mobileOpen]);
-
-  const isActive = (href: string) =>
-    pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
 
   return (
     <>
@@ -87,23 +118,40 @@ export function Navbar() {
 
         <div className="hidden items-center gap-1.5 lg:flex xl:gap-2">
           <nav aria-label="Primary navigation">
-            <ul className="flex items-center gap-0.5 xl:gap-1">
+            <ul
+              ref={navListRef}
+              className="relative flex items-center gap-0.5 xl:gap-1"
+            >
+              {/* Sliding Active Pill Indicator */}
+              <span
+                aria-hidden="true"
+                className={`pointer-events-none absolute inset-y-0 rounded-md border border-[#0F766E]/30 bg-[#F0FDFA] shadow-xs transition-[transform,width,opacity] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-reduce:transition-none ${
+                  pillStyle.visible ? "opacity-100" : "opacity-0"
+                }`}
+                style={{
+                  transform: `translateX(${pillStyle.left}px)`,
+                  width: `${pillStyle.width}px`,
+                }}
+              >
+                <span className="absolute inset-x-2 -bottom-0.5 h-0.5 rounded-full bg-[#0F766E]" />
+              </span>
+
               {DESKTOP_NAV_LINKS.map((item) => {
                 const active = isActive(item.href);
                 const Icon = item.icon;
                 return (
-                  <li key={item.href}>
+                  <li key={item.href} className="relative z-10">
                     <Link
                       href={item.href}
                       aria-current={active ? "page" : undefined}
-                      className={`group relative inline-flex items-center gap-1 whitespace-nowrap rounded-md px-1.5 py-1.5 text-xs font-medium transition-all duration-200 xl:gap-1.5 xl:px-2 xl:text-[13px] ${
+                      className={`group relative inline-flex items-center gap-1 whitespace-nowrap rounded-md px-1.5 py-1.5 text-xs font-medium transition-colors duration-200 xl:gap-1.5 xl:px-2 xl:text-[13px] ${
                         active
-                          ? "bg-[#F0FDFA] text-[#0F766E] shadow-xs"
-                          : "text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0B1F3A]"
+                          ? "text-[#0F766E]"
+                          : "text-[#475569] hover:text-[#0B1F3A]"
                       }`}
                     >
                       <Icon
-                        className={`h-3.5 w-3.5 shrink-0 transition-colors duration-200 ${
+                        className={`h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-6 ${
                           active
                             ? "text-[#0F766E]"
                             : "text-[#64748B] group-hover:text-[#0F766E]"
@@ -111,14 +159,6 @@ export function Navbar() {
                         aria-hidden="true"
                       />
                       <span>{item.label}</span>
-                      <span
-                        aria-hidden="true"
-                        className={`pointer-events-none absolute inset-x-2 -bottom-0.5 h-0.5 rounded-full bg-[#0F766E] transition-all duration-200 ${
-                          active
-                            ? "scale-x-100 opacity-100"
-                            : "scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-60"
-                        }`}
-                      />
                     </Link>
                   </li>
                 );
