@@ -24,6 +24,13 @@ export function EngineeringCliDrawer() {
   const [input, setInput] = useState("");
   const [lines, setLines] = useState<CliLine[]>(INITIAL_LINES);
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const logRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (logRef.current) {
+      logRef.current.scrollTop = logRef.current.scrollHeight;
+    }
+  }, [lines, open]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -80,8 +87,24 @@ export function EngineeringCliDrawer() {
     } else if (cmd.startsWith("open ")) {
       const target = cmd.replace(/^open\s+/, "").trim();
       const route = target.startsWith("/") ? target : `/${target}`;
-      reply = `Navigating to ${route}...`;
-      router.push(route);
+      const validRoutes = [
+        "/",
+        "/about",
+        "/experience",
+        "/projects",
+        "/ai-robotics",
+        "/manufacturing",
+        "/skills",
+        "/achievements",
+        "/cv",
+        "/contact",
+      ];
+      if (validRoutes.includes(route) || route.startsWith("/projects/")) {
+        reply = `Navigating to ${route}...`;
+        router.push(route);
+      } else {
+        reply = `Route '${route}' not found. Try: projects, experience, manufacturing, skills, about, cv, contact.`;
+      }
     } else {
       reply = `Unknown command '${cmd}'. Type 'help' to list commands.`;
     }
@@ -122,7 +145,7 @@ export function EngineeringCliDrawer() {
             </button>
           </div>
 
-          <div className="max-h-56 space-y-1.5 overflow-y-auto p-3.5 font-mono-tech text-xs">
+          <div ref={logRef} className="max-h-56 space-y-1.5 overflow-y-auto p-3.5 font-mono-tech text-xs">
             {lines.map((line) => (
               <p
                 key={line.id}
