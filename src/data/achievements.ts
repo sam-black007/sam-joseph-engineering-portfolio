@@ -32,14 +32,18 @@ export const achievements: AchievementItem[] = [
     ],
   },
   {
-    title: "Smart India Hackathon (SIH) 2025 — Nominated for Finals",
+    title: "Smart India Hackathon (SIH) — Nominated for Finals (Team Sortifyx)",
     category: "Competition / Hackathon",
     status: "Verified via LinkedIn",
     notes:
-      "Nominated for the SIH 2025 Finals with an AI/ML-assisted Smart Waste Management Dustbin prototype (Raspberry Pi 4B, ESP32, and EfficientNetV2-S).",
+      "Institute-nominated and shortlisted for the Smart India Hackathon Internal Edition & Finals with Team Sortifyx for the AI/ML-assisted Smart Waste Management Dustbin prototype (Raspberry Pi 4B, ESP32, and EfficientNetV2-S).",
     evidenceLinks: [
       {
-        label: "LinkedIn SIH Post",
+        label: "LinkedIn SIH Nomination Post",
+        url: "https://www.linkedin.com/posts/abishek-kishan_i-am-really-glad-to-share-that-our-smart-ugcPost-7507769934110863360--DGi/",
+      },
+      {
+        label: "Smart Dustbin Prototype Post",
         url: "https://www.linkedin.com/feed/update/urn:li:activity:7515035402756464640/",
       },
     ],
@@ -99,10 +103,42 @@ export const achievements: AchievementItem[] = [
         url: "https://www.hackerrank.com/certificates/iframe/20f44e0e5a76",
       },
       {
+        label: "Verify Go Certificate",
+        url: "https://www.hackerrank.com/certificates/iframe/e60bdd903c07",
+      },
+      {
         label: "Go Basics LinkedIn Post",
         url: "https://www.linkedin.com/feed/update/urn:li:activity:7316016323547844608/",
       },
     ],
+  },
+  {
+    title: "Roboyudh 2026 — 2nd Place (Robo Soccer) & RoboSumo",
+    category: "Competition / Hackathon",
+    status: "Verified via LinkedIn",
+    notes:
+      "Secured 2nd Place in Robo Soccer (Mar 2026) and received Certificate of Participation in RoboSumo (Feb 2026) at Roboyudh 2026, Sathyabama Institute of Science & Technology, Chennai.",
+  },
+  {
+    title: "Zoho Hackathon — 4th Place (REX Project)",
+    category: "Competition / Hackathon",
+    status: "Verified via LinkedIn",
+    notes:
+      "Awarded 4th Place at Zoho Hackathon (Feb 2026) for the REX quadruped robotics project.",
+  },
+  {
+    title: "NPTEL — Cloud Computing",
+    category: "Certification / Training",
+    status: "Verified via LinkedIn",
+    notes:
+      "Completed NPTEL Cloud Computing certification (Nov 2026, Credential ID: NPTEL26CS150S685126050).",
+  },
+  {
+    title: "Technots — IoT and Smart Automation Devices with AI",
+    category: "Certification / Training",
+    status: "Verified via LinkedIn",
+    notes:
+      "Completed IoT and Smart Automation Devices with AI certification from Technots (Sep 2026).",
   },
   {
     title: "Technathon 2025 & Reliance Foundation Training",
