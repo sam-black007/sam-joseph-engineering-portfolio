@@ -761,6 +761,7 @@ export const projects: ProjectItem[] = [
     ],
     media: {
       primaryImage: "/images/projects/helios-motion-solar-tracker/hardware.jpg",
+      primaryVideo: "/videos/helios-testing.mp4",
       videos: [
         {
           url: "/videos/helios-testing.mp4",
@@ -1749,6 +1750,15 @@ export const projects: ProjectItem[] = [
     ],
     media: {
       primaryImage: "/images/linkedin/uav_800kmh_cad.jpg",
+      primaryVideo: "/videos/high-speed-uav-cfd.mp4",
+      videos: [
+        {
+          url: "/videos/high-speed-uav-cfd.mp4",
+          label: "SIMSCALE CFD ANIMATION // VELOCITY MAGNITUDE",
+          caption:
+            "SimScale 3D CFD velocity-magnitude flow animation (0–278.3 m/s) over the 920 mm high-speed UAV airframe.",
+        },
+      ],
       gallery: [
         {
           url: "/images/linkedin/uav_800kmh_cad.jpg",

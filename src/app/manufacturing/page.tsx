@@ -227,6 +227,22 @@ const MANUFACTURING_VIDEOS = [
     caption:
       "Live 13–15 FPS object detection distinguishing multirotor UAVs from birds in sky-background video.",
   },
+  {
+    url: "/videos/high-speed-uav-cfd.mp4",
+    poster: "/images/linkedin/uav_800kmh_cad.jpg",
+    tag: "AERODYNAMIC CFD // SIMSCALE VELOCITY",
+    title: "920 mm High-Speed UAV Flow Simulation (0–278.3 m/s)",
+    caption:
+      "SimScale velocity-magnitude CFD animation validating high-subsonic flow over the 920 mm blended UAV airframe.",
+  },
+  {
+    url: "/videos/helios-testing.mp4",
+    poster: "/images/projects/helios-motion-solar-tracker/hardware.jpg",
+    tag: "EMBEDDED // SOLAR TRACKING",
+    title: "HELIOS MOTION Dual-Axis Solar Tracker Bench Test",
+    caption:
+      "Silent loop preview of dual-axis servo tracking driven by 4-quadrant LDR differential sensing.",
+  },
 ];
 
 const GALLERY_DOSSIER_LINKS: { label: string; scope: string; href: string }[] = [
