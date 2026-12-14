@@ -1,6 +1,5 @@
 "use client";
 
-import { useRef } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { withBasePath } from "@/lib/assetPath";
@@ -18,40 +17,17 @@ export function HardwareReelCard({
   title,
   href,
 }: HardwareReelCardProps) {
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-
-  const handleHoverStart = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    video.muted = true;
-    void video.play().catch(() => {
-      // Ignore autoplay policy rejections
-    });
-  };
-
-  const handleHoverEnd = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    video.pause();
-  };
-
   return (
-    <div
-      onMouseEnter={handleHoverStart}
-      onMouseLeave={handleHoverEnd}
-      className="flex flex-col justify-between overflow-hidden rounded border border-[#CBD5E1] bg-[#FFFFFF] transition-colors hover:border-[#0F766E]"
-    >
+    <div className="flex flex-col justify-between overflow-hidden rounded border border-[#CBD5E1] bg-[#FFFFFF] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0F766E] hover:shadow-md">
       <div className="bg-[#081426]">
         <video
-          ref={videoRef}
           src={withBasePath(src)}
-          controls
+          autoPlay
           muted
           loop
           playsInline
-          preload="none"
-          className="aspect-video w-full object-contain"
+          preload="metadata"
+          className="pointer-events-none aspect-video w-full object-contain"
         />
       </div>
       <div className="flex items-center justify-between gap-3 border-t border-[#E2E8F0] p-4">

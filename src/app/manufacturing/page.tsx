@@ -475,10 +475,9 @@ export default function ManufacturingPage() {
                 autoPlay
                 loop
                 muted
-                controls
                 playsInline
                 preload="metadata"
-                className="aspect-video w-full bg-[#081426] object-contain"
+                className="pointer-events-none aspect-video w-full bg-[#081426] object-contain"
               />
               <div className="flex-1 p-4">
                 <h3 className="font-heading text-sm font-semibold text-[#0B1F3A]">
@@ -511,8 +510,8 @@ export default function ManufacturingPage() {
               Hardware, Machining &amp; CAD Photo Gallery
             </h2>
             <p className="mt-1 text-sm text-[#475569]">
-              Filter by build category or open any photograph in the interactive
-              lightbox viewer for zoom, pan, and download.
+              Filter verified hardware, machining, CAD, and simulation
+              photographs by build category.
             </p>
           </div>
           <span className="font-mono-tech text-xs text-[#64748B]">

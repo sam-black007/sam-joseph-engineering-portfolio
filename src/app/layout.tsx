@@ -12,6 +12,7 @@ import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { BackToTop } from "@/components/BackToTop";
+import { EngineeringCliDrawer } from "@/components/EngineeringCliDrawer";
 import { PageTransition } from "@/components/PageTransition";
 import { profile as profileData } from "@/data/profile";
 import { withBasePath } from "@/lib/assetPath";
@@ -102,6 +103,7 @@ export default function RootLayout({
           <PageTransition>{children}</PageTransition>
         </main>
         <Footer />
+        <EngineeringCliDrawer />
         <BackToTop />
       </body>
     </html>

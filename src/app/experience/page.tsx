@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { AlertCircle, Briefcase, CheckCircle2, Wrench } from "lucide-react";
 import { experiences as experienceEntries } from "@/data/experience";
 import { DomainBadge } from "@/components/DomainBadge";
+import { MilestoneScrubber } from "@/components/MilestoneScrubber";
 
 export const metadata: Metadata = {
   title: "Experience",
@@ -27,6 +28,8 @@ export default function ExperiencePage() {
           processes.
         </p>
       </div>
+
+      <MilestoneScrubber />
 
       {/* Vertical Timeline */}
       <div className="relative mt-12 space-y-12 before:absolute before:bottom-0 before:left-4 before:top-2 before:hidden before:w-px before:bg-[#CBD5E1] md:before:block">

@@ -23,13 +23,38 @@ const STATUS_TONE_MAP: Record<
 
 export function ProjectCard({ project }: ProjectCardProps) {
   const [imgFailed, setImgFailed] = useState(false);
+  const [tilt, setTilt] = useState<{ rx: number; ry: number }>({ rx: 0, ry: 0 });
   const topSpecs = project.specs.slice(0, 3);
   const topCategories = project.categories.slice(0, 2);
   const mediaCount =
     project.media.gallery?.length ?? (project.media.primaryImage ? 1 : 0);
 
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    setTilt({ rx: Number((-y * 5).toFixed(2)), ry: Number((x * 5).toFixed(2)) });
+  };
+
+  const handleMouseLeave = () => {
+    setTilt({ rx: 0, ry: 0 });
+  };
+
   return (
-    <article className="group flex flex-col justify-between rounded border border-[#CBD5E1] bg-[#FFFFFF] transition-[border-color,box-shadow] duration-150 hover:border-[#0F766E] hover:shadow-sm motion-reduce:transition-none">
+    <article
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      style={{
+        transform: `perspective(900px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+      }}
+      className="group flex flex-col justify-between rounded border border-[#CBD5E1] bg-[#FFFFFF] transition-[transform,border-color,box-shadow] duration-200 hover:border-[#0F766E] hover:shadow-md motion-reduce:transform-none motion-reduce:transition-none"
+    >
       <div>
         {/* 16:10 Media Slot */}
         <div className="relative aspect-[16/10] w-full overflow-hidden rounded-t border-b border-[#E2E8F0] bg-[#0B1F3A]">

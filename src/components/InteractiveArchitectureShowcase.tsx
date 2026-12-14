@@ -163,7 +163,28 @@ export function InteractiveArchitectureShowcase() {
         </div>
       </div>
 
-      <div role="tabpanel" aria-label={current.name} className="p-5 sm:p-6">
+      <div
+        key={current.id}
+        role="tabpanel"
+        aria-label={current.name}
+        className="tab-panel-enter p-5 sm:p-6"
+      >
+        {/* Animated Signal Flow Bus Indicator */}
+        <div
+          aria-hidden="true"
+          className="mb-4 hidden items-center justify-between gap-2 px-6 md:flex"
+        >
+          <span className="h-2.5 w-2.5 rounded-full bg-[#0F766E]" />
+          <div className="relative h-0.5 flex-1 overflow-hidden rounded-full bg-[#CBD5E1]">
+            <span className="anim-signal-packet absolute top-1/2 h-2 w-6 -translate-y-1/2 rounded-full bg-gradient-to-r from-[#0F766E] to-[#F59E0B] shadow-[0_0_8px_rgba(13,148,136,0.8)]" />
+          </div>
+          <span className="h-2.5 w-2.5 rounded-full bg-[#F59E0B]" />
+          <div className="relative h-0.5 flex-1 overflow-hidden rounded-full bg-[#CBD5E1]">
+            <span className="anim-signal-packet-delayed absolute top-1/2 h-2 w-6 -translate-y-1/2 rounded-full bg-gradient-to-r from-[#F59E0B] to-[#0F766E] shadow-[0_0_8px_rgba(245,158,11,0.8)]" />
+          </div>
+          <span className="h-2.5 w-2.5 rounded-full bg-[#0F766E]" />
+        </div>
+
         <div className="grid gap-4 md:grid-cols-3">
           {current.layers.map((layer, idx) => (
             <div

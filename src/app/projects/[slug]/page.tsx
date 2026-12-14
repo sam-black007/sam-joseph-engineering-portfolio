@@ -387,9 +387,11 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                             ? withBasePath(project.media.primaryImage)
                             : undefined
                         }
-                        controls
+                        autoPlay
+                        loop
+                        muted
                         playsInline
-                        className="aspect-video w-full bg-[#081426] object-contain"
+                        className="pointer-events-none aspect-video w-full bg-[#081426] object-contain"
                       />
                       <p className="border-t border-[#132D52] bg-[#0B1F3A] px-4 py-2.5 text-xs text-[#CBD5E1]">
                         {vid.caption}
@@ -414,9 +416,11 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                         ? withBasePath(project.media.primaryImage)
                         : undefined
                     }
-                    controls
+                    autoPlay
+                    loop
+                    muted
                     playsInline
-                    className="aspect-video w-full bg-[#081426] object-contain"
+                    className="pointer-events-none aspect-video w-full bg-[#081426] object-contain"
                   />
                 </div>
               ) : null}
