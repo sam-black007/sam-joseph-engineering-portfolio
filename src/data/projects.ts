@@ -1185,6 +1185,14 @@ export const projects: ProjectItem[] = [
       },
     ],
     media: {
+      primaryImage: "/images/projects/ai-study-focus-analyzer/preview.svg",
+      gallery: [
+        {
+          url: "/images/projects/ai-study-focus-analyzer/preview.svg",
+          caption: "AI Study Focus Analyzer — On-device OpenCV, MediaPipe & MobileNetV2 telemetry UI",
+          category: "Architecture & Flow",
+        },
+      ],
       diagramNote:
         "Privacy-first local architecture: Webcam (MediaPipe) and Desktop Screen (MobileNetV2) pipelines fuse into a real-time 0–100 Focus Score without cloud transmission.",
     },
@@ -1405,8 +1413,16 @@ export const projects: ProjectItem[] = [
       },
     ],
     media: {
+      primaryImage: "/images/projects/seed-dropping-dispenser/preview.jpg",
+      gallery: [
+        {
+          url: "/images/projects/seed-dropping-dispenser/preview.jpg",
+          caption: "Seed-Dropping Dispenser — FDM hopper, rotary metering disc & actuator concept render",
+          category: "CAD & Mechanical",
+        },
+      ],
       diagramNote:
-        "RoboHatch internship prototype. External project imagery and proprietary CAD files are not published.",
+        "RoboHatch internship prototype. Schematic visual depicts the hopper, rotary release wheel, and actuator integration.",
     },
   },
   {
