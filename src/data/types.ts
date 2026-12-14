@@ -179,9 +179,19 @@ export interface ResearchDirection {
   evaluationPlan: string;
 }
 
+export type CertificationDomain =
+  | "Robotics, Control & Simulation"
+  | "AI, Cloud & Data Science"
+  | "IoT & Embedded Systems"
+  | "Programming & Foundations";
+
 export interface AchievementItem {
   title: string;
   category: "Competition / Hackathon" | "Mentoring / Workshop" | "Certification / Training";
+  domain?: CertificationDomain;
+  issuer?: string;
+  issued?: string;
+  credentialId?: string;
   status:
     | "Verified via LinkedIn"
     | "Documented on CV"
