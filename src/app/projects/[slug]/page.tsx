@@ -470,12 +470,37 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             ) : null}
 
             {project.stlModel ? (
-              <DynamicStlViewer
-                url={project.stlModel.url}
-                label={project.stlModel.label}
-                repoPath={project.stlModel.repoPath}
-                parts={project.stlModel.parts}
-              />
+              <div className="space-y-3">
+                <DynamicStlViewer
+                  url={project.stlModel.url}
+                  label={project.stlModel.label}
+                  repoPath={project.stlModel.repoPath}
+                  parts={project.stlModel.parts}
+                />
+                {project.slug === "prometheus-arm" ? (
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded border border-[#CBD5E1] bg-[#F8FAFC] px-4 py-2.5 text-xs text-[#475569]">
+                    <span className="font-mono-tech">
+                      Open-source URDF &amp; Xacro bundle: 7 collision STL links (`base_link` → `W3Eff_Link`)
+                    </span>
+                    <div className="flex flex-wrap gap-3">
+                      <a
+                        href={withBasePath("/models/prometheus/gazebo_owr_gripper.urdf")}
+                        download="prometheus_owr_arm.urdf"
+                        className="font-mono-tech font-semibold text-[#0F766E] hover:underline"
+                      >
+                        Download .URDF
+                      </a>
+                      <a
+                        href={withBasePath("/models/prometheus/owr.urdf.xacro")}
+                        download="owr.urdf.xacro"
+                        className="font-mono-tech font-semibold text-[#0F766E] hover:underline"
+                      >
+                        Download .XACRO
+                      </a>
+                    </div>
+                  </div>
+                ) : null}
+              </div>
             ) : null}
           </section>
 

@@ -1,4 +1,5 @@
 import type { ArchiveRepoItem, DomainCategory, ProjectItem } from "./types";
+import { prometheusAssemblyParts } from "./prometheusAssembly";
 
 export const domainCategories: DomainCategory[] = [
   "Robotics",
@@ -915,9 +916,10 @@ export const projects: ProjectItem[] = [
       ],
     },
     stlModel: {
-      url: "/models/prometheus_bs_link.stl",
-      label: "PROMETHEUS Base-Shoulder Link (OWR URDF Mesh)",
-      repoPath: "owr_description/meshes/collision/BS_Link.STL",
+      url: "/models/prometheus/BS_Link.STL",
+      label: "PROMETHEUS 6-DOF Arm — Full URDF Assembly (7 STL Links)",
+      repoPath: "owr_description/urdf/owr.urdf.xacro",
+      parts: prometheusAssemblyParts,
     },
     specs: [
       { label: "DOF", value: "6-DOF Articulated" },
