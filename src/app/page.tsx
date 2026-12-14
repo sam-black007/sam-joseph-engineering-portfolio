@@ -152,13 +152,13 @@ export default function HomePage() {
                     />
                   </div>
                   <div className="flex min-w-0 flex-1 flex-col justify-center space-y-3.5">
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <span
                         className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#0D9488] animate-pulse motion-reduce:animate-none"
                         aria-hidden="true"
                       />
                       <span className="truncate font-mono-tech text-xs font-semibold uppercase tracking-widest text-[#5EEAD4]">
-                        ENGINEER // CHENNAI, IN
+                        OPEN TO 2026–2027 INTERNSHIPS
                       </span>
                     </div>
                     <h2 className="font-heading text-2xl font-bold tracking-tight text-[#FFFFFF] sm:text-3xl">

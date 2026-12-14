@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import { profile as profileData } from "@/data/profile";
 import { ContactComposer } from "@/components/ContactComposer";
+import { CopyRecruiterBriefButton } from "@/components/CopyRecruiterBriefButton";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -28,6 +29,9 @@ export default function ContactPage() {
           Open to robotics and UAV engineering internships, R&amp;D lab
           collaborations, and embedded/AI hardware-software roles.
         </p>
+        <div className="mt-5">
+          <CopyRecruiterBriefButton />
+        </div>
       </div>
 
       {/* Email Verification / Placeholder Banner */}

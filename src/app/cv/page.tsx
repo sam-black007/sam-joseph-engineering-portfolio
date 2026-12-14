@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Download, ExternalLink, Mail, MapPin, Phone } from "lucide-react";
 import { withBasePath } from "@/lib/assetPath";
+import { CopyRecruiterBriefButton } from "@/components/CopyRecruiterBriefButton";
 
 export const metadata: Metadata = {
   title: "Curriculum Vitae",
@@ -47,6 +48,7 @@ export default function CvPage() {
             <ExternalLink className="h-4 w-4" aria-hidden="true" />
             <span>Open PDF in New Tab</span>
           </a>
+          <CopyRecruiterBriefButton />
         </div>
       </div>
 

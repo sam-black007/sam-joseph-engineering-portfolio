@@ -22,6 +22,7 @@ import { DomainBadge } from "@/components/DomainBadge";
 import { ProjectArchitectureDiagram } from "@/components/ProjectArchitectureDiagram";
 import { MediaLightboxViewer, type MediaLightboxItem } from "@/components/MediaLightboxViewer";
 import { DynamicStlViewer } from "@/components/DynamicStlViewer";
+import { CadFeaComparisonSlider } from "@/components/CadFeaComparisonSlider";
 import { DossierIndex } from "@/components/DossierIndex";
 import { GitHubRepoBadge } from "@/components/GitHubRepoBadge";
 import { PrintDossierButton } from "@/components/PrintDossierButton";
@@ -240,6 +241,15 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 <ArrowRight className="h-3 w-3" />
               </a>
             ) : null}
+            {project.slug === "topo-x5-fpv-frame" ? (
+              <CadFeaComparisonSlider
+                beforeSrc="/images/projects/topo-x5-fpv-frame/01-cad-isometric.jpg"
+                beforeLabel="FUSION 360 CAD (V3)"
+                afterSrc="/images/projects/topo-x5-fpv-frame/03-fusion-fea-stress.jpg"
+                afterLabel="FEA STRESS (150N CRASH vs 60N THRUST)"
+              />
+            ) : null}
+
             {project.stlModel ? (
               <a
                 href="#mechanical-cad"
@@ -251,6 +261,36 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             ) : null}
           </div>
         ) : null}
+
+        {/* 3-Bullet Executive Hook */}
+        <dl className="mt-6 grid gap-3 rounded border border-[#CBD5E1] bg-[#FFFFFF] p-4 sm:grid-cols-3">
+          <div className="rounded border border-[#E2E8F0] bg-[#F8FAFC] p-3">
+            <dt className="font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[#0F766E]">
+              01 // PROBLEM &amp; CONSTRAINTS
+            </dt>
+            <dd className="mt-1.5 text-xs leading-relaxed text-[#475569]">
+              {project.problemStatement}
+            </dd>
+          </div>
+          <div className="rounded border border-[#E2E8F0] bg-[#F8FAFC] p-3">
+            <dt className="font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[#0F766E]">
+              02 // MY CONTRIBUTION
+            </dt>
+            <dd className="mt-1.5 text-xs leading-relaxed text-[#475569]">
+              {project.roleAndContribution.individualContribution}
+            </dd>
+          </div>
+          <div className="rounded border border-[#E2E8F0] bg-[#F8FAFC] p-3">
+            <dt className="font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[#0F766E]">
+              03 // VERIFIED OUTCOME
+            </dt>
+            <dd className="mt-1.5 text-xs leading-relaxed text-[#475569]">
+              {project.testingAndValidation?.observedResults?.[0] ??
+                project.implementedFeatures[0] ??
+                project.status}
+            </dd>
+          </div>
+        </dl>
       </header>
 
       {/* Disclaimer Banner if present */}
@@ -415,6 +455,15 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 </p>
               )}
             </div>
+
+            {project.slug === "topo-x5-fpv-frame" ? (
+              <CadFeaComparisonSlider
+                beforeSrc="/images/projects/topo-x5-fpv-frame/01-cad-isometric.jpg"
+                beforeLabel="FUSION 360 CAD (V3)"
+                afterSrc="/images/projects/topo-x5-fpv-frame/03-fusion-fea-stress.jpg"
+                afterLabel="FEA STRESS (150N CRASH vs 60N THRUST)"
+              />
+            ) : null}
 
             {project.stlModel ? (
               <DynamicStlViewer
@@ -648,7 +697,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             {project.engineeringTradeoffs && project.engineeringTradeoffs.length > 0 ? (
               <div className="space-y-3 rounded border border-[#CBD5E1] bg-[#FFFFFF] p-5">
                 <p className="font-mono-tech text-xs font-semibold uppercase tracking-wider text-[#0F766E]">
-                  ENGINEERING TRADE-OFFS &amp; FAILURE-MODE RESOLUTIONS
+                  FAILURE ANALYSIS, DEBUGGING &amp; ENGINEERING TRADE-OFFS
                 </p>
                 <div className="grid gap-4 md:grid-cols-2">
                   {project.engineeringTradeoffs.map((item) => (
