@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { AlertCircle, Award, ShieldCheck } from "lucide-react";
+import { AlertCircle, Award, ExternalLink, ShieldCheck } from "lucide-react";
 import { achievements } from "@/data/achievements";
 import { DomainBadge } from "@/components/DomainBadge";
 
@@ -112,7 +112,23 @@ export default function AchievementsPage() {
                       </span>
                     </td>
                     <td className="px-5 py-4 text-xs leading-relaxed text-[#475569]">
-                      {item.notes}
+                      <p>{item.notes}</p>
+                      {item.evidenceLinks && item.evidenceLinks.length > 0 ? (
+                        <div className="mt-2.5 flex flex-wrap gap-2">
+                          {item.evidenceLinks.map((ev) => (
+                            <a
+                              key={ev.url}
+                              href={ev.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 rounded border border-[#0F766E]/35 bg-[#F0FDFA] px-2.5 py-1 font-mono-tech text-[11px] font-semibold text-[#115E59] transition-colors hover:bg-[#0F766E] hover:text-[#FFFFFF]"
+                            >
+                              <span>{ev.label}</span>
+                              <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                            </a>
+                          ))}
+                        </div>
+                      ) : null}
                     </td>
                   </tr>
                 );

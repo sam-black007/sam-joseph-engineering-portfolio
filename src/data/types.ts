@@ -188,4 +188,5 @@ export interface AchievementItem {
     | "Pending Confirmation"
     | "Listed in Brief — Needs Verification";
   notes: string;
+  evidenceLinks?: { label: string; url: string }[];
 }
