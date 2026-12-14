@@ -21,9 +21,9 @@ export default function AchievementsPage() {
           Achievements &amp; Verification Status
         </h1>
         <p className="mt-3 max-w-3xl text-base leading-relaxed text-[#475569]">
-          Honest record of competitions, mentoring, and technical training.
-          Items pending formal certificate upload or date confirmation are
-          explicitly flagged rather than overstated.
+          Documented record of competitions, mentoring workshops, and technical
+          training credentials—accurately scoped to verified public profiles and
+          submitted engineering records.
         </p>
       </div>
 

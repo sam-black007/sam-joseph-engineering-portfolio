@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import { archiveRepos, projects } from "@/data/projects";
 import { ProjectsGallery } from "@/components/ProjectsGallery";
@@ -27,15 +26,7 @@ export default function ProjectsPage() {
       </div>
 
       <div className="mt-10">
-        <Suspense
-          fallback={
-            <div className="rounded border border-[#CBD5E1] bg-[#F8FAFC] p-8 font-mono-tech text-xs text-[#64748B]">
-              LOADING // ENGINEERING CASE STUDIES...
-            </div>
-          }
-        >
-          <ProjectsGallery projects={projects} archiveRepos={archiveRepos} />
-        </Suspense>
+        <ProjectsGallery projects={projects} archiveRepos={archiveRepos} />
       </div>
     </div>
   );

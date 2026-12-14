@@ -139,6 +139,18 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             tone={STATUS_TONE_MAP[project.statusTone]}
           />
           <DomainBadge
+            label={
+              project.statusTone === "caution"
+                ? "Platform Exposure / Concept"
+                : /fea|cfd|sim|gazebo|urdf/i.test(project.status)
+                  ? "CAD & Simulation"
+                  : /prototype/i.test(project.status)
+                    ? "Prototype Developed"
+                    : "Hardware & Software Build"
+            }
+            tone="neutral"
+          />
+          <DomainBadge
             label={project.roleAndContribution.ownershipType}
             tone="neutral"
           />
@@ -323,7 +335,9 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                           {vid.label ?? "VIDEO // DEMONSTRATION"}
                         </span>
                         <span className="font-mono-tech text-[11px] text-[#94A3B8]">
-                          MP4 PLAYBACK
+                          {vid.url.toLowerCase().endsWith(".mov")
+                            ? "MOV PLAYBACK"
+                            : "MP4 PLAYBACK"}
                         </span>
                       </div>
                       <video

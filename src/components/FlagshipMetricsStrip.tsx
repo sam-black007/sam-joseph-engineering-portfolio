@@ -11,16 +11,16 @@ interface MetricSpec {
 
 const METRICS: MetricSpec[] = [
   {
-    target: 14,
+    target: 16,
     suffix: "",
     label: "SYSTEM CASE STUDIES",
     detail: "Robotics, UAV, Embedded & AI",
   },
   {
-    target: 6,
+    target: 17,
     suffix: "",
-    label: "ENGINEERING DOMAINS",
-    detail: "CAD to Edge-AI Execution",
+    label: "TECHNICAL DOMAINS",
+    detail: "CAD & FEA to Edge-AI Execution",
   },
   {
     target: 4,
@@ -29,10 +29,10 @@ const METRICS: MetricSpec[] = [
     detail: "Skylume, RoboHatch, Symbionic, Edu-versity",
   },
   {
-    target: 100,
-    suffix: "%",
-    label: "HARDWARE-SOFTWARE",
-    detail: "Bench, Flight & Sim Validated",
+    target: 27,
+    suffix: "",
+    label: "VERIFIED LAB ARTIFACTS",
+    detail: "Photos, CAD, FEA & Test Clips",
   },
 ];
 

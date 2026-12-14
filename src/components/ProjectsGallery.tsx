@@ -1,8 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import { ArrowRight, ArrowUpRight, Check, GitCompareArrows, Search, X } from "lucide-react";
 import type { ArchiveRepoItem, DomainCategory, ProjectItem } from "@/data/types";
 import { ProjectCard } from "./ProjectCard";
@@ -28,17 +27,17 @@ export function ProjectsGallery({
   projects,
   archiveRepos,
 }: ProjectsGalleryProps) {
-  const searchParams = useSearchParams();
-  const initialCategoryParam = searchParams.get("category");
-  const [selectedCategory, setSelectedCategory] = useState<DomainCategory | "All">(() => {
+  const [selectedCategory, setSelectedCategory] = useState<DomainCategory | "All">("All");
+
+  useEffect(() => {
+    const param = new URLSearchParams(window.location.search).get("category");
     if (
-      initialCategoryParam &&
-      projects.some((p) => p.categories.includes(initialCategoryParam as DomainCategory))
+      param &&
+      projects.some((p) => p.categories.includes(param as DomainCategory))
     ) {
-      return initialCategoryParam as DomainCategory;
+      setSelectedCategory(param as DomainCategory);
     }
-    return "All";
-  });
+  }, [projects]);
   const [searchQuery, setSearchQuery] = useState("");
   const [compareMode, setCompareMode] = useState(false);
   const [selectedSlugs, setSelectedSlugs] = useState<string[]>([]);

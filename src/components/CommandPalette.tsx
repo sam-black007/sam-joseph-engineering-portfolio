@@ -72,7 +72,7 @@ const PAGE_ENTRIES: PaletteEntry[] = [
   {
     id: "page-skills",
     title: "Technical Skills",
-    subtitle: "10-domain engineering stack & verified tools",
+    subtitle: "17-domain engineering stack & verified tools",
     group: "Pages",
     href: "/skills",
     keywords: "skills solidworks fusion ros2 esp32 python c++",

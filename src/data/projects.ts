@@ -492,7 +492,7 @@ export const projects: ProjectItem[] = [
       { subsystem: "Wearable TX", component: "ESP32 + MPU6050 IMU", railOrSpec: "3.3V / 20 Hz ESP-NOW", notes: "Tilt-gesture vector acquisition" },
       { subsystem: "Chassis RX", component: "ESP32 Receiver", railOrSpec: "500/700 ms Watchdog", notes: "Fail-safe command parser + SoftAP UI" },
       { subsystem: "Motor Stage", component: "L298N Dual H-Bridge", railOrSpec: "12V Drive + HW E-Stop", notes: "Differential wheelchair motor drive" },
-      { subsystem: "Safety Sensing", component: "Ultrasonic Obstacle Array", railOrSpec: "5V Echo/Trig", notes: "Proximity collision override" },
+      { subsystem: "Safety Sensing (Planned)", component: "Ultrasonic Obstacle Array", railOrSpec: "5V Echo/Trig (Not Integrated)", notes: "Planned proximity collision override" },
     ],
   },
   {
@@ -1341,7 +1341,7 @@ export const projects: ProjectItem[] = [
     title: "Seed-Dropping / Seed-Sowing Dispenser",
     subtitle: "Agricultural Mechatronic Dispenser & Additive-Manufactured Prototype",
     featured: false,
-    organizationContext: "RoboHatch (2026 – Present)",
+    organizationContext: "RoboHatch (Sep 2026 – Present)",
     categories: ["Agriculture", "Mechanical Design", "Embedded Systems", "Manufacturing"],
     status: "Prototype Built",
     statusTone: "testing",
@@ -1377,9 +1377,20 @@ export const projects: ProjectItem[] = [
     plannedOrConceptual: [
       "Extended field durability and multi-seed calibration",
     ],
+    testingAndValidation: {
+      observedResults: [
+        "Benchtop mechanical fit and controller/peripheral actuation checks completed on FDM-printed hopper and release assembly.",
+      ],
+      challenges: [
+        "Preventing seed bridging and mechanical jamming across variable seed geometries during continuous actuation cycles.",
+      ],
+      limitations: [
+        "Validated at benchtop prototype scale; extended multi-acre field durability and multi-seed calibration remain future work.",
+      ],
+    },
     specs: [
       { label: "Organization", value: "RoboHatch" },
-      { label: "Period", value: "2026 – Present" },
+      { label: "Period", value: "Sep 2026 – Present" },
       { label: "Fabrication", value: "FDM Additive Manufacturing" },
       { label: "Domain", value: "Agricultural Mechatronics" },
     ],
@@ -1397,15 +1408,13 @@ export const projects: ProjectItem[] = [
       diagramNote:
         "RoboHatch internship prototype. External project imagery and proprietary CAD files are not published.",
     },
-    disclaimer:
-      "Note: Any association with a Telangana Government initiative requires official verification and is not claimed as confirmed.",
   },
   {
     slug: "ai-ml-smart-dustbin",
     title: "AI/ML Smart Dustbin",
     subtitle: "Embedded Hardware & Waste-Classification Prototype",
     featured: false,
-    organizationContext: "RoboHatch (2026 – Present)",
+    organizationContext: "RoboHatch (Sep 2026 – Present)",
     categories: ["AI/ML", "Embedded Systems", "Mechanical Design", "Manufacturing"],
     status: "Prototype Stage",
     statusTone: "caution",
@@ -1417,42 +1426,55 @@ export const projects: ProjectItem[] = [
     problemStatement:
       "Automated waste sorting at the point of disposal requires combining physical enclosure/actuation hardware with reliable classification workflows.",
     systemOverview:
-      "Pairs a 3D-printed mechatronic housing and embedded controller with prototype waste-identification logic.",
+      "Pairs a 3D-printed mechatronic housing with Raspberry Pi 4B vision inference (EfficientNetV2-S) and ESP32 servo/stepper sorting actuation.",
     roleAndContribution: {
       ownershipType: "Internship Project",
       individualContribution:
-        "Developed physical enclosure and mechatronic prototype assembly, and integrated embedded hardware components with waste-classification workflows.",
+        "Contributed to the dry/wet waste-segregation prototype through embedded/IoT integration, actuator control checks, and prototype enclosure assembly.",
       teamOrAttribution: "RoboHatch product design and IoT team.",
     },
     hardwareAndElectronics: [
-      "Embedded microcontroller, sensors, and sorting actuation hardware (prototype)",
+      "Raspberry Pi 4B (onboard inference host) + ESP32 actuator controller",
+      "Servo and stepper sorting actuation hardware with prototype sensor wiring",
     ],
     mechanicalAndCad: [
       "3D-printed smart-bin housing and mechanical sorting assembly",
     ],
     softwareAndAi: [
-      "AI/ML waste identification and classification workflow (prototype)",
+      "EfficientNetV2-S dry/wet waste image classification workflow",
+      "ESP32 embedded sorting actuation and serial/IoT control logic",
     ],
     implementedFeatures: [
-      "Physical prototype enclosure and embedded hardware integration",
-      "Prototype waste-classification workflow",
+      "Physical prototype enclosure with Raspberry Pi 4B + ESP32 hardware integration",
+      "Wet and dry waste classification and servo/stepper sorting demonstration",
     ],
     plannedOrConceptual: [
       "Production-grade dataset tuning and full deployment validation",
     ],
+    testingAndValidation: {
+      observedResults: [
+        "Demonstrated live EfficientNetV2-S dry/wet inference and servo/stepper segregation actuation in benchtop prototype test videos.",
+      ],
+      challenges: [
+        "Maintaining consistent lighting and camera framing inside a compact bin enclosure while synchronizing inference latency with mechanical trapdoor actuation.",
+      ],
+      limitations: [
+        "Prototype-stage rig evaluated on controlled dry/wet samples; multi-class outdoor durability and long-term deployment remain future work.",
+      ],
+    },
     specs: [
       { label: "Organization", value: "RoboHatch" },
-      { label: "Period", value: "2026 – Present" },
+      { label: "Period", value: "Sep 2026 – Present" },
       { label: "Scope", value: "Embedded + AI/ML Prototype" },
     ],
     architectureNodes: [
       {
         layer: "Sensing & Classification",
-        components: ["Input Sensors", "AI/ML Waste Classifier (Prototype)"],
+        components: ["Camera Input", "Raspberry Pi 4B (EfficientNetV2-S)"],
       },
       {
         layer: "Embedded & Enclosure",
-        components: ["Microcontroller", "3D-Printed Mechatronic Housing"],
+        components: ["ESP32 + Servo/Stepper Actuation", "3D-Printed Mechatronic Housing"],
       },
     ],
     media: {
@@ -1475,15 +1497,15 @@ export const projects: ProjectItem[] = [
       gallery: [
         {
           url: "/images/linkedin/smart_dustbin_sih.jpg",
-          caption: "Smart Waste Management Dustbin prototype (Raspberry Pi, ESP32 & ML — SIH)",
+          caption: "Smart Waste Management Dustbin prototype (Raspberry Pi, ESP32 & ML)",
           category: "Prototype",
         },
       ],
       diagramNote:
-        "RoboHatch internship / SIH prototype. Exact implemented vs. prototype feature boundaries are pending final confirmation.",
+        "Prototype-stage dry/wet segregation system combining Raspberry Pi 4B, ESP32, and EfficientNetV2-S.",
     },
     disclaimer:
-      "Prototype-stage RoboHatch project; exact implemented versus conceptual/prototype features are pending confirmation.",
+      "Prototype-stage build evaluated on controlled dry/wet test samples; production enclosure sealing and large-scale field deployment remain future work.",
   },
   {
     slug: "thrustlab-jet-engine-predictor",
@@ -1643,8 +1665,8 @@ export const projects: ProjectItem[] = [
     subtitle: "920 mm High-Subsonic Airframe CFD (800 km/h) & 186k-Element Structural FEA",
     featured: false,
     categories: ["UAV Engineering", "Mechanical Design", "Manufacturing"],
-    status: "Simulation & CAD Verified",
-    statusTone: "verified",
+    status: "Simulation & CAD Tested",
+    statusTone: "testing",
     repoUrl: "",
     summary:
       "Aerodynamic CFD and structural FEA pipeline spanning a 920 mm high-speed UAV airframe analyzed at 800 km/h (Mach 0.653, 142 kPa stagnation) in SimScale and a Fusion 360 quadcopter frame evaluated with 186,000-element 3D FEA (Gmsh + scikit-fem) plus rotor downwash CFD.",
@@ -1657,9 +1679,7 @@ export const projects: ProjectItem[] = [
       individualContribution:
         "Modeled the 920 mm UAV and quadcopter airframes in Fusion 360, executed SimScale CFD pressure/streamline/downwash studies, and built the 186,000-element Gmsh + scikit-fem structural FEA evaluation.",
     },
-    hardwareAndElectronics: [
-      "Simulated 920 mm high-subsonic UAV airframe & quadcopter propulsion geometry",
-    ],
+    hardwareAndElectronics: [],
     mechanicalAndCad: [
       "920 mm fixed-wing / blended high-speed UAV airframe CAD",
       "Fusion 360 quadcopter airframe with integrated propeller guards",
@@ -1679,6 +1699,18 @@ export const projects: ProjectItem[] = [
     plannedOrConceptual: [
       "Wind-tunnel correlation & composite layup physical specimen testing",
     ],
+    testingAndValidation: {
+      observedResults: [
+        "SimScale 800 km/h (Mach 0.653) 3D surface pressure run resolved 142 kPa nose stagnation and Mach 0.74–0.85 acceleration pockets.",
+        "Gmsh + scikit-fem 186,000-element tetrahedral FEA mapped stress concentrations across quadcopter arm roots under flight and crash load cases.",
+      ],
+      challenges: [
+        "Balancing mesh density around thin leading edges and arm-root fillets without exceeding solver memory limits.",
+      ],
+      limitations: [
+        "Computational CFD/FEA simulation study only—physical composite fabrication and wind-tunnel correlation have not yet been performed.",
+      ],
+    },
     specs: [
       { label: "Airframe Span", value: "920 mm High-Speed UAV" },
       { label: "CFD Regime", value: "800 km/h (Mach 0.653)" },
@@ -1742,8 +1774,10 @@ export const projects: ProjectItem[] = [
     featured: false,
     categories: ["UAV Engineering", "Mechanical Design", "AI/ML"],
     status: "CAD & 3D FEA Study",
-    statusTone: "verified",
-    repoUrl: "https://www.linkedin.com/posts/sam-josephtimothyh007_mechanicalengineering-artificialintelligence-ugcPost-7532842067572727808-4yGI/",
+    statusTone: "testing",
+    repoUrl: "",
+    liveUrl:
+      "https://www.linkedin.com/posts/sam-josephtimothyh007_mechanicalengineering-artificialintelligence-ugcPost-7532842067572727808-4yGI/",
     summary:
       "AI-assisted parametric CAD modeling and 186,000-element 3D tetrahedral Finite Element Analysis (FEA) of the TOPO-X5 5-inch topology-optimized FPV drone frame using Antigravity, MCP, Fusion 360, Gmsh, and scikit-fem.",
     problemStatement:
@@ -1756,8 +1790,8 @@ export const projects: ProjectItem[] = [
         "Authored the AI-assisted Fusion 360 MCP CAD workflow, configured the Gmsh + scikit-fem 3D tetrahedral FEA study (~186,000 elements), analyzed hover and crash load cases, produced 2D multi-view manufacturing drawings (TOPO-X5-001), and mapped FEA stress results back onto the CAD assembly.",
     },
     hardwareAndElectronics: [
-      "Target 5-inch FPV powertrain architecture: 4x T-Motor 2207 motors on 225.00 mm wheelbase",
-      "4x clip-on blade/propeller guards engineered for rim-impact energy absorption",
+      "Target / unbuilt 5-inch FPV powertrain reference spec: 4x T-Motor 2207 motors on 225.00 mm wheelbase",
+      "4x clip-on blade/propeller guards engineered in CAD for rim-impact energy absorption",
     ],
     mechanicalAndCad: [
       "Parametric 5-inch X-frame chassis (225.00 mm wheelbase) modeled in Autodesk Fusion 360 with PA-CF Carbon-Fiber Nylon plates and Al 7075-T6 standoff sleeves",

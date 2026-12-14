@@ -184,6 +184,7 @@ export interface AchievementItem {
   category: "Competition / Hackathon" | "Mentoring / Workshop" | "Certification / Training";
   status:
     | "Verified via LinkedIn"
+    | "Documented on CV"
     | "Pending Confirmation"
     | "Listed in Brief — Needs Verification";
   notes: string;

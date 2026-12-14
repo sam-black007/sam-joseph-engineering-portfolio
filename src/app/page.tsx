@@ -390,7 +390,7 @@ export default function HomePage() {
                       Engineering CV, Skills &amp; Contact
                     </h2>
                     <p className="text-sm leading-relaxed text-[#475569]">
-                      Full curriculum vitae, 10-domain technical skills matrix
+                      Full curriculum vitae, 17-domain technical skills matrix
                       covering robotics, UAV systems, embedded firmware, and
                       direct contact for R&amp;D internships or collaborations.
                     </p>

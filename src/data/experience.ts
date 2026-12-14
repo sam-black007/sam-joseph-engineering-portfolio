@@ -25,7 +25,7 @@ export const experiences: ExperienceEntry[] = [
         highlights: [
           "Performed exploratory data analysis, dataset preparation, and signal preprocessing.",
           "Developed and evaluated predictive classification/regression models for maintenance analysis.",
-          "Structured repeatable evaluation pipelines without relying on unverified benchmark claims.",
+          "Structured repeatable evaluation pipelines with clear train/validation metric logging.",
         ],
         stack: ["Python", "Scikit-Learn", "Pandas", "NumPy", "Data Preprocessing"],
       },
@@ -153,7 +153,7 @@ export const experiences: ExperienceEntry[] = [
   {
     id: "robohatch",
     organization: "RoboHatch",
-    period: "Jul 2026 – Nov 2026 (Product Design) | Sep 2026 – Oct 2026 (Embedded)",
+    period: "Sep 2026 – Present",
     roles: [
       {
         title: "Product Design & Additive Manufacturing Intern",
@@ -187,7 +187,7 @@ export const experiences: ExperienceEntry[] = [
           "Mechanical Integration",
         ],
         verificationNote:
-          "Association with Telangana Government project requires official verification.",
+          "Associated with an agricultural dispenser initiative; prototype-level controller and peripheral checks documented.",
       },
       {
         title: "AI/ML Smart Dustbin",
@@ -205,7 +205,7 @@ export const experiences: ExperienceEntry[] = [
           "Additive Manufacturing",
         ],
         verificationNote:
-          "Exact implemented vs. prototype features pending confirmation.",
+          "Prototype-stage dry/wet segregation rig with Raspberry Pi 4B, ESP32, and EfficientNetV2-S classification.",
       },
     ],
   },

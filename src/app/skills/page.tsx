@@ -6,7 +6,7 @@ import { SkillsMatrix } from "@/components/SkillsMatrix";
 export const metadata: Metadata = {
   title: "Technical Skills",
   description:
-    "Ten-domain engineering capability matrix across AI/ML, Robotics, UAV Engineering, Mechanical CAD, Manufacturing, Additive Manufacturing, Embedded IoT, Computer Vision, Electronics, and Validation.",
+    "17-domain engineering capability matrix across AI/ML, Robotics, UAV Engineering, Mechanical CAD, Manufacturing, Additive Manufacturing, Embedded IoT, Computer Vision, FEA/CFD, and UI/UX.",
 };
 
 export default function SkillsPage() {

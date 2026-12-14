@@ -79,7 +79,7 @@ export default function AiRoboticsPage() {
       <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded border border-[#CBD5E1] bg-[#F8FAFC] p-6">
         <div>
           <h2 className="font-heading text-lg font-semibold text-[#0B1F3A]">
-            Explore Full 10-Domain Technical Skills Matrix
+            Explore Full 17-Domain Technical Skills Matrix
           </h2>
           <p className="mt-1 text-sm text-[#475569]">
             Inspect verified languages, CAD tools, embedded protocols, and

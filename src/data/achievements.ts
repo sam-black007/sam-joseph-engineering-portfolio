@@ -53,8 +53,8 @@ export const achievements: AchievementItem[] = [
   {
     title: "Technathon 2025 & Reliance Foundation Training",
     category: "Certification / Training",
-    status: "Listed in Brief — Needs Verification",
+    status: "Documented on CV",
     notes:
-      "Listed in personal engineering brief; formal certificate IDs or public links pending confirmation.",
+      "Technathon 2025 (Top 4) and Reliance Foundation Python for Data Science training recorded on engineering CV.",
   },
 ];
