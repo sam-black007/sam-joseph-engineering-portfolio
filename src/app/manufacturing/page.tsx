@@ -82,14 +82,9 @@ const HARDWARE_GALLERY_ITEMS: MediaLightboxItem[] = [
     category: "Circuit & Wiring",
   },
   {
-    url: "/images/projects/prometheus-arm/robot_model_preview.png",
+    url: "/images/projects/prometheus-arm/robot_model_cad.jpg",
     caption:
-      "PROMETHEUS — 6-DOF manipulator URDF/Xacro kinematic model preview",
-    category: "CAD & Mechanical",
-  },
-  {
-    url: "/images/projects/prometheus-arm/kinematic_chain.png",
-    caption: "PROMETHEUS — Articulated link & joint kinematic chain diagram",
+      "PROMETHEUS — 6-DOF manipulator & Robotiq 2F-140 gripper CAD assembly",
     category: "CAD & Mechanical",
   },
   {

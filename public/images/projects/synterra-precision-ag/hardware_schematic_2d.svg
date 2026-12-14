@@ -306,7 +306,7 @@
     <text x="210" y="109" fill="#93c5fd" font-size="9" font-weight="800" text-anchor="end">SDA (D21)</text>
 
     <!-- ADD pin tied to GND -->
-    <text x="115" y="132" fill="#64748b" font-size="8">ADD &rarr; GND (ADDR LOW)</text>
+    <text x="115" y="132" fill="#64748b" font-size="8">ADD &#8594; GND (ADDR LOW)</text>
   </g>
 
   <!-- ======================================================================== -->
@@ -392,12 +392,12 @@
     <!-- Legend Item 1: 5V Rail -->
     <line x1="30" y1="30" x2="60" y2="30" stroke="#ef4444" stroke-width="4"/>
     <circle cx="45" cy="30" r="3" fill="#ffffff"/>
-    <text x="70" y="34" fill="#fca5a5" font-size="11" font-weight="700">5V Power Rail (VIN &rarr; Relay, BH1750)</text>
+    <text x="70" y="34" fill="#fca5a5" font-size="11" font-weight="700">5V Power Rail (VIN &#8594; Relay, BH1750)</text>
 
     <!-- Legend Item 2: 3.3V Rail -->
     <line x1="320" y1="30" x2="350" y2="30" stroke="#f97316" stroke-width="4"/>
     <circle cx="335" cy="30" r="3" fill="#ffffff"/>
-    <text x="360" y="34" fill="#fdba74" font-size="11" font-weight="700">3.3V Logic Rail (3V3 &rarr; DHT11, FC-28)</text>
+    <text x="360" y="34" fill="#fdba74" font-size="11" font-weight="700">3.3V Logic Rail (3V3 &#8594; DHT11, FC-28)</text>
 
     <!-- Legend Item 3: GND -->
     <line x1="600" y1="30" x2="630" y2="30" stroke="#64748b" stroke-width="4"/>

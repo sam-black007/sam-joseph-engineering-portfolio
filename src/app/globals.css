@@ -601,6 +601,142 @@ header {
   animation: signal-packet 1.9s linear 0.95s infinite;
 }
 
+@keyframes arm-swing {
+  0%, 100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes arm-forearm {
+  0%, 100% {
+    transform: rotate(12deg);
+  }
+  50% {
+    transform: rotate(-14deg);
+  }
+}
+
+@keyframes gripper-jaw-l {
+  0%, 100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(3px);
+  }
+}
+
+@keyframes gripper-jaw-r {
+  0%, 100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(-3px);
+  }
+}
+
+@keyframes leg-trot-a {
+  0%, 100% {
+    transform: rotate(-14deg);
+  }
+  50% {
+    transform: rotate(14deg);
+  }
+}
+
+@keyframes leg-trot-b {
+  0%, 100% {
+    transform: rotate(14deg);
+  }
+  50% {
+    transform: rotate(-14deg);
+  }
+}
+
+@keyframes drop-fall {
+  0% {
+    transform: translateY(-6px);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+}
+
+@keyframes lid-open {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  45%, 65% {
+    transform: rotate(-28deg);
+  }
+}
+
+@keyframes cfd-flow {
+  0% {
+    stroke-dashoffset: 36;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes needle-sweep {
+  0%, 100% {
+    transform: rotate(-42deg);
+  }
+  50% {
+    transform: rotate(38deg);
+  }
+}
+
+.anim-arm-swing {
+  animation: arm-swing 1800ms ease-in-out infinite;
+}
+
+.anim-arm-forearm {
+  animation: arm-forearm 1800ms ease-in-out infinite;
+}
+
+.anim-gripper-l {
+  animation: gripper-jaw-l 1400ms ease-in-out infinite;
+}
+
+.anim-gripper-r {
+  animation: gripper-jaw-r 1400ms ease-in-out infinite;
+}
+
+.anim-leg-a {
+  animation: leg-trot-a 900ms ease-in-out infinite;
+}
+
+.anim-leg-b {
+  animation: leg-trot-b 900ms ease-in-out infinite;
+}
+
+.anim-drop-fall {
+  animation: drop-fall 1300ms ease-in infinite;
+}
+
+.anim-lid-open {
+  animation: lid-open 1800ms ease-in-out infinite;
+}
+
+.anim-cfd-flow {
+  stroke-dasharray: 10 8;
+  animation: cfd-flow 900ms linear infinite;
+}
+
+.anim-needle-sweep {
+  animation: needle-sweep 1900ms ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .page-enter,
   .route-sweep,

@@ -312,17 +312,12 @@ export const projects: ProjectItem[] = [
         {
           url: "/images/projects/arator-rover/complete-project.jpg",
           caption: "Complete ARATOR 6WD agricultural rover assembly",
-          category: "Prototype",
+          category: "CAD & Mechanical",
         },
         {
           url: "/images/linkedin/arator_v1_side.jpg",
           caption: "ARATOR V1 side view showing 6WD 3D-printed chassis, arm, and auger drill",
-          category: "Prototype",
-        },
-        {
-          url: "/images/linkedin/arator_v1_views.jpg",
-          caption: "ARATOR V1 alternate assembly view",
-          category: "Prototype",
+          category: "CAD & Mechanical",
         },
       ],
     },
@@ -943,16 +938,11 @@ export const projects: ProjectItem[] = [
       },
     ],
     media: {
-      primaryImage: "/images/projects/prometheus-arm/robot_model_preview.png",
+      primaryImage: "/images/projects/prometheus-arm/robot_model_cad.jpg",
       gallery: [
         {
-          url: "/images/projects/prometheus-arm/robot_model_preview.png",
-          caption: "6-DOF manipulator URDF model preview",
-          category: "CAD & Mechanical",
-        },
-        {
-          url: "/images/projects/prometheus-arm/kinematic_chain.png",
-          caption: "6-DOF kinematic chain and joint frame layout",
+          url: "/images/projects/prometheus-arm/robot_model_cad.jpg",
+          caption: "6-DOF manipulator & Robotiq 2F-140 gripper CAD assembly",
           category: "CAD & Mechanical",
         },
         {
@@ -992,8 +982,6 @@ export const projects: ProjectItem[] = [
         },
       ],
     },
-    disclaimer:
-      "Simulation-verified in ROS 1 Noetic / Gazebo 11. The Arduino Mega + RAMPS 1.4 hardware layer is a documented reference architecture rather than a completed physical build.",
     engineeringTradeoffs: [
       {
         challenge: "Real-time collision-free 6-DOF trajectory planning vs. solver convergence",
@@ -1030,9 +1018,11 @@ export const projects: ProjectItem[] = [
     systemOverview:
       "A FastAPI inference backend serves a calibrated 5-model ensemble with Tree-SHAP explanations and 90% conformal intervals to a Next.js 14 PWA supporting FHIR/CDA exports, wearable telemetry connectors, and Gemini 3.5 Flash synthesis.",
     roleAndContribution: {
-      ownershipType: "Individual",
+      ownershipType: "Team",
       individualContribution:
-        "Built the 5-model ensemble training and Platt calibration pipeline, Tree-SHAP & conformal interval engine, FastAPI backend, Next.js 14 PWA, FHIR/CDA export formatters, and Gemini synthesis integration.",
+        "Sam Joseph Thimothy (Creator & Lead Maintainer): Built the 5-model ensemble training and Platt calibration pipeline, Tree-SHAP & conformal interval engine, FastAPI backend, Next.js 14 PWA, lab-report OCR, and Vercel + Render deployment.",
+      teamOrAttribution:
+        "Thavina A (@Thavina22) — Backend & API Contributor: Hardened the FastAPI screening route (failure logging and exception handling), refactored model-artifact resolution, and configured frontend API routing.",
     },
     hardwareAndElectronics: [],
     mechanicalAndCad: [],

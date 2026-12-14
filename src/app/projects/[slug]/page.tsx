@@ -798,7 +798,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             <h2 className="font-heading text-2xl font-semibold text-[#0B1F3A]">
               H. Individual Contribution vs. Team Attribution
             </h2>
-            <div className="grid gap-5 md:grid-cols-2">
+            <div className={project.roleAndContribution.teamOrAttribution ? "grid gap-5 md:grid-cols-2" : "grid gap-5"}>
               <div className="rounded border border-[#0F766E]/30 bg-[#F0FDFA] p-5">
                 <div className="flex items-center gap-2 font-mono-tech text-xs font-semibold uppercase tracking-wider text-[#115E59]">
                   <UserCheck className="h-4 w-4" aria-hidden="true" />
@@ -812,19 +812,17 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 </p>
               </div>
 
-              <div className="rounded border border-[#CBD5E1] bg-[#FFFFFF] p-5">
-                <div className="flex items-center gap-2 font-mono-tech text-xs font-semibold uppercase tracking-wider text-[#0B1F3A]">
-                  <Users className="h-4 w-4" aria-hidden="true" />
-                  <span>Team &amp; Organization Attribution</span>
+              {project.roleAndContribution.teamOrAttribution ? (
+                <div className="rounded border border-[#CBD5E1] bg-[#FFFFFF] p-5">
+                  <div className="flex items-center gap-2 font-mono-tech text-xs font-semibold uppercase tracking-wider text-[#0B1F3A]">
+                    <Users className="h-4 w-4" aria-hidden="true" />
+                    <span>Team &amp; Organization Attribution</span>
+                  </div>
+                  <p className="mt-3 text-sm leading-relaxed text-[#475569]">
+                    {project.roleAndContribution.teamOrAttribution}
+                  </p>
                 </div>
-                <p className="mt-3 text-sm leading-relaxed text-[#475569]">
-                  {project.roleAndContribution.teamOrAttribution
-                    ? project.roleAndContribution.teamOrAttribution
-                    : project.roleAndContribution.ownershipType === "Individual"
-                      ? "Sole author and hardware/software integrator for all documented modules in this project."
-                      : "Joint engineering execution; individual scope explicitly documented on the left."}
-                </p>
-              </div>
+              ) : null}
             </div>
           </section>
         </div>
