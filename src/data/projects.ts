@@ -1,5 +1,4 @@
 import type { ArchiveRepoItem, DomainCategory, ProjectItem } from "./types";
-import { prometheusAssemblyParts } from "./prometheusAssembly";
 
 export const domainCategories: DomainCategory[] = [
   "Robotics",
@@ -909,12 +908,6 @@ export const projects: ProjectItem[] = [
       limitations: [
         "Simulation-verified only; the Arduino Mega + RAMPS 1.4 hardware layer is a reference architecture, not a physical build.",
       ],
-    },
-    stlModel: {
-      url: "/models/prometheus/BS_Link.STL",
-      label: "PROMETHEUS 6-DOF Arm — Full URDF Assembly (7 STL Links)",
-      repoPath: "owr_description/urdf/owr.urdf.xacro",
-      parts: prometheusAssemblyParts,
     },
     specs: [
       { label: "DOF", value: "6-DOF Articulated" },
