@@ -38,6 +38,7 @@ type RouteTheme =
   | "proj-cargo-uav"
   | "proj-lidar-uav"
   | "proj-highspeed-uav"
+  | "proj-quadcopter-cfd"
   | "proj-topo-x5"
   | "proj-diabetes"
   | "proj-focus"
@@ -115,8 +116,14 @@ function getRouteTheme(pathname: string): {
       case "high-speed-uav-cfd-fea":
         return {
           theme: "proj-highspeed-uav",
-          label: "800 KM/H UAV // CFD & FEA",
-          sublabel: "SIMSCALE MACH 0.74 · 186K-ELEM FEA",
+          label: "800 KM/H UAV // CFD STUDY",
+          sublabel: "SIMSCALE MACH 0.653 · 142 KPA STAGNATION",
+        };
+      case "quadcopter-airframe-cfd-fea":
+        return {
+          theme: "proj-quadcopter-cfd",
+          label: "QUADCOPTER // 186K FEA & CFD",
+          sublabel: "ROTOR DOWNWASH · PROPELLER GUARDS",
         };
       case "topo-x5-fpv-frame":
         return {
@@ -422,6 +429,21 @@ function ProjectMicroSvg({ theme }: { theme: RouteTheme }) {
         <path d="M12 56 Q44 62 76 56" stroke="#F59E0B" strokeWidth="1.8" className="anim-cfd-flow" />
         {/* Sleek Delta Fixed-Wing Body */}
         <polygon points="74,40 24,26 32,40 24,54" fill="#0B1F3A" stroke="#5EEAD4" strokeWidth="2.2" strokeLinejoin="round" />
+      </svg>
+    );
+  }
+
+  // 10b. QUADCOPTER AIRFRAME FEA & DOWNWASH CFD
+  if (theme === "proj-quadcopter-cfd") {
+    return (
+      <svg viewBox="0 0 88 80" className="h-20 w-24" fill="none" aria-hidden="true">
+        <line x1="20" y1="24" x2="68" y2="24" stroke="#CBD5E1" strokeWidth="2.8" />
+        <rect x="35" y="18" width="18" height="10" rx="3" fill="#0B1F3A" stroke="#5EEAD4" strokeWidth="2" />
+        <ellipse cx="22" cy="18" rx="11" ry="3" stroke="#5EEAD4" strokeWidth="2" className="anim-prop-spin origin-[22px_18px]" />
+        <ellipse cx="66" cy="18" rx="11" ry="3" stroke="#5EEAD4" strokeWidth="2" className="anim-prop-spin-rev origin-[66px_18px]" />
+        {/* Downwash Ground-Effect Arrows */}
+        <path d="M22 30 V58 M66 30 V58 M34 32 V56 M54 32 V56" stroke="#F59E0B" strokeWidth="2" strokeLinecap="round" className="anim-cfd-flow" />
+        <line x1="12" y1="64" x2="76" y2="64" stroke="#0D9488" strokeWidth="2" />
       </svg>
     );
   }

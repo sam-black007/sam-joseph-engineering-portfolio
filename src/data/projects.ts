@@ -1663,40 +1663,34 @@ export const projects: ProjectItem[] = [
   },
   {
     slug: "high-speed-uav-cfd-fea",
-    title: "High-Speed UAV & Quadcopter CFD / FEA",
-    subtitle: "920 mm High-Subsonic Airframe CFD (800 km/h) & 186k-Element Structural FEA",
+    title: "High-Speed UAV CFD (800 km/h)",
+    subtitle: "920 mm High-Subsonic Blended Airframe CFD (Mach 0.653, 142 kPa Stagnation)",
     featured: false,
     categories: ["UAV Engineering", "Mechanical Design", "Manufacturing"],
     status: "Simulation & CAD Tested",
     statusTone: "testing",
     repoUrl: "",
     summary:
-      "Aerodynamic CFD and structural FEA pipeline spanning a 920 mm high-speed UAV airframe analyzed at 800 km/h (Mach 0.653, 142 kPa stagnation) in SimScale and a Fusion 360 quadcopter frame evaluated with 186,000-element 3D FEA (Gmsh + scikit-fem) plus rotor downwash CFD.",
+      "Compressible high-subsonic aerodynamic CFD pipeline for a 920 mm high-speed UAV airframe analyzed at 800 km/h (Mach 0.653, 142 kPa stagnation) in SimScale, resolving 3D surface pressure and Mach 0.74–0.85 acceleration streamlines.",
     problemStatement:
-      "High-speed UAV airframes and multirotor frames must withstand aerodynamic stagnation loads, subsonic compressibility effects, and crash/flight impact stresses before physical composite or additive fabrication.",
+      "High-speed UAV airframes must withstand aerodynamic stagnation loads and subsonic compressibility effects before physical composite or additive fabrication.",
     systemOverview:
-      "Combines parametric Fusion 360 airframe geometry with compressible/subsonic SimScale CFD (3D surface pressure, velocity streamlines, and quadcopter rotor downwash ground-effect modeling) and automated 3D tetrahedral FEA meshing in Gmsh + scikit-fem.",
+      "Combines parametric 920 mm blended UAV airframe geometry with compressible high-subsonic SimScale CFD to evaluate 3D surface pressure, midplane stagnation zones, and velocity streamlines up to Mach 0.85.",
     roleAndContribution: {
       ownershipType: "Individual",
       individualContribution:
-        "Modeled the 920 mm UAV and quadcopter airframes in Fusion 360, executed SimScale CFD pressure/streamline/downwash studies, and built the 186,000-element Gmsh + scikit-fem structural FEA evaluation.",
+        "Modeled the 920 mm high-speed UAV airframe in CAD and executed SimScale 3D compressible CFD pressure and streamline studies.",
     },
     hardwareAndElectronics: [],
     mechanicalAndCad: [
       "920 mm fixed-wing / blended high-speed UAV airframe CAD",
-      "Fusion 360 quadcopter airframe with integrated propeller guards",
-      "186,000-element tetrahedral structural mesh (Gmsh + scikit-fem)",
     ],
     softwareAndAi: [
       "SimScale 3D CFD (Mach 0.653 / 800 km/h pressure & Mach 0.74–0.85 streamlines)",
-      "SimScale quadcopter rotor downwash & ground-effect velocity vector CFD",
-      "Fusion 360 MCP + Gmsh + scikit-fem structural FEA solver pipeline",
     ],
     implementedFeatures: [
       "800 km/h (Mach 0.653) 3D surface & midplane pressure analysis (142 kPa nose stagnation)",
       "High-subsonic acceleration pocket & streamline visualization (Mach 0.74–0.85)",
-      "186,000-element 3D structural FEA across flight and crash load cases",
-      "Quadcopter rotor downwash & ground-effect CFD vector analysis",
     ],
     plannedOrConceptual: [
       "Wind-tunnel correlation & composite layup physical specimen testing",
@@ -1704,33 +1698,28 @@ export const projects: ProjectItem[] = [
     testingAndValidation: {
       observedResults: [
         "SimScale 800 km/h (Mach 0.653) 3D surface pressure run resolved 142 kPa nose stagnation and Mach 0.74–0.85 acceleration pockets.",
-        "Gmsh + scikit-fem 186,000-element tetrahedral FEA mapped stress concentrations across quadcopter arm roots under flight and crash load cases.",
       ],
       challenges: [
-        "Balancing mesh density around thin leading edges and arm-root fillets without exceeding solver memory limits.",
+        "Balancing boundary-layer mesh density around thin leading edges without exceeding solver memory limits.",
       ],
       limitations: [
-        "Computational CFD/FEA simulation study only—physical composite fabrication and wind-tunnel correlation have not yet been performed.",
+        "Computational CFD simulation study only—physical composite fabrication and wind-tunnel correlation have not yet been performed.",
       ],
     },
     specs: [
       { label: "Airframe Span", value: "920 mm High-Speed UAV" },
       { label: "CFD Regime", value: "800 km/h (Mach 0.653)" },
       { label: "Peak Pressure", value: "142 kPa Nose Stagnation" },
-      { label: "FEA Mesh", value: "186,000 Elements (Gmsh/scikit-fem)" },
+      { label: "Peak Local Flow", value: "Mach 0.74–0.85" },
     ],
     architectureNodes: [
       {
         layer: "Parametric CAD",
-        components: ["Autodesk Fusion 360", "920 mm UAV & Quadcopter Guards"],
+        components: ["920 mm Blended Airframe", "Leading-Edge Geometry"],
       },
       {
         layer: "Aerodynamic CFD",
-        components: ["SimScale (Mach 0.653)", "Downwash & Streamlines"],
-      },
-      {
-        layer: "Structural FEA",
-        components: ["Gmsh Tetrahedral Mesh (186k)", "scikit-fem Load Cases"],
+        components: ["SimScale (Mach 0.653)", "Pressure & Streamlines"],
       },
     ],
     media: {
@@ -1747,7 +1736,7 @@ export const projects: ProjectItem[] = [
       gallery: [
         {
           url: "/images/linkedin/uav_800kmh_cad.jpg",
-          caption: "High-Speed UAV (800 km/h) — 920 mm airframe CAD, CFD & structural FEA overview",
+          caption: "High-Speed UAV (800 km/h) — 920 mm airframe CAD & CFD overview",
           category: "CAD & Mechanical",
         },
         {
@@ -1760,6 +1749,82 @@ export const projects: ProjectItem[] = [
           caption: "SimScale high-subsonic flow streamlines (Mach 0.74–0.85)",
           category: "Testing & Results",
         },
+      ],
+    },
+  },
+  {
+    slug: "quadcopter-airframe-cfd-fea",
+    title: "Quadcopter Airframe: Parametric CAD, Structural FEA & Rotor Downwash CFD",
+    subtitle: "Fusion 360 Guarded Frame, 186k-Element Tetrahedral FEA & SimScale Ground-Effect CFD",
+    featured: false,
+    categories: ["UAV Engineering", "Mechanical Design", "Manufacturing"],
+    status: "Simulation & CAD Tested",
+    statusTone: "testing",
+    repoUrl: "",
+    summary:
+      "Dedicated multirotor airframe engineering study combining a Fusion 360 parametric quadcopter frame with integrated propeller guards, 186,000-element 3D structural FEA under flight and crash loads, and SimScale rotor downwash & ground-effect CFD.",
+    problemStatement:
+      "Compact guarded quadcopter airframes must survive flight thrust bending and hard crash impacts at arm-root fillets while avoiding severe ground-effect recirculation losses.",
+    systemOverview:
+      "Couples parametric Fusion 360 frame geometry and clip-on propeller guards with a 186,000-element Gmsh + scikit-fem structural FEA evaluation and SimScale rotor downwash velocity-vector CFD.",
+    roleAndContribution: {
+      ownershipType: "Individual",
+      individualContribution:
+        "Modeled the guarded quadcopter airframe in Fusion 360, generated the 186,000-element Gmsh + scikit-fem structural FEA mesh, and ran SimScale rotor downwash and ground-effect CFD simulations.",
+    },
+    hardwareAndElectronics: [],
+    mechanicalAndCad: [
+      "Fusion 360 parametric quadcopter airframe with integrated propeller guards",
+      "186,000-element tetrahedral structural mesh (Gmsh + scikit-fem)",
+    ],
+    softwareAndAi: [
+      "Autodesk Fusion 360 parametric CAD assembly",
+      "Gmsh + scikit-fem 3D structural FEA solver pipeline",
+      "SimScale quadcopter rotor downwash & ground-effect velocity vector CFD",
+    ],
+    implementedFeatures: [
+      "Parametric quadcopter X-frame CAD with clip-on propeller guards",
+      "186,000-element 3D structural FEA across flight and crash load cases",
+      "SimScale rotor downwash & ground-effect velocity vector CFD visualization",
+    ],
+    plannedOrConceptual: [
+      "Physical composite plate CNC milling and drop-test strain correlation",
+    ],
+    testingAndValidation: {
+      observedResults: [
+        "Gmsh + scikit-fem 186,000-element tetrahedral FEA mapped stress concentrations across quadcopter arm roots under flight and crash load cases.",
+        "SimScale rotor downwash CFD resolved ground-effect velocity vector impingement beneath all four rotors.",
+      ],
+      challenges: [
+        "Resolving stress concentrations around arm-root fillets and thin propeller-guard struts within solver memory limits.",
+      ],
+      limitations: [
+        "Computational CAD/FEA/CFD study only—physical strain-gauge crash testing has not yet been performed.",
+      ],
+    },
+    specs: [
+      { label: "CAD Platform", value: "Autodesk Fusion 360" },
+      { label: "FEA Mesh", value: "186,000 Elements (Gmsh/scikit-fem)" },
+      { label: "Aerodynamic CFD", value: "SimScale Rotor Downwash & Ground Effect" },
+      { label: "Protection", value: "Integrated Propeller Guards" },
+    ],
+    architectureNodes: [
+      {
+        layer: "Parametric CAD",
+        components: ["Autodesk Fusion 360", "Quadcopter Frame & Guards"],
+      },
+      {
+        layer: "Structural FEA",
+        components: ["Gmsh Tetrahedral Mesh (186k)", "scikit-fem Load Cases"],
+      },
+      {
+        layer: "Rotor CFD",
+        components: ["SimScale Downwash", "Ground-Effect Vectors"],
+      },
+    ],
+    media: {
+      primaryImage: "/images/linkedin/quadcopter_fea_study.jpg",
+      gallery: [
         {
           url: "/images/linkedin/quadcopter_fusion360_cad.jpg",
           caption: "Quadcopter Airframe — Fusion 360 parametric CAD model with propeller guards",
