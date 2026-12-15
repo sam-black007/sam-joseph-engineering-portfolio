@@ -7,7 +7,7 @@ import {
   MediaLightboxViewer,
   type MediaLightboxItem,
 } from "@/components/MediaLightboxViewer";
-import { withBasePath } from "@/lib/assetPath";
+import { AutoPlayLoopVideo } from "@/components/AutoPlayLoopVideo";
 
 export const metadata: Metadata = {
   title: "Engineering, Manufacturing & Prototyping",
@@ -480,15 +480,11 @@ export default function ManufacturingPage() {
                   {vid.tag}
                 </span>
               </div>
-              <video
-                src={withBasePath(vid.url)}
-                poster={withBasePath(vid.poster)}
-                autoPlay
-                loop
-                muted
-                playsInline
-                preload="metadata"
-                className="pointer-events-none aspect-video w-full bg-[#081426] object-contain"
+              <AutoPlayLoopVideo
+                src={vid.url}
+                poster={vid.poster}
+                ariaLabel={vid.title}
+                className="aspect-video w-full bg-[#081426] object-contain"
               />
               <div className="flex-1 p-4">
                 <h3 className="font-heading text-sm font-semibold text-[#0B1F3A]">

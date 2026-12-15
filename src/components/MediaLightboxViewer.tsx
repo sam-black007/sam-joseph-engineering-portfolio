@@ -2,6 +2,11 @@
 
 import { useMemo, useState } from "react";
 import { withBasePath } from "@/lib/assetPath";
+import { AutoPlayLoopVideo } from "@/components/AutoPlayLoopVideo";
+
+function isVideoUrl(url: string): boolean {
+  return /\.(mp4|webm|mov)(\?.*)?$/i.test(url);
+}
 
 export interface MediaLightboxItem {
   url: string;
@@ -73,12 +78,20 @@ export function MediaLightboxViewer({ items }: MediaLightboxViewerProps) {
             className="flex flex-col overflow-hidden rounded border border-[#CBD5E1] bg-[#FFFFFF] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0F766E] hover:shadow-md"
           >
             <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#081426]">
-              <img
-                src={withBasePath(item.url)}
-                alt={item.caption}
-                loading="lazy"
-                className="h-full w-full object-cover"
-              />
+              {isVideoUrl(item.url) ? (
+                <AutoPlayLoopVideo
+                  src={item.url}
+                  ariaLabel={item.caption}
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                <img
+                  src={withBasePath(item.url)}
+                  alt={item.caption}
+                  loading="lazy"
+                  className="h-full w-full object-cover"
+                />
+              )}
               {item.category ? (
                 <span className="absolute left-2.5 top-2.5 rounded border border-[#132D52] bg-[#081426]/85 px-2 py-0.5 font-mono-tech text-[10px] font-medium text-[#F0FDFA]">
                   {item.category}
