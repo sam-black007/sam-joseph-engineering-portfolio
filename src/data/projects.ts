@@ -840,7 +840,7 @@ export const projects: ProjectItem[] = [
     problemStatement:
       "Validating collision-free 6-DOF motion planning across multiple kinematics and trajectory optimization solvers requires a unified simulation and safety layer prior to physical fabrication.",
     systemOverview:
-      "PROMETHEUS ARM integrates URDF/Xacro kinematics with MoveIt! 1.1 and Gazebo 11 physics, supporting OctoMap point-cloud occupancy mapping and a Python safety watchdog, alongside a documented Arduino Mega + RAMPS 1.4 reference hardware design.",
+      "PROMETHEUS ARM integrates 6-DOF manipulator kinematics with MoveIt! 1.1 and Gazebo 11 physics, supporting OctoMap point-cloud occupancy mapping and a Python safety watchdog, alongside a documented Arduino Mega + RAMPS 1.4 reference hardware design.",
     roleAndContribution: {
       ownershipType: "Individual",
       individualContribution:
@@ -850,7 +850,7 @@ export const projects: ProjectItem[] = [
       "Reference hardware architecture: Arduino Mega 2560 + RAMPS 1.4 stepper shield (documented architecture; not yet physically built)",
     ],
     mechanicalAndCad: [
-      "6-DOF articulated manipulator URDF / Xacro kinematic model",
+      "6-DOF articulated manipulator CAD assembly with Robotiq 2F-140 gripper",
     ],
     softwareAndAi: [
       "ROS 1 Noetic & Gazebo 11 simulation",
@@ -872,7 +872,7 @@ export const projects: ProjectItem[] = [
     manufacturingSequence: [
       {
         stage: "CAD Design",
-        detail: "6-DOF URDF/Xacro kinematic model, DH parameters, and collision STL mesh preparation.",
+        detail: "6-DOF articulated arm CAD model, DH kinematic parameters, and Robotiq 2F-140 gripper integration.",
       },
       {
         stage: "Fabrication",

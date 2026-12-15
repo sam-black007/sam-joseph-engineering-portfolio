@@ -273,7 +273,7 @@ const GALLERY_DOSSIER_LINKS: { label: string; scope: string; href: string }[] = 
   },
   {
     label: "PROMETHEUS Arm",
-    scope: "6-DOF URDF/Xacro & Kinematic CAD",
+    scope: "6-DOF Manipulator & Kinematic CAD",
     href: "/projects/prometheus-arm",
   },
   {
