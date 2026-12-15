@@ -26,6 +26,7 @@ const DESKTOP_NAV_LINKS = [
   { href: "/experience", label: "Experience", icon: Briefcase },
   { href: "/manufacturing", label: "Manufacturing", icon: Factory },
   { href: "/skills", label: "Skills", icon: Cpu },
+  { href: "/achievements", label: "Awards & Certs", icon: Award },
   { href: "/about", label: "About", icon: User },
   { href: "/cv", label: "CV", icon: FileText },
 ] as const;
@@ -36,7 +37,7 @@ const MOBILE_NAV_LINKS = [
   { href: "/ai-robotics", label: "AI & Robotics", icon: Bot },
   { href: "/manufacturing", label: "Manufacturing", icon: Factory },
   { href: "/skills", label: "Skills", icon: Cpu },
-  { href: "/achievements", label: "Achievements", icon: Award },
+  { href: "/achievements", label: "Awards & Certs", icon: Award },
   { href: "/about", label: "About", icon: User },
   { href: "/cv", label: "CV", icon: FileText },
   { href: "/contact", label: "Contact", icon: Mail },
