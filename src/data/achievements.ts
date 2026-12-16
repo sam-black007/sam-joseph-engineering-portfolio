@@ -7,10 +7,11 @@ export const achievements: AchievementItem[] = [
   {
     title: "THREX Hackathon — 6th Place Final Round (Team REX)",
     category: "Competition / Hackathon",
-    issuer: "THREX Hackathon",
+    issuer: "THREX Hackathon & Zoho",
+    issued: "Feb 2026",
     status: "Verified via LinkedIn",
     notes:
-      "3-Day THREX Hackathon finalist placement with Team REX for designing, 3D printing, and assembling the REX quadruped robotic dog.",
+      "3-Day THREX Hackathon (organized by THREX Hackathon & Zoho) finalist placement with Team REX for designing, 3D printing, and assembling the REX quadruped robotic dog.",
     evidenceLinks: [
       {
         label: "LinkedIn Post (Finalist Certificate)",
@@ -39,15 +40,6 @@ export const achievements: AchievementItem[] = [
     status: "Verified via LinkedIn",
     notes:
       "Received Certificate of Participation competing in the RoboSumo autonomous/combat robotics event at Roboyudh 2026.",
-  },
-  {
-    title: "Zoho Hackathon — 4th Place (REX Project)",
-    category: "Competition / Hackathon",
-    issuer: "Zoho",
-    issued: "Feb 2026",
-    status: "Verified via LinkedIn",
-    notes:
-      "Awarded 4th Place at the Zoho Hackathon for engineering and presenting the REX quadruped robotics project.",
   },
   {
     title: "Smart India Hackathon (SIH) — Nominated for Finals (Team Sortifyx)",
