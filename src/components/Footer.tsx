@@ -26,9 +26,6 @@ export function Footer() {
               <span className="font-heading text-lg font-bold tracking-tight text-[#FFFFFF]">
                 {profileData.name.toUpperCase()}
               </span>
-              <span className="rounded border border-[#0F766E] bg-[#0B1F3A] px-2 py-0.5 font-mono-tech text-[11px] font-medium text-[#F0FDFA]">
-                ENG // LAB
-              </span>
             </div>
             <p className="max-w-md text-sm leading-relaxed text-[#CBD5E1]">
               {profileData.degree} ({profileData.educationPeriod}) at{" "}
