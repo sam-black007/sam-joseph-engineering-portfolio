@@ -1753,97 +1753,6 @@ export const projects: ProjectItem[] = [
     },
   },
   {
-    slug: "quadcopter-airframe-cfd-fea",
-    title: "Quadcopter Airframe: Parametric CAD, Structural FEA & Rotor Downwash CFD",
-    subtitle: "Fusion 360 Guarded Frame, 186k-Element Tetrahedral FEA & SimScale Ground-Effect CFD",
-    featured: false,
-    categories: ["UAV Engineering", "Mechanical Design", "Manufacturing"],
-    status: "Simulation & CAD Tested",
-    statusTone: "testing",
-    repoUrl: "",
-    summary:
-      "Dedicated multirotor airframe engineering study combining a Fusion 360 parametric quadcopter frame with integrated propeller guards, 186,000-element 3D structural FEA under flight and crash loads, and SimScale rotor downwash & ground-effect CFD.",
-    problemStatement:
-      "Compact guarded quadcopter airframes must survive flight thrust bending and hard crash impacts at arm-root fillets while avoiding severe ground-effect recirculation losses.",
-    systemOverview:
-      "Couples parametric Fusion 360 frame geometry and clip-on propeller guards with a 186,000-element Gmsh + scikit-fem structural FEA evaluation and SimScale rotor downwash velocity-vector CFD.",
-    roleAndContribution: {
-      ownershipType: "Individual",
-      individualContribution:
-        "Modeled the guarded quadcopter airframe in Fusion 360, generated the 186,000-element Gmsh + scikit-fem structural FEA mesh, and ran SimScale rotor downwash and ground-effect CFD simulations.",
-    },
-    hardwareAndElectronics: [],
-    mechanicalAndCad: [
-      "Fusion 360 parametric quadcopter airframe with integrated propeller guards",
-      "186,000-element tetrahedral structural mesh (Gmsh + scikit-fem)",
-    ],
-    softwareAndAi: [
-      "Autodesk Fusion 360 parametric CAD assembly",
-      "Gmsh + scikit-fem 3D structural FEA solver pipeline",
-      "SimScale quadcopter rotor downwash & ground-effect velocity vector CFD",
-    ],
-    implementedFeatures: [
-      "Parametric quadcopter X-frame CAD with clip-on propeller guards",
-      "186,000-element 3D structural FEA across flight and crash load cases",
-      "SimScale rotor downwash & ground-effect velocity vector CFD visualization",
-    ],
-    plannedOrConceptual: [
-      "Physical composite plate CNC milling and drop-test strain correlation",
-    ],
-    testingAndValidation: {
-      observedResults: [
-        "Gmsh + scikit-fem 186,000-element tetrahedral FEA mapped stress concentrations across quadcopter arm roots under flight and crash load cases.",
-        "SimScale rotor downwash CFD resolved ground-effect velocity vector impingement beneath all four rotors.",
-      ],
-      challenges: [
-        "Resolving stress concentrations around arm-root fillets and thin propeller-guard struts within solver memory limits.",
-      ],
-      limitations: [
-        "Computational CAD/FEA/CFD study only—physical strain-gauge crash testing has not yet been performed.",
-      ],
-    },
-    specs: [
-      { label: "CAD Platform", value: "Autodesk Fusion 360" },
-      { label: "FEA Mesh", value: "186,000 Elements (Gmsh/scikit-fem)" },
-      { label: "Aerodynamic CFD", value: "SimScale Rotor Downwash & Ground Effect" },
-      { label: "Protection", value: "Integrated Propeller Guards" },
-    ],
-    architectureNodes: [
-      {
-        layer: "Parametric CAD",
-        components: ["Autodesk Fusion 360", "Quadcopter Frame & Guards"],
-      },
-      {
-        layer: "Structural FEA",
-        components: ["Gmsh Tetrahedral Mesh (186k)", "scikit-fem Load Cases"],
-      },
-      {
-        layer: "Rotor CFD",
-        components: ["SimScale Downwash", "Ground-Effect Vectors"],
-      },
-    ],
-    media: {
-      primaryImage: "/images/linkedin/quadcopter_fea_study.jpg",
-      gallery: [
-        {
-          url: "/images/linkedin/quadcopter_fusion360_cad.jpg",
-          caption: "Quadcopter Airframe — Fusion 360 parametric CAD model with propeller guards",
-          category: "CAD & Mechanical",
-        },
-        {
-          url: "/images/linkedin/quadcopter_fea_study.jpg",
-          caption: "Quadcopter Frame — 186,000-element 3D structural FEA under flight & crash loads",
-          category: "CAD & Mechanical",
-        },
-        {
-          url: "/images/manufacturing/simscale_quadcopter_downwash_cfd.jpeg",
-          caption: "SimScale CFD — Quadcopter rotor downwash & ground-effect velocity vectors",
-          category: "Testing & Results",
-        },
-      ],
-    },
-  },
-  {
     slug: "topo-x5-fpv-frame",
     title: "TOPO-X5: AI-Assisted CAD & 186K-Element 3D FEA FPV Frame",
     subtitle: "Parametric Fusion 360 + MCP CAD Workflow with Gmsh & scikit-fem Structural Analysis",
@@ -1960,6 +1869,11 @@ export const projects: ProjectItem[] = [
           url: "/images/projects/topo-x5-fpv-frame/07-engineering-drawing.jpg",
           caption: "2D multi-view technical assembly drawing (TOPO-X5-001, Scale 1:1) with PA-CF & Al 7075-T6 BOM",
           category: "CAD & Mechanical",
+        },
+        {
+          url: "/images/manufacturing/simscale_quadcopter_downwash_cfd.jpeg",
+          caption: "SimScale CFD — Quadcopter rotor downwash & ground-effect velocity vectors",
+          category: "Testing & Results",
         },
       ],
     },
