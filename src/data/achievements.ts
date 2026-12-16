@@ -74,16 +74,6 @@ export const achievements: AchievementItem[] = [
       },
     ],
   },
-  {
-    title: "Technathon 2025 — Top 4 Finalist",
-    category: "Competition / Hackathon",
-    issuer: "Technathon",
-    issued: "2025",
-    status: "Documented on CV",
-    notes:
-      "Placed Top 4 at Technathon 2025 as recorded on the engineering CV.",
-  },
-
   // =========================================================================
   // 2. WORKSHOPS & TECHNICAL MENTORING
   // =========================================================================
